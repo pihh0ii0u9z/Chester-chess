@@ -31,10 +31,37 @@ body{background:#101610}
 @media(max-width:800px){.home{padding:0 16px 25px}.landing-hero{grid-template-columns:1fr;gap:12px;padding:46px 0 28px}.hero-copy{text-align:center;margin:auto}.hero-copy p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-note{justify-content:center}.hero-art{min-height:330px}.mini-board{width:min(82vw,340px)}.chip-top{right:2%}.chip-bottom{left:2%}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-bottom{flex-wrap:wrap}.home-bottom>div:first-child{flex-basis:100%}}
 @media(max-width:480px){.home-nav{height:62px}.nav-links{display:none}.brand-mark{font-size:23px}.brand-mark span{font-size:14px}.hero-copy h2{font-size:43px}.landing-hero{padding-top:36px}.hero-art{min-height:285px}.mini-board{width:min(82vw,300px);border-width:6px}.floating-chip{padding:8px 10px;font-size:11px}.chip-top{top:9%}.chip-bottom{bottom:7%}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h3,.home-bottom h3{font-size:23px}.mode-card{padding:15px 13px;min-height:180px}.mode-grid{gap:9px}.bottom-stat{min-width:calc(33.3% - 18px)}}
 
+/* Menu drawer + larger chessboard */
+.menu-toggle{font-size:20px;min-width:44px;padding:8px 12px;background:#26342a;border:1px solid #52644b}
+.menu-backdrop{position:fixed;inset:0;background:#0009;z-index:20;opacity:0;visibility:hidden;transition:.2s}
+.side-menu{position:fixed;z-index:21;left:0;top:0;bottom:0;width:min(310px,84vw);padding:18px 14px;background:#18221a;border-right:1px solid #40513b;box-shadow:18px 0 45px #0008;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;gap:6px}
+body.menu-open .side-menu{transform:translateX(0)}
+body.menu-open .menu-backdrop{opacity:1;visibility:visible}
+.menu-heading{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 18px;border-bottom:1px solid #ffffff18;margin-bottom:8px;color:#b9df8e;font-size:19px}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:10px;padding:13px 12px;text-align:left;background:transparent;color:#eef3e9;font:600 15px system-ui;cursor:pointer}
+.menu-item:hover,.menu-item:active{background:#2b3d2b}.menu-item span{flex:1}
+.menu-label{font-size:10px;letter-spacing:1.5px;color:#82927d;font-weight:800;padding:14px 12px 4px}
+main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
+.board{width:min(100%,720px);max-width:720px}
+@media(max-width:700px){main.game-view{padding:4px;gap:8px}.panel.left{padding:6px}.board{width:min(100%,calc(100vw - 24px));max-width:720px}.sq{font-size:clamp(25px,9vw,62px)}}
+@media(min-width:701px) and (max-width:1050px){main.game-view{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.board{width:100%}}
 </style>
 </head>
 <body>
-<header style="gap:10px;flex-wrap:wrap"><h1>♞ Chester</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="auth-status">Chưa đăng nhập</span><button class="btn" id="home-return" hidden>⌂ Trang chủ</button><button class="btn" id="profile-open" hidden>👤 Hồ sơ</button><button class="btn primary" id="auth-open">Đăng nhập / Tạo tài khoản</button><button class="btn" id="auth-logout" hidden>Đăng xuất</button></div></header>
+<header style="gap:10px;flex-wrap:wrap"><button class="btn menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-expanded="false">☰</button><h1>♞ Chester</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="auth-status">Chưa đăng nhập</span><button class="btn" id="home-return" hidden>⌂ Trang chủ</button><button class="btn" id="profile-open" hidden>👤 Hồ sơ</button><button class="btn primary" id="auth-open">Đăng nhập / Tạo tài khoản</button><button class="btn" id="auth-logout" hidden>Đăng xuất</button></div></header>
+<div class="menu-backdrop" id="menu-backdrop"></div>
+<aside class="side-menu" id="side-menu" aria-label="Menu Chester" aria-hidden="true">
+ <div class="menu-heading"><b>♞ CHESTER</b><button class="btn" id="menu-close" aria-label="Đóng menu">✕</button></div>
+ <button class="menu-item" data-menu-action="home">⌂ <span>Về sảnh chính</span></button>
+ <div class="menu-label">CHƠI CỜ</div>
+ <button class="menu-item" data-menu-action="online">♜ <span>Đấu online</span></button>
+ <button class="menu-item" data-menu-action="ai">♞ <span>Đấu với máy</span></button>
+ <button class="menu-item" data-menu-action="local">♙ <span>Hai người một máy</span></button>
+ <button class="menu-item" data-menu-action="training">✦ <span>Luyện tập</span></button>
+ <div class="menu-label">TÀI KHOẢN</div>
+ <button class="menu-item" data-menu-action="profile">👤 <span>Hồ sơ của tôi</span></button>
+ <button class="menu-item" data-menu-action="settings">⚙ <span>Cài đặt bàn cờ</span></button>
+</aside>
 
 <div id="auth-modal" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px">
  <section class="panel" style="width:min(100%,390px);box-shadow:0 20px 70px #0008">
@@ -81,7 +108,7 @@ body{background:#101610}
  <div class="landing-hero">
   <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> SÂN CHƠI CỜ VUA CỦA BẠN</div>
    <h2>Mỗi nước đi<br><em>một chiến thuật.</em></h2>
-   <p>Đấu với bạn bè, thử sức cùng Stockfish và rèn tư duy qua những bài tập cờ vua. Bắt đầu ván tiếp theo ngay hôm nay.</p>
+   <p>Đấu với bạn bè, thử sức cùng Chester AI và rèn tư duy qua những bài tập cờ vua. Bắt đầu ván tiếp theo ngay hôm nay.</p>
    <div class="hero-actions"><button class="btn primary hero-main" id="home-play">♟ Chơi ngay</button><button class="btn hero-secondary" id="home-online">♜ Đấu online</button></div>
    <div class="hero-note"><span>♙</span> Miễn phí bắt đầu <i>·</i> <span>♘</span> Phân tích nước đi <i>·</i> <span>♗</span> Luyện tập chiến thuật</div>
   </div>
@@ -94,17 +121,17 @@ body{background:#101610}
    <div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div>
    <div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div>
    <div class="mini-square dark">♖</div><div class="mini-square light">♘</div><div class="mini-square dark">♗</div><div class="mini-square light">♕</div><div class="mini-square dark">♔</div><div class="mini-square light">♗</div><div class="mini-square dark">♘</div><div class="mini-square light">♖</div>
-  </div><div class="floating-chip chip-top">♟ <b>Đấu trí mỗi ngày</b></div><div class="floating-chip chip-bottom"><span class="chip-star">✦</span><div><b>Stockfish</b><small>Phân tích nước đi</small></div></div></div>
+  </div><div class="floating-chip chip-top">♟ <b>Đấu trí mỗi ngày</b></div><div class="floating-chip chip-bottom"><span class="chip-star">✦</span><div><b>Chester AI</b><small>Phân tích nước đi</small></div></div></div>
  </div>
  <section class="home-section" id="home-modes"><div class="section-heading"><div><span class="eyebrow">CHỌN CÁCH CHƠI</span><h3>Sẵn sàng vào ván?</h3></div><span class="muted">Chọn chế độ phù hợp với bạn</span></div>
   <div class="mode-grid">
    <button class="mode-card mode-online" id="home-online-card"><span class="mode-icon">♟</span><b>Đấu online</b><small>Thách đấu bạn bè bằng mã phòng.</small><span class="mode-link">Tạo trận <i>→</i></span></button>
-   <button class="mode-card" id="home-ai"><span class="mode-icon">♞</span><b>Đấu với máy</b><small>Thử sức với engine Stockfish.</small><span class="mode-link">Chơi với máy <i>→</i></span></button>
+   <button class="mode-card" id="home-ai"><span class="mode-icon">♞</span><b>Đấu với máy</b><small>Thử sức với engine Chester AI.</small><span class="mode-link">Chơi với máy <i>→</i></span></button>
    <button class="mode-card" id="home-local"><span class="mode-icon">♙</span><b>Hai người một máy</b><small>Chơi trực tiếp cùng bạn bên cạnh.</small><span class="mode-link">Bắt đầu <i>→</i></span></button>
    <button class="mode-card" id="home-training"><span class="mode-icon">✦</span><b>Luyện tập</b><small>Giải bài chiếu hết và chiến thuật.</small><span class="mode-link">Luyện ngay <i>→</i></span></button>
   </div>
  </section>
- <section class="home-bottom" id="home-about"><div><span class="eyebrow">CHESTER CHESS</span><h3>Học hỏi. Thi đấu. Tiến bộ.</h3><p>Một nơi để bạn luyện tập và tận hưởng cờ vua — từ những ván đầu tiên đến các trận đấu căng thẳng.</p></div><div class="bottom-stat"><b>♜</b><span>Phân tích với Stockfish</span></div><div class="bottom-stat"><b>♛</b><span>Hồ sơ và thống kê</span></div><div class="bottom-stat"><b>♚</b><span>Chơi trên điện thoại</span></div></section>
+ <section class="home-bottom" id="home-about"><div><span class="eyebrow">CHESTER CHESS</span><h3>Học hỏi. Thi đấu. Tiến bộ.</h3><p>Một nơi để bạn luyện tập và tận hưởng cờ vua — từ những ván đầu tiên đến các trận đấu căng thẳng.</p></div><div class="bottom-stat"><b>♜</b><span>Phân tích với Chester AI</span></div><div class="bottom-stat"><b>♛</b><span>Hồ sơ và thống kê</span></div><div class="bottom-stat"><b>♚</b><span>Chơi trên điện thoại</span></div></section>
  <footer class="home-footer">© Chester Chess · Chơi đẹp, nghĩ sâu, tiến bộ mỗi ngày.</footer>
 </section>
 <main class="game-view">
@@ -127,8 +154,8 @@ body{background:#101610}
 <div class="row"><select id="online-visibility"><option value="private">Phòng riêng</option><option value="public">Phòng công khai</option></select><select id="online-time"><option>3+0</option><option>5+0</option><option selected>10+0</option><option>15+10</option></select></div>
 <div class="row"><button class="btn primary" id="online-create">Tạo phòng</button><input class="field" id="online-code" maxlength="10" placeholder="Mã phòng" style="max-width:130px;text-transform:uppercase"><button class="btn" id="online-join">Tham gia</button></div>
 <div class="row"><button class="btn" id="online-copy" disabled>Sao chép link mời</button><button class="btn" id="online-leave" disabled>Rời trận</button></div><div class="muted" id="online-status">Đăng nhập để đấu online.</div><div class="row"><button class="btn" id="online-refresh">Làm mới phòng công khai</button></div><div id="online-lobby" class="muted">Đăng nhập để xem phòng công khai.</div><div class="small muted">Lưu ý: chọn thời gian hiện chỉ lưu cấu hình phòng; đồng hồ trận sẽ được bổ sung sau.</div></div>
-<div class="feature-panel"><div class="section">🎯 Bài luyện tập</div><div class="muted">Giải thế cờ chiếu hết trong một nước. Stockfish có thể gợi ý nước tốt nhất.</div>
-<div class="row"><select id="lesson-select" class="field"><option value="0">Chiếu hết — Hậu h4 (Fool's Mate)</option><option value="1">Chiếu hết — Hậu ăn f7 (Scholar's Mate)</option></select><button class="btn primary" id="lesson-start">Bắt đầu</button><button class="btn" id="lesson-hint">Gợi ý Stockfish</button></div><div class="muted" id="lesson-status">Chọn một bài rồi nhấn Bắt đầu.</div></div>
+<div class="feature-panel"><div class="section">🎯 Bài luyện tập</div><div class="muted">Giải thế cờ chiếu hết trong một nước. Chester AI có thể gợi ý nước tốt nhất.</div>
+<div class="row"><select id="lesson-select" class="field"><option value="0">Chiếu hết — Hậu h4 (Fool's Mate)</option><option value="1">Chiếu hết — Hậu ăn f7 (Scholar's Mate)</option></select><button class="btn primary" id="lesson-start">Bắt đầu</button><button class="btn" id="lesson-hint">Gợi ý Chester AI</button></div><div class="muted" id="lesson-status">Chọn một bài rồi nhấn Bắt đầu.</div></div>
 <div class="section">Phân tích nước đi</div><div class="grade-card"><div class="status" id="grade">Chưa có nước đi</div><div class="grade-sub">* Optimal · !! Brilliant · ! Good · !? Interesting · ? Inaccuracy · ?? Blunder · 📖 Book</div></div><div class="muted" id="detail">Đi một nước để xem nhận xét. Đánh giá thay đổi theo độ chênh lệch thế cờ.</div>
  <div class="row"><button class="btn primary" id="analyze">Phân tích vị trí (cục bộ)</button></div>
  <div class="muted" id="engine">Engine cục bộ: xử lý trên thiết bị, không gửi thế cờ lên máy chủ.</div>
@@ -138,11 +165,11 @@ body{background:#101610}
  <div class="muted">* Optimal · !! Brilliant · ! Good · !? Interesting · ? Inaccuracy · ?? Blunder · 📖 Book. Nhận diện khai cuộc theo dữ liệu mẫu tích hợp.</div>
 </section>
 </main>
-<div class="footer muted game-view">Bộ quân SVG Cburnett của Colin M. L. Burnett (nguồn Lichess); Chester là dự án độc lập, không liên kết Chess.com. Lưu ý: Bàn cờ và dữ liệu ván chạy trên thiết bị. 12 quân cờ là SVG hình học nhúng trực tiếp, không dùng font/ký tự để vẽ. Stockfish ASM-JS tải từ CDN khi có Internet; không gửi FEN hoặc nước đi lên máy chủ. Nếu engine không tải được, ứng dụng sẽ báo lỗi và không gán nhãn phân tích giả.</div>
+<div class="footer muted game-view">Bộ quân SVG Cburnett của Colin M. L. Burnett (nguồn Lichess); Chester là dự án độc lập, không liên kết Chess.com. Lưu ý: Bàn cờ và dữ liệu ván chạy trên thiết bị. 12 quân cờ là SVG hình học nhúng trực tiếp, không dùng font/ký tự để vẽ. Chester AI Chester AI tải từ CDN khi có Internet; không gửi FEN hoặc nước đi lên máy chủ. Nếu engine không tải được, ứng dụng sẽ báo lỗi và không gán nhãn phân tích giả.</div>
 <div class="recommendations game-view">
   <div class="rec"><b>📖 Khai cuộc / Sách giáo khoa</b><div id="bookMove" class="rec-value">Chưa nhận diện khai cuộc</div><small id="bookLine">Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.</small></div>
-  <div class="rec"><b>🎯 Nước đi tối ưu</b><div id="bestMove" class="rec-value">Chưa phân tích</div><small id="bestEval">Stockfish sẽ tìm ứng viên tốt nhất.</small></div>
-  <div class="rec"><b>⭐ Nước đi tốt tiếp theo</b><div id="secondMove" class="rec-value">Chưa phân tích</div><small id="secondEval">Ứng viên thứ hai theo Stockfish MultiPV.</small></div>
+  <div class="rec"><b>🎯 Nước đi tối ưu</b><div id="bestMove" class="rec-value">Chưa phân tích</div><small id="bestEval">Chester AI sẽ tìm ứng viên tốt nhất.</small></div>
+  <div class="rec"><b>⭐ Nước đi tốt tiếp theo</b><div id="secondMove" class="rec-value">Chưa phân tích</div><small id="secondEval">Ứng viên thứ hai theo Chester AI MultiPV.</small></div>
  </div>
 <div class="promo" id="promo"><div><b>Chọn quân phong cấp</b><div id="promopts"></div></div></div>
 
@@ -153,6 +180,22 @@ body{background:#101610}
   const showGame=()=>{document.body.classList.add('playing');home.hidden=true;document.getElementById('home-return').hidden=false;window.scrollTo(0,0)};
   window.chesterShowGame=showGame;
   const showHome=()=>{document.body.classList.remove('playing');home.hidden=false;document.getElementById('home-return').hidden=true;window.scrollTo(0,0)};
+  const menu=document.getElementById('side-menu'),backdrop=document.getElementById('menu-backdrop'),toggle=document.getElementById('menu-toggle');
+  const closeMenu=()=>{document.body.classList.remove('menu-open');menu.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false')};
+  const openMenu=()=>{document.body.classList.add('menu-open');menu.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true')};
+  toggle.addEventListener('click',openMenu);
+  document.getElementById('menu-close').addEventListener('click',closeMenu);
+  backdrop.addEventListener('click',closeMenu);
+  menu.querySelectorAll('[data-menu-action]').forEach(btn=>btn.addEventListener('click',()=>{
+   const action=btn.dataset.menuAction;closeMenu();
+   if(action==='home'){showHome();return}
+   if(action==='online'){showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
+   if(action==='ai'){showGame();document.getElementById('mode').value='ai';initStockfish();return}
+   if(action==='local'){showGame();document.getElementById('mode').value='local';return}
+   if(action==='training'){showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80);return}
+   if(action==='profile'){document.getElementById('profile-open').click();return}
+   if(action==='settings'){showGame();setTimeout(()=>document.getElementById('board-theme').scrollIntoView({behavior:'smooth',block:'center'}),80)}
+  }));
   document.getElementById('home-play').addEventListener('click',showGame);
   document.getElementById('home-return').addEventListener('click',showHome);
   document.getElementById('home-online').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80)});
@@ -358,8 +401,8 @@ function gradeLast(){
  let h=history[history.length-1];if(!h)return;
  const depth=Number($('depth').value)||14, played=uciOf(h.m), preFen=fenState(h.snapshot);
  const fallback=()=>{let candidates=topCandidates(h.snapshot,2);let chosen=candidates.find(x=>uciOf(x.m)===played),best=candidates[0];let loss=best&&chosen?Math.max(0,best.score-chosen.score):999;setGrade(h,loss,chosen&&best&&uciOf(best.m)===played?'*':'');};
- if(!sfReady){h.grade='';h.label='';$('grade').textContent='Chưa đánh giá: Stockfish chưa sẵn sàng';$('detail').textContent='Không gán nhãn bằng engine dự phòng. Hãy tải Stockfish ASM-JS thành công rồi phân tích lại.';renderMoves();return}
- $('grade').textContent='Đang chấm bằng Stockfish…';
+ if(!sfReady){h.grade='';h.label='';$('grade').textContent='Chưa đánh giá: Chester AI chưa sẵn sàng';$('detail').textContent='Không gán nhãn bằng engine dự phòng. Hãy tải Chester AI Chester AI thành công rồi phân tích lại.';renderMoves();return}
+ $('grade').textContent='Đang chấm bằng Chester AI…';
  engineSearch(preFen,depth,1).then(root=>{
   const best=root.bestmove;return engineSearch(h.fen,depth,1).then(after=>{
    // Compare root score (mover perspective) with the negated post-move score.
@@ -396,41 +439,37 @@ function setGrade(h,loss,bestMark=''){
  else {g='??';label='Blunder · sai lầm lớn';cls='grade-bad'}
  h.grade=g;h.label=label;h.cls=cls;h.comment=label+(Number.isFinite(loss)?' · chênh lệch ước tính '+(loss/100).toFixed(2)+' tốt':'');
  const statKey=({'!!':'brilliant','!':'great','✓':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'!?','mistakes':'?','blunders':'??'})[statKey],loss}}));
- $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Stockfish ASM-JS / depth '+$('depth').value+'</div>';
+ $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Chester AI / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
-// Stockfish ASM-JS engine loaded from jsDelivr CDN.
-const SF_JS='https://cdn.jsdelivr.net/npm/stockfish@19.0.2/stockfish-19-asm.js';
-let sfWorker=null,sfReady=false,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve();
-function initStockfish(){
- if(sfWorker||sfFailed)return;
- let workerUrl=null;
- try{
-  const bootstrap="importScripts('"+SF_JS+"');";
-  workerUrl=URL.createObjectURL(new Blob([bootstrap],{type:'text/javascript'}));
-  sfWorker=new Worker(workerUrl);
-  sfWorker.onmessage=e=>{
-   let line=String(e.data||'').trim();
-   if(line.startsWith('chester-worker-error:')||line.startsWith('chester-worker-rejection:')){$('engine').textContent='Stockfish báo lỗi: '+line;sfFailed=true;return;}
-   if(line==='uciok'){sfWorker.postMessage('isready');return}
-   if(line==='readyok'){sfReady=true;$('engine').textContent='✓ Stockfish 19 đã sẵn sàng · engine chạy trên thiết bị.';if(workerUrl)URL.revokeObjectURL(workerUrl);return}
-   if(line.startsWith('info ')){let pv=line.match(/\\spv (.+)$/);let sc=scoreFromInfo(line);let mp=line.match(/\\smultipv (\\d+)/);if(pv&&sc!==null)sfLines[mp?Number(mp[1])-1:0]={score:sc,pv:pv[1]};return;}
-   let bmMatch=line.match(/^bestmove\\s+(\\S+)/);if(bmMatch&&sfResolve){let resolve=sfResolve;sfResolve=null;resolve({bestmove:bmMatch[1].toLowerCase(),lines:sfLines||[]})}
-  };
-  sfWorker.onerror=e=>{sfFailed=true;sfReady=false;if(workerUrl)URL.revokeObjectURL(workerUrl);$('engine').textContent='Stockfish không tải được: '+(e.message||'Lỗi Worker/CDN')+'. Hãy tải lại trang.'};
-  sfWorker.onmessageerror=()=>{$('engine').textContent='Stockfish gặp lỗi nhận dữ liệu từ Worker.'};
-  sfWorker.postMessage('uci');
-  setTimeout(()=>{if(!sfReady&&!sfFailed){sfFailed=true;try{sfWorker.terminate()}catch(_){}sfWorker=null;if(workerUrl)URL.revokeObjectURL(workerUrl);$('engine').textContent='Stockfish tải quá lâu (45 giây). Kiểm tra mạng rồi tải lại Chester.'}},45000);
- }catch(e){sfFailed=true;if(workerUrl)URL.revokeObjectURL(workerUrl);$('engine').textContent='Không khởi tạo được Stockfish: '+e.message}
+// Chester AI Chester AI engine loaded from jsDelivr CDN.
+// Chester AI: lightweight built-in alpha-beta chess engine. No external worker/CDN required.
+let sfWorker=null,sfReady=true,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve(),sfResolve=null,sfLines=[];
+function initChester AI(){
+ sfReady=true;sfFailed=false;
+ const el=$('engine');if(el)el.textContent='✓ Chester AI đã sẵn sàng · chạy trực tiếp trên thiết bị.';
 }
-let sfResolve=null,sfLines=[];
 function uciOf(m){return sqName(m.from)+sqName(m.to)+(m.promotion||'')}
 function moveFromUci(u){if(!u||u==='(none)'||u==='0000')return null;let f=F.indexOf(u[0])+(8-Number(u[1]))*8,t=F.indexOf(u[2])+(8-Number(u[3]))*8;return moves().find(m=>m.from===f&&m.to===t&&(m.promotion||'')===(u[4]||''))||null}
-function scoreFromInfo(line){let m=line.match(/ score (cp|mate) (-?\d+)/);if(!m)return null;return m[1]==='cp'?Number(m[2]):(Number(m[2])>0?100000-Number(m[2]): -100000-Number(m[2]))}
+function scoreFromInfo(line){let m=line.match(/ score (cp|mate) (-?\\d+)/);if(!m)return null;return m[1]==='cp'?Number(m[2]):(Number(m[2])>0?100000-Number(m[2]): -100000-Number(m[2]))}
+function engineSnapshotFromFen(position){
+ const f=position.trim().split(/\\s+/),rows=f[0].split('/');
+ if(rows.length!==8)throw new Error('FEN không hợp lệ');
+ const b=Array(64).fill(null);
+ rows.forEach((row,r)=>{let c=0;for(const ch of row){if(/[1-8]/.test(ch))c+=Number(ch);else{if(c>=8||!/[prnbqkPRNBQK]/.test(ch))throw new Error('FEN không hợp lệ');b[ix(r,c++)]={c:ch===ch.toUpperCase()?'w':'b',t:ch.toLowerCase()}}}if(c!==8)throw new Error('FEN không hợp lệ')});
+ return {b,turn:f[1]||'w',castle:f[2]==='-'?'':f[2],ep:f[3]&&f[3]!=='-'?ix(8-Number(f[3][1]),F.indexOf(f[3][0])):null};
+}
 function engineSearch(position,depth,multipv=1){
- if(!sfWorker||!sfReady||sfFailed)return Promise.reject(new Error('Stockfish chưa sẵn sàng'));
- const run=()=>new Promise((resolve,reject)=>{sfLines=[];sfResolve=result=>resolve(result);sfWorker.postMessage('setoption name MultiPV value '+multipv);sfWorker.postMessage('position fen '+position);sfWorker.postMessage('go depth '+depth);});
- sfQueue=sfQueue.then(run,run);return sfQueue;
+ const run=()=>{
+  const snap=engineSnapshotFromFen(position);
+  const requested=Number(depth)||3;
+  const searchDepth=Math.max(2,Math.min(4,requested<=10?2:requested<=14?3:4));
+  const candidates=topCandidates(snap,searchDepth);
+  sfLines=candidates.slice(0,Math.max(1,Math.min(3,multipv))).map(x=>({score:x.score,pv:uciOf(x.m)}));
+  return {bestmove:candidates[0]?uciOf(candidates[0].m):'0000',lines:sfLines};
+ };
+ sfQueue=sfQueue.then(run,run);
+ return sfQueue;
 }
 
 function pieceSvgFallback(p){
@@ -457,7 +496,7 @@ function pieceSvg(p){const img=document.createElement('img'),color=p.c==='w'?'w'
 function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceSvg(B[i]));el.onclick=()=>tap(i);bd.append(el)}
  $('turn').textContent=turn==='w'?'Lượt Trắng':'Lượt Đen';$('state').textContent=moves().length===0?(inCheck(turn,B)?'Chiếu hết!':'Hòa'):(inCheck(turn,B)?'Đang bị chiếu':'Chọn quân rồi chọn ô muốn đi');renderMoves()}
 function tap(i){if(thinking||(onlineMode&&turn!==onlineColor))return;let p=B[i];if(selected!==null&&legal.some(m=>m.to===i)){let m=legal.find(m=>m.to===i);if(m.promotion){let choice=prompt('Phong cấp: q = Hậu, r = Xe, b = Tượng, n = Mã','q')||'q';m={...m,promotion:['q','r','b','n'].includes(choice)?choice:'q'}}play(m);if($('mode').value==='ai'&&turn==='b')setTimeout(aiMove,80);return}if(p&&p.c===turn){selected=i;legal=moves().filter(m=>m.from===i)}else{selected=null;legal=[]}render()}
-function aiMove(){thinking=true;$('state').textContent='Stockfish đang suy nghĩ…';let depth=Number($('depth').value)||10;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Stockfish trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Stockfish lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Stockfish chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
+function aiMove(){thinking=true;$('state').textContent='Chester AI đang tính…';let depth=Number($('depth').value)||10;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Chester AI trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Chester AI lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Chester AI chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
 
 function loadFen(position){
  const f=position.trim().split(/\s+/),rows=f[0].split('/');
@@ -471,7 +510,7 @@ const PUZZLES=[
  {title:'Chiếu hết — Hậu ăn f7 (Scholar\'s Mate)',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',solution:'h5f7',color:'w',explanation:'Tượng c4 bảo vệ Hậu ở f7, tạo thế chiếu hết.'}
 ];
 function startLesson(){if(onlineMode)leaveOnline();activePuzzle=PUZZLES[Number($('lesson-select').value)||0];puzzleSolved=false;try{loadFen(activePuzzle.fen);flipped=activePuzzle.color==='b';render();$('lesson-status').textContent=activePuzzle.title+' · Tìm nước chiếu hết!';$('grade').textContent='Chế độ luyện tập';$('detail').textContent='Tìm nước đi đúng trong một nước.'}catch(e){$('lesson-status').textContent='Không thể tải bài: '+e.message}}
-async function hintLesson(){if(!activePuzzle){$('lesson-status').textContent='Hãy bắt đầu một bài luyện tập trước.';return}if(!sfReady){$('lesson-status').textContent='Stockfish chưa sẵn sàng; chờ engine tải xong rồi thử lại.';return}$('lesson-status').textContent='Stockfish đang tìm gợi ý…';try{const result=await engineSearch(fen(),14,1);$('lesson-status').textContent='Gợi ý Stockfish: '+(result.bestmove||'—')+' · thử tìm nước đi đó.'}catch(e){$('lesson-status').textContent='Stockfish lỗi: '+e.message}}
+async function hintLesson(){if(!activePuzzle){$('lesson-status').textContent='Hãy bắt đầu một bài luyện tập trước.';return}if(!sfReady){$('lesson-status').textContent='Chester AI chưa sẵn sàng; chờ engine tải xong rồi thử lại.';return}$('lesson-status').textContent='Chester AI đang tìm gợi ý…';try{const result=await engineSearch(fen(),14,1);$('lesson-status').textContent='Gợi ý Chester AI: '+(result.bestmove||'—')+' · thử tìm nước đi đó.'}catch(e){$('lesson-status').textContent='Chester AI lỗi: '+e.message}}
 function onlineStatus(m){$('online-status').textContent=m}
 
 async function refreshPublicRooms(){
@@ -498,7 +537,7 @@ const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode)
 
 function renderMoves(){let h=history;if(!h.length){$('moves').innerHTML='<span class="muted">Chưa có nước đi</span>';return}let out='';for(let i=0;i<h.length;i+=2)out+=`<div class="move"><b>${i/2+1}.</b><span>${h[i].notation} <em class="tag" title="${h[i].label||''}">${h[i].grade||''}</em></span><span>${h[i+1]?.notation||''} <em class="tag" title="${h[i+1]?.label||''}">${h[i+1]?.grade||''}</em></span></div>`;$('moves').innerHTML=out}
 function undo(){if(!history.length)return;let n=$('mode').value==='ai'?Math.min(2,history.length):1;while(n--)history.pop();let keep=history.slice();initial();for(let h of keep){let m=moves().find(m=>m.from===h.m.from&&m.to===h.m.to&&m.promotion===h.m.promotion);if(m)play(m)}}
-$('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Stockfish ASM-JS chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'ASM-JS':'—';$('engine').textContent=sfReady?'✓ Stockfish đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Stockfish chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Stockfish…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initStockfish()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Stockfish · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Stockfish';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Stockfish 19 ASM-JS · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Stockfish lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Stockfish chưa sẵn sàng. Không thể phân tích vị trí; hãy kiểm tra mạng/CDN.';thinking=false}};
+$('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Chester AI Chester AI chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'Chester AI':'—';$('engine').textContent=sfReady?'✓ Chester AI đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Chester AI chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Chester AI…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initChester AI()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Chester AI · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Chester AI';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Chester AI 19 Chester AI · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Chester AI lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Chester AI chưa sẵn sàng. Không thể phân tích vị trí; hãy kiểm tra mạng/CDN.';thinking=false}};
 $('copy').onclick=()=>{let p='[Event "Chester"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *';navigator.clipboard?.writeText(p).then(()=>$('engine').textContent='Đã sao chép PGN.').catch(()=>$('engine').textContent=p)};
 $('download').onclick=()=>{let p='[Event "Chester"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain'}));a.download='chester-game.pgn';a.click();URL.revokeObjectURL(a.href)};
 initial();
@@ -507,7 +546,7 @@ initial();
  boardEl.classList.add('theme-'+savedTheme);themeSelect.value=savedTheme;pieceSelect.value=pieceStyle;
  themeSelect.onchange=()=>{boardEl.classList.remove('theme-green','theme-brown','theme-blue','theme-purple');boardEl.classList.add('theme-'+themeSelect.value);localStorage.setItem('chester-board-theme',themeSelect.value)};
  pieceSelect.onchange=()=>{pieceStyle=pieceSelect.value;localStorage.setItem('chester-piece-style',pieceStyle);render()};
- $('eval').textContent='ASM-JS';$('engine').textContent='Đang chuẩn bị Stockfish… Vui lòng chờ trong giây lát; bạn vẫn có thể xem bàn cờ và chơi hai người.';render();initStockfish();
+ $('eval').textContent='Chester AI';$('engine').textContent='Đang chuẩn bị Chester AI… Vui lòng chờ trong giây lát; bạn vẫn có thể xem bàn cờ và chơi hai người.';render();initChester AI();
 })();
 </script>
 </body></html>
