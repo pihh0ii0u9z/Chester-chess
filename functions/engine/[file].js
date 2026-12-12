@@ -1,6 +1,6 @@
 const assets = {
-  "stockfish-18-lite-single.js": "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish-18-lite-single.js",
-  "stockfish-18-lite-single.wasm": "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish-18-lite-single.wasm?download=true"
+  "stockfish.js": "https://raw.githubusercontent.com/ArneVogel/listudy/804b69bc5ef436e7786c8b96dadcb3ef756c06ec/assets/static/stockfish/js/stockfish.js",
+  "stockfish.wasm": "https://raw.githubusercontent.com/ArneVogel/listudy/804b69bc5ef436e7786c8b96dadcb3ef756c06ec/assets/static/stockfish/js/stockfish.wasm"
 };
 
 export async function onRequest({ params }) {
@@ -15,7 +15,6 @@ export async function onRequest({ params }) {
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
       });
     }
-
     const headers = new Headers({
       "Cache-Control": "public, max-age=86400",
       "Content-Type": params.file.endsWith(".wasm") ? "application/wasm" : "text/javascript; charset=utf-8"
