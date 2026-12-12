@@ -274,6 +274,7 @@ function initStockfish(){
   sfWorker=new Worker(SF_JS);
   sfWorker.onmessage=e=>{
    let line=String(e.data||'');
+   if(line.startsWith('chester-worker-error:')||line.startsWith('chester-worker-rejection:')){$('engine').textContent='Stockfish báo lỗi: '+line;sfFailed=true;return;}
    if(line==='uciok'){sfWorker.postMessage('isready');return}
    if(line==='readyok'){sfReady=true;$('engine').textContent='✓ Stockfish 19 đã sẵn sàng · engine chạy trực tiếp trên thiết bị.';return}
    if(line.startsWith('info ')){let pv=line.match(/\\spv (.+)$/);let sc=scoreFromInfo(line);let mp=line.match(/\\smultipv (\\d+)/);if(pv&&sc!==null)sfLines[mp?Number(mp[1])-1:0]={score:sc,pv:pv[1]};return;}
