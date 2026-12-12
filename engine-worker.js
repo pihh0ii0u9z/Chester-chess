@@ -10,9 +10,9 @@ self.addEventListener("unhandledrejection", function (event) {
 self.Module = {
   locateFile: function (path) {
     if (path.endsWith(".wasm")) {
-      return "/engine/stockfish-19-lite-single.wasm";
+      return "/engine/stockfish.wasm";
     }
     return path;
   }
 };
-importScripts("/engine/stockfish-19-lite-single.js");
+importScripts("/engine/stockfish-18-lite-single.js");
