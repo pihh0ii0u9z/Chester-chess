@@ -485,27 +485,7 @@ function engineSearch(position,depth,multipv=1){
  return sfQueue;
 }
 
-function pieceSvgFallback(p){
- const white=p.c==='w',type=String(p.t||'').toLowerCase();
- const names={p:'Tốt',r:'Xe',n:'Mã',b:'Tượng',q:'Hậu',k:'Vua'};
- if(!names[type]||!['w','b'].includes(p.c)){const e=document.createElement('span');e.className='piece-error';e.textContent='!';return e;}
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- svg.setAttribute('class','piece-img '+pieceStyle);svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('role','img');svg.setAttribute('aria-label',names[type]+' '+(white?'Trắng':'Đen'));
- const light=white?'#fff8e8':'#59616d',mid=white?'#e5d8bd':'#303844',dark=white?'#a99b82':'#151a22',edge=white?'#756a58':'#0c1016',shine=white?'#ffffff':'#aeb8c6';
- const shapes={
- p:`<path d="M27 84h46l-5-9H32zM34 73h32l-5-8H39z"/><path d="M38 62q-9-8-8-18 1-15 15-20-4-13 5-16 10 4 7 16 14 7 13 21-1 10-9 17l6 11H33z"/><path d="M39 55q-5-13 2-21" fill="none" stroke="${shine}" stroke-width="3" opacity=".55"/>`,
- r:`<path d="M24 84h52l-5-10H29zM30 73V38h8V25h10v13h5V25h10v13h8v35z"/><path d="M37 47h26M37 57h26M37 66h26" fill="none" stroke="${edge}" stroke-width="2" opacity=".55"/><path d="M34 42h6v25h-6z" fill="${shine}" opacity=".25"/>`,
- n:`<path d="M23 84h55l-6-10H30zM30 73q10-16 6-29 0-18 24-27l-3 15q17 8 17 26l-8 15z"/><path d="M43 38q6-10 15-12l-2 8q11 6 12 17-8-8-17-8z" fill="${shine}" opacity=".25"/><circle cx="58" cy="39" r="3.2" fill="${edge}" stroke="${shine}" stroke-width="1"/><path d="M43 55l13 4" fill="none" stroke="${edge}" stroke-width="2"/>`,
- b:`<path d="M24 84h52l-6-10H30zM32 73q5-13 14-20-13-14-2-28 8-10 16 0 9 13-2 28 10 9 15 20z"/><path d="M47 29l7-11" stroke="${shine}" stroke-width="4" stroke-linecap="round"/><path d="M39 54q11 7 22 0" fill="none" stroke="${edge}" stroke-width="2"/><circle cx="50" cy="15" r="4" fill="${light}" stroke="${edge}" stroke-width="2"/>`,
- q:`<path d="M23 84h54l-6-10H29zM30 73l7-37 13 14 13-14 7 37z"/><path d="M37 36l-9-12 1 16M50 46V22M63 36l9-12-1 16" fill="none" stroke="${edge}" stroke-width="3"/><circle cx="28" cy="22" r="5"/><circle cx="50" cy="15" r="5"/><circle cx="72" cy="22" r="5"/><path d="M38 57h24" stroke="${shine}" stroke-width="3" opacity=".5"/>`,
- k:`<path d="M23 84h54l-6-10H29zM31 73l5-35h28l5 35z"/><path d="M50 9v27M38 22h24" fill="none" stroke="${edge}" stroke-width="7" stroke-linecap="round"/><path d="M50 11v23M40 22h20" fill="none" stroke="${shine}" stroke-width="2" stroke-linecap="round"/><path d="M39 51h22" stroke="${edge}" stroke-width="3"/>`
- };
- const classic=shapes[type];
- const modern=classic.replaceAll('stroke-width="7"','stroke-width="5"').replaceAll('opacity=".55"','opacity=".35"');
- svg.innerHTML=`<defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".48" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><g fill="url(#body)" stroke="${edge}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${pieceStyle==='modern'?modern:classic}</g>`;
- return svg;
-}
-function pieceSvg(p){
+function pieceImage(p){
  const img=document.createElement('img'),color=p.c==='w'?'w':'b',piece=String(p.t||'').toUpperCase();
  img.className='piece-img '+pieceStyle;img.alt=(p.c==='w'?'Trắng ':'Đen ')+piece;img.draggable=false;
  const file=color+piece+'.png';
@@ -517,7 +497,7 @@ function pieceSvg(p){
  const fallback=document.createElement('span');fallback.className='piece-text-fallback';fallback.textContent=color==='w'?glyphs[piece]:dark[piece];fallback.setAttribute('aria-label',img.alt);img.replaceWith(fallback);};
  img.src=primary;return img;
 }
-function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceSvg(B[i]));el.onclick=()=>tap(i);bd.append(el)}
+function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceImage(B[i]));el.onclick=()=>tap(i);bd.append(el)}
  $('turn').textContent=turn==='w'?'Lượt Trắng':'Lượt Đen';$('state').textContent=moves().length===0?(inCheck(turn,B)?'Chiếu hết!':'Hòa'):(inCheck(turn,B)?'Đang bị chiếu':'Chọn quân rồi chọn ô muốn đi');renderMoves()}
 function tap(i){if(thinking||(onlineMode&&turn!==onlineColor))return;let p=B[i];if(selected!==null&&legal.some(m=>m.to===i)){let m=legal.find(m=>m.to===i);if(m.promotion){let choice=prompt('Phong cấp: q = Hậu, r = Xe, b = Tượng, n = Mã','q')||'q';m={...m,promotion:['q','r','b','n'].includes(choice)?choice:'q'}}play(m);if($('mode').value==='ai'&&turn==='b')setTimeout(aiMove,80);return}if(p&&p.c===turn){selected=i;legal=moves().filter(m=>m.from===i)}else{selected=null;legal=[]}render()}
 function aiMove(){thinking=true;$('state').textContent='Chester AI đang tính…';let depth=Number($('depth').value)||3;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Chester AI trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Chester AI lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Chester AI chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
