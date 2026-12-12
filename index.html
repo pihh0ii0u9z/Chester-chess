@@ -315,15 +315,28 @@ function gradeLast(){
 }
 function setGrade(h,loss,bestMark=''){
  let g,label,cls,book=openingInfo(history.slice(0,-1).map(x=>x.notation));
- if(h.notation.endsWith('#')){g='!!';label='Chiếu hết';cls='grade-best'}
+ let brilliant=false;
+ if(bestMark==='*'&&loss<=20&&h.snapshot&&h.m){
+  try{
+   const pre=h.snapshot, mover=pre.turn, moved=pre.b[h.m.from], after=apply(h.m,pre.b,mover,pre.castle,pre.ep);
+   const enemy=colorOpp(mover), enemyCapture=moves(enemy,after.b,after.castle,after.ep).find(m=>m.to===h.m.to&&after.b[m.from]);
+   if(moved&&moved.t!=='p'&&enemyCapture){
+    const taken=apply(enemyCapture,after.b,enemy,after.castle,after.ep);
+    const canRecapture=moves(mover,taken.b,taken.castle,taken.ep).some(m=>m.to===h.m.to);
+    brilliant=!canRecapture;
+   }
+  }catch(_){}
+ }
+ if(brilliant){g='!!';label='Brilliant · Thiên tài';cls='grade-best'}
+ else if(h.notation.endsWith('#')){g='#';label='Checkmate · Chiếu hết';cls='grade-best'}
  else if(book&&book.next===h.notation){g='📖';label='Book · khai cuộc mẫu';cls='grade-best'}
- else if(bestMark==='*'||loss<=20){g='*';label='Optimal · nước tối ưu';cls='grade-best'}
+ else if(bestMark==='*'||loss<=20){g='✓';label='Best · nước tối ưu';cls='grade-best'}
  else if(loss<=65){g='!';label='Good · nước tốt';cls='grade-best'}
  else if(loss<=130){g='!?';label='Interesting · đáng chú ý';cls='grade-warn'}
  else if(loss<=250){g='?';label='Inaccuracy · chưa chính xác';cls='grade-warn'}
  else {g='??';label='Blunder · sai lầm lớn';cls='grade-bad'}
  h.grade=g;h.label=label;h.cls=cls;h.comment=label+(Number.isFinite(loss)?' · chênh lệch ước tính '+(loss/100).toFixed(2)+' tốt':'');
- const statKey=({'!!':'brilliant','!':'great','*':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'?!','mistakes':'?','blunders':'??'})[statKey],loss}}));
+ const statKey=({'!!':'brilliant','!':'great','✓':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'?!','mistakes':'?','blunders':'??'})[statKey],loss}}));
  $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Stockfish ASM-JS / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
