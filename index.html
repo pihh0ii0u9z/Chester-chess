@@ -75,7 +75,7 @@
  $('auth-signup').onclick=async()=>{
    const email=$('auth-email').value.trim(),password=$('auth-password').value,name=$('auth-name').value.trim();
    if(!email||password.length<8){show('Nhập email và mật khẩu tối thiểu 8 ký tự.',true);return;}
-   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||'Người chơi'}}});
+   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||'Người chơi'},emailRedirectTo:window.location.origin+'/'} });
    if(error){show(error.message,true);return;}
    if(data.session){await setUser(data.user);modal.style.display='none';show('Tạo tài khoản thành công.');}
    else show('Đã gửi email xác nhận. Kiểm tra hộp thư để kích hoạt tài khoản.');
