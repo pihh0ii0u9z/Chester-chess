@@ -265,7 +265,7 @@ function setGrade(h,loss,bestMark=''){
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
 // Stockfish WASM engine served through same-origin Cloudflare Pages routes.
-const SF_JS='/engine-worker.js';
+const SF_JS='/engine/stockfish.js';
 const SF_WASM='/engine/stockfish-18-lite-single.wasm';
 let sfWorker=null,sfReady=false,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve();
 function initStockfish(){
