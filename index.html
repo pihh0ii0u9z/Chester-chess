@@ -315,15 +315,15 @@ function pseudo(c=turn,b=B,cr=castle,e=ep){
  for(let i=0;i<64;i++){let p=b[i];if(!p||p.c!==c)continue;let r=i>>3,col=i&7,t=p.t;
   if(t==='p'){let d=c==='w'?-1:1,start=c==='w'?6:1,lastR=c==='w'?0:7,rr=r+d;
    if(inside(rr,col)&&!b[ix(rr,col)]){if(rr===lastR)for(let pr of ['q','r','b','n'])add(i,ix(rr,col),{promotion:pr});else{add(i,ix(rr,col));if(r===start&&!b[ix(r+2*d,col)])add(i,ix(r+2*d,col))}}
-   for(let dc of [-1,1]){let cc=col+dc;if(!inside(rr,cc))continue;let to=ix(rr,cc);if((b[to]&&b[to].c!==c)||to===e){if(rr===lastR)for(let pr of ['q','r','b','n'])add(i,to,{promotion:pr,ep:to===e});else add(i,to,{ep:to===e})}}
+   for(let dc of [-1,1]){let cc=col+dc;if(!inside(rr,cc))continue;let to=ix(rr,cc);if((b[to]&&b[to].c!==c)||(to===e&&b[to+(c==='w'?8:-8)]?.c===colorOpp(c)&&b[to+(c==='w'?8:-8)]?.t==='p')){if(rr===lastR)for(let pr of ['q','r','b','n'])add(i,to,{promotion:pr,ep:to===e});else add(i,to,{ep:to===e})}}
   }else if(t==='n'){for(let [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){let rr=r+dr,cc=col+dc;if(inside(rr,cc)&&(!b[ix(rr,cc)]||b[ix(rr,cc)].c!==c))add(i,ix(rr,cc))}}
   else {let dirs=t==='b'?[[-1,-1],[-1,1],[1,-1],[1,1]]:t==='r'?[[-1,0],[1,0],[0,-1],[0,1]]:[[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
    for(let [dr,dc] of dirs){let rr=r+dr,cc=col+dc;while(inside(rr,cc)){let to=ix(rr,cc);if(!b[to])add(i,to);else{if(b[to].c!==c)add(i,to);break}if(t==='k')break;rr+=dr;cc+=dc}}
   }
   if(t==='k'&&r===(c==='w'?7:0)&&col===4&&!inCheck(c,b)){
    let kside=c==='w'?'K':'k',qside=c==='w'?'Q':'q';
-   if(cr.includes(kside)&&!b[ix(r,5)]&&!b[ix(r,6)]&&!attacked(ix(r,5),colorOpp(c),b)&&!attacked(ix(r,6),colorOpp(c),b))add(i,ix(r,6),{castle:'K'});
-   if(cr.includes(qside)&&!b[ix(r,1)]&&!b[ix(r,2)]&&!b[ix(r,3)]&&!attacked(ix(r,3),colorOpp(c),b)&&!attacked(ix(r,2),colorOpp(c),b))add(i,ix(r,2),{castle:'Q'});
+   if(cr.includes(kside)&&b[ix(r,7)]?.c===c&&b[ix(r,7)]?.t==='r'&&!b[ix(r,5)]&&!b[ix(r,6)]&&!attacked(ix(r,5),colorOpp(c),b)&&!attacked(ix(r,6),colorOpp(c),b))add(i,ix(r,6),{castle:'K'});
+   if(cr.includes(qside)&&b[ix(r,0)]?.c===c&&b[ix(r,0)]?.t==='r'&&!b[ix(r,1)]&&!b[ix(r,2)]&&!b[ix(r,3)]&&!attacked(ix(r,3),colorOpp(c),b)&&!attacked(ix(r,2),colorOpp(c),b))add(i,ix(r,2),{castle:'Q'});
   }
  }
  return out
