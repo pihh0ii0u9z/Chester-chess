@@ -43,7 +43,13 @@ body.menu-open .menu-backdrop{opacity:1;visibility:visible}
 .menu-label{font-size:10px;letter-spacing:1.5px;color:#82927d;font-weight:800;padding:14px 12px 4px}
 main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
 .board{width:min(100%,720px);max-width:720px}
-@media(max-width:700px){main.game-view{padding:4px;gap:8px}.panel.left{padding:6px}.board{width:min(100%,calc(100vw - 24px));max-width:720px}.sq{font-size:clamp(25px,9vw,62px)}}
+@media(max-width:700px){
+ main.game-view{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row;max-width:100%;width:100%;padding:4px;gap:10px}
+ main.game-view>.panel{width:100%;min-width:0;box-sizing:border-box}
+ main.game-view>.panel.left{padding:6px}
+ main.game-view .board{display:grid;width:min(100%,calc(100vw - 28px));max-width:760px;aspect-ratio:1/1;margin:0 auto;justify-self:center}
+ main.game-view .sq{font-size:clamp(25px,10vw,66px)}
+}
 @media(min-width:701px) and (max-width:1050px){main.game-view{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.board{width:100%}}
 </style>
 </head>
