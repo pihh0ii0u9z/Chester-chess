@@ -264,26 +264,24 @@ function setGrade(h,loss,bestMark=''){
  $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Stockfish WASM / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
-// Stockfish 19 Lite Single WASM. The engine runs in a dedicated worker.
-const SF_JS='https://cdn.jsdelivr.net/npm/stockfish@19.0.2/stockfish-19-lite-single.js';
-const SF_WASM='https://cdn.jsdelivr.net/npm/stockfish@19.0.2/stockfish-19-lite-single.wasm';
+// Stockfish 19 Lite Single WASM. Served same-origin by a Cloudflare Pages Function.
+const SF_JS='/engine/stockfish-19-lite-single.js';
+const SF_WASM='/engine/stockfish-19-lite-single.wasm';
 let sfWorker=null,sfReady=false,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve();
 function initStockfish(){
  if(sfWorker||sfFailed)return;
  try{
-  const bootstrap=`self.Module={locateFile:(p)=>p.endsWith('.wasm')?'${SF_WASM}':p};importScripts('${SF_JS}');`;
-  const blob=new Blob([bootstrap],{type:'text/javascript'}),url=URL.createObjectURL(blob);
-  sfWorker=new Worker(url);
+  sfWorker=new Worker(SF_JS);
   sfWorker.onmessage=e=>{
    let line=String(e.data||'');
    if(line==='uciok'){sfWorker.postMessage('isready');return}
-   if(line==='readyok'){sfReady=true;$('engine').textContent='✓ Stockfish 19 đã sẵn sàng · engine chạy trực tiếp trên thiết bị.';URL.revokeObjectURL(url);return}
-   if(line.startsWith('info ')){let pv=line.match(/\spv (.+)$/);let sc=scoreFromInfo(line);let mp=line.match(/\smultipv (\d+)/);if(pv&&sc!==null)sfLines[mp?Number(mp[1])-1:0]={score:sc,pv:pv[1]};return;}
-   if(line.startsWith('bestmove ')){if(sfResolve){let bm=line.split(/\s+/)[1];let resolve=sfResolve;sfResolve=null;resolve({bestmove:bm,lines:sfLines||[]})}}
+   if(line==='readyok'){sfReady=true;$('engine').textContent='✓ Stockfish 19 đã sẵn sàng · engine chạy trực tiếp trên thiết bị.';return}
+   if(line.startsWith('info ')){let pv=line.match(/\\spv (.+)$/);let sc=scoreFromInfo(line);let mp=line.match(/\\smultipv (\\d+)/);if(pv&&sc!==null)sfLines[mp?Number(mp[1])-1:0]={score:sc,pv:pv[1]};return;}
+   if(line.startsWith('bestmove ')){if(sfResolve){let bm=line.split(/\\s+/)[1];let resolve=sfResolve;sfResolve=null;resolve({bestmove:bm,lines:sfLines||[]})}}
   };
-  sfWorker.onerror=()=>{sfFailed=true;sfReady=false;URL.revokeObjectURL(url);$('engine').textContent='Không tải được Stockfish. Hãy kiểm tra mạng hoặc mở lại Chester; engine không thay bằng kết quả giả.'};
+  sfWorker.onerror=e=>{sfFailed=true;sfReady=false;$('engine').textContent='Stockfish lỗi khi tải/chạy: '+(e.message||'không rõ nguyên nhân')+'. Hãy tải lại trang; chưa có phân tích giả.'};
   sfWorker.postMessage('uci');
-  setTimeout(()=>{if(!sfReady&&!sfFailed){sfFailed=true;try{sfWorker.terminate()}catch(_){}sfWorker=null;URL.revokeObjectURL(url);$('engine').textContent='Stockfish tải quá lâu. Kiểm tra kết nối Internet rồi tải lại trang.'}},30000);
+  setTimeout(()=>{if(!sfReady&&!sfFailed){sfFailed=true;try{sfWorker.terminate()}catch(_){}sfWorker=null;$('engine').textContent='Stockfish tải quá lâu (60 giây). Kiểm tra mạng rồi tải lại Chester.'}},60000);
  }catch(e){sfFailed=true;$('engine').textContent='Không khởi tạo được Stockfish: '+e.message}
 }
 let sfResolve=null,sfLines=[];
