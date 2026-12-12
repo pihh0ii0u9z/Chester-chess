@@ -146,7 +146,7 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  <div class="row">
   <button class="btn" id="undo">↶ Hoàn tác</button><button class="btn" id="flip">⇅ Lật bàn</button><button class="btn" id="new">Ván mới</button>
  </div>
- <div class="row"><label class="muted">Chế độ</label><select id="mode"><option value="local">2 người cùng máy</option><option value="ai">Đánh với máy (engine cục bộ)</option></select><label class="muted">Độ sâu</label><select id="depth"><option>10</option><option selected>14</option><option>18</option></select></div>
+ <div class="row"><label class="muted">Chế độ</label><select id="mode"><option value="local">2 người cùng máy</option><option value="ai">Đánh với máy (engine cục bộ)</option></select><label class="muted">Độ sâu</label><select id="depth"><option>2</option><option selected>3</option><option>4</option></select></div>
 </section>
 <section class="panel right">
  <div class="feature-panel">
@@ -165,7 +165,7 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  <div class="muted">* Optimal · !! Brilliant · ! Good · !? Interesting · ? Inaccuracy · ?? Blunder · 📖 Book. Nhận diện khai cuộc theo dữ liệu mẫu tích hợp.</div>
 </section>
 </main>
-<div class="footer muted game-view">Bộ quân SVG Cburnett của Colin M. L. Burnett (nguồn Lichess); Chester là dự án độc lập, không liên kết Chess.com. Lưu ý: Bàn cờ và dữ liệu ván chạy trên thiết bị. 12 quân cờ là SVG hình học nhúng trực tiếp, không dùng font/ký tự để vẽ. Chester AI tải từ CDN khi có Internet; không gửi FEN hoặc nước đi lên máy chủ. Nếu engine không tải được, ứng dụng sẽ báo lỗi và không gán nhãn phân tích giả.</div>
+<div class="footer muted game-view">Bộ quân SVG Cburnett của Colin M. L. Burnett (nguồn Lichess); Chester là dự án độc lập, không liên kết Chess.com. Lưu ý: Bàn cờ và dữ liệu ván chạy trên thiết bị. 12 quân cờ là SVG hình học nhúng trực tiếp, không dùng font/ký tự để vẽ. Chester AI tích hợp sẵn, chạy trực tiếp trên thiết bị và không cần tải engine ngoài; không gửi FEN hoặc nước đi lên máy chủ. Nếu engine không tải được, ứng dụng sẽ báo lỗi và không gán nhãn phân tích giả.</div>
 <div class="recommendations game-view">
   <div class="rec"><b>📖 Khai cuộc / Sách giáo khoa</b><div id="bookMove" class="rec-value">Chưa nhận diện khai cuộc</div><small id="bookLine">Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.</small></div>
   <div class="rec"><b>🎯 Nước đi tối ưu</b><div id="bestMove" class="rec-value">Chưa phân tích</div><small id="bestEval">Chester AI sẽ tìm ứng viên tốt nhất.</small></div>
@@ -190,7 +190,7 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
    const action=btn.dataset.menuAction;closeMenu();
    if(action==='home'){showHome();return}
    if(action==='online'){showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
-   if(action==='ai'){showGame();document.getElementById('mode').value='ai';initStockfish();return}
+   if(action==='ai'){showGame();document.getElementById('mode').value='ai';initChesterAI();document.getElementById('new').click();return}
    if(action==='local'){showGame();document.getElementById('mode').value='local';return}
    if(action==='training'){showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80);return}
    if(action==='profile'){document.getElementById('profile-open').click();return}
@@ -399,7 +399,7 @@ function showRecommendations(snapshot,playedMove=null){
 }
 function gradeLast(){
  let h=history[history.length-1];if(!h)return;
- const depth=Number($('depth').value)||14, played=uciOf(h.m), preFen=fenState(h.snapshot);
+ const depth=Number($('depth').value)||3, played=uciOf(h.m), preFen=fenState(h.snapshot);
  const fallback=()=>{let candidates=topCandidates(h.snapshot,2);let chosen=candidates.find(x=>uciOf(x.m)===played),best=candidates[0];let loss=best&&chosen?Math.max(0,best.score-chosen.score):999;setGrade(h,loss,chosen&&best&&uciOf(best.m)===played?'*':'');};
  if(!sfReady){h.grade='';h.label='';$('grade').textContent='Chưa đánh giá: Chester AI chưa sẵn sàng';$('detail').textContent='Không gán nhãn bằng engine dự phòng. Hãy tải Chester AI thành công rồi phân tích lại.';renderMoves();return}
  $('grade').textContent='Đang chấm bằng Chester AI…';
@@ -442,7 +442,7 @@ function setGrade(h,loss,bestMark=''){
  $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Chester AI / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
-// Chester AI engine loaded from jsDelivr CDN.
+// Chester AI is built into this page.
 // Chester AI: lightweight built-in alpha-beta chess engine. No external worker/CDN required.
 let sfWorker=null,sfReady=true,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve(),sfResolve=null,sfLines=[];
 function initChesterAI(){
@@ -463,7 +463,7 @@ function engineSearch(position,depth,multipv=1){
  const run=()=>{
   const snap=engineSnapshotFromFen(position);
   const requested=Number(depth)||3;
-  const searchDepth=Math.max(2,Math.min(4,requested<=10?2:requested<=14?3:4));
+  const searchDepth=Math.max(2,Math.min(4,requested));
   const candidates=topCandidates(snap,searchDepth);
   sfLines=candidates.slice(0,Math.max(1,Math.min(3,multipv))).map(x=>({score:x.score,pv:uciOf(x.m)}));
   return {bestmove:candidates[0]?uciOf(candidates[0].m):'0000',lines:sfLines};
@@ -496,7 +496,7 @@ function pieceSvg(p){const img=document.createElement('img'),color=p.c==='w'?'w'
 function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceSvg(B[i]));el.onclick=()=>tap(i);bd.append(el)}
  $('turn').textContent=turn==='w'?'Lượt Trắng':'Lượt Đen';$('state').textContent=moves().length===0?(inCheck(turn,B)?'Chiếu hết!':'Hòa'):(inCheck(turn,B)?'Đang bị chiếu':'Chọn quân rồi chọn ô muốn đi');renderMoves()}
 function tap(i){if(thinking||(onlineMode&&turn!==onlineColor))return;let p=B[i];if(selected!==null&&legal.some(m=>m.to===i)){let m=legal.find(m=>m.to===i);if(m.promotion){let choice=prompt('Phong cấp: q = Hậu, r = Xe, b = Tượng, n = Mã','q')||'q';m={...m,promotion:['q','r','b','n'].includes(choice)?choice:'q'}}play(m);if($('mode').value==='ai'&&turn==='b')setTimeout(aiMove,80);return}if(p&&p.c===turn){selected=i;legal=moves().filter(m=>m.from===i)}else{selected=null;legal=[]}render()}
-function aiMove(){thinking=true;$('state').textContent='Chester AI đang tính…';let depth=Number($('depth').value)||10;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Chester AI trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Chester AI lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Chester AI chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
+function aiMove(){thinking=true;$('state').textContent='Chester AI đang tính…';let depth=Number($('depth').value)||3;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Chester AI trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Chester AI lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Chester AI chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
 
 function loadFen(position){
  const f=position.trim().split(/\s+/),rows=f[0].split('/');
@@ -537,7 +537,7 @@ const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode)
 
 function renderMoves(){let h=history;if(!h.length){$('moves').innerHTML='<span class="muted">Chưa có nước đi</span>';return}let out='';for(let i=0;i<h.length;i+=2)out+=`<div class="move"><b>${i/2+1}.</b><span>${h[i].notation} <em class="tag" title="${h[i].label||''}">${h[i].grade||''}</em></span><span>${h[i+1]?.notation||''} <em class="tag" title="${h[i+1]?.label||''}">${h[i+1]?.grade||''}</em></span></div>`;$('moves').innerHTML=out}
 function undo(){if(!history.length)return;let n=$('mode').value==='ai'?Math.min(2,history.length):1;while(n--)history.pop();let keep=history.slice();initial();for(let h of keep){let m=moves().find(m=>m.from===h.m.from&&m.to===h.m.to&&m.promotion===h.m.promotion);if(m)play(m)}}
-$('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Chester AI chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'Chester AI':'—';$('engine').textContent=sfReady?'✓ Chester AI đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Chester AI chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Chester AI…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initChesterAI()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Chester AI · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Chester AI';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Chester AI · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Chester AI lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Chester AI chưa sẵn sàng. Không thể phân tích vị trí; hãy kiểm tra mạng/CDN.';thinking=false}};
+$('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Chester AI chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'Chester AI':'—';$('engine').textContent=sfReady?'✓ Chester AI đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Chester AI chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Chester AI…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initChesterAI()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Chester AI · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Chester AI';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Chester AI · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Chester AI lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Chester AI chưa sẵn sàng. Không thể phân tích vị trí bằng engine cục bộ.';thinking=false}};
 $('copy').onclick=()=>{let p='[Event "Chester"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *';navigator.clipboard?.writeText(p).then(()=>$('engine').textContent='Đã sao chép PGN.').catch(()=>$('engine').textContent=p)};
 $('download').onclick=()=>{let p='[Event "Chester"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain'}));a.download='chester-game.pgn';a.click();URL.revokeObjectURL(a.href)};
 initial();
@@ -546,7 +546,7 @@ initial();
  boardEl.classList.add('theme-'+savedTheme);themeSelect.value=savedTheme;pieceSelect.value=pieceStyle;
  themeSelect.onchange=()=>{boardEl.classList.remove('theme-green','theme-brown','theme-blue','theme-purple');boardEl.classList.add('theme-'+themeSelect.value);localStorage.setItem('chester-board-theme',themeSelect.value)};
  pieceSelect.onchange=()=>{pieceStyle=pieceSelect.value;localStorage.setItem('chester-piece-style',pieceStyle);render()};
- $('eval').textContent='Chester AI';$('engine').textContent='Đang chuẩn bị Chester AI… Vui lòng chờ trong giây lát; bạn vẫn có thể xem bàn cờ và chơi hai người.';render();initChesterAI();
+ $('eval').textContent='Chester AI';$('engine').textContent='Chester AI đã sẵn sàng · chạy trực tiếp trên thiết bị.';render();initChesterAI();
 })();
 </script>
 </body></html>
