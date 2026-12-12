@@ -7,12 +7,4 @@ self.addEventListener("unhandledrejection", function (event) {
   const reason = event.reason && (event.reason.stack || event.reason.message) || String(event.reason || "unknown");
   self.postMessage("chester-worker-rejection:" + reason);
 });
-self.Module = {
-  locateFile: function (path) {
-    if (path.endsWith(".wasm")) {
-      return "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish-18-lite-single.wasm?download=true";
-    }
-    return path;
-  }
-};
-importScripts("/engine/stockfish-18-lite-single.js");
+importScripts("/engine/stockfish.js");
