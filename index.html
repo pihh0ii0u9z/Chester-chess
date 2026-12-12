@@ -331,12 +331,12 @@ function setGrade(h,loss,bestMark=''){
  else if(h.notation.endsWith('#')){g='#';label='Checkmate · Chiếu hết';cls='grade-best'}
  else if(book&&book.next===h.notation){g='📖';label='Book · khai cuộc mẫu';cls='grade-best'}
  else if(bestMark==='*'||loss<=20){g='✓';label='Best · nước tối ưu';cls='grade-best'}
- else if(loss<=65){g='!';label='Good · nước tốt';cls='grade-best'}
+ else if(loss<=65){g='!';label='Great · xuất sắc';cls='grade-best'}
  else if(loss<=130){g='!?';label='Interesting · đáng chú ý';cls='grade-warn'}
  else if(loss<=250){g='?';label='Inaccuracy · chưa chính xác';cls='grade-warn'}
  else {g='??';label='Blunder · sai lầm lớn';cls='grade-bad'}
  h.grade=g;h.label=label;h.cls=cls;h.comment=label+(Number.isFinite(loss)?' · chênh lệch ước tính '+(loss/100).toFixed(2)+' tốt':'');
- const statKey=({'!!':'brilliant','!':'great','✓':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'?!','mistakes':'?','blunders':'??'})[statKey],loss}}));
+ const statKey=({'!!':'brilliant','!':'great','✓':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'!?','mistakes':'?','blunders':'??'})[statKey],loss}}));
  $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Stockfish ASM-JS / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
