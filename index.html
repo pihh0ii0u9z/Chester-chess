@@ -190,7 +190,7 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
    const action=btn.dataset.menuAction;closeMenu();
    if(action==='home'){showHome();return}
    if(action==='online'){showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
-   if(action==='ai'){showGame();document.getElementById('mode').value='ai';initChesterAI();document.getElementById('new').click();return}
+   if(action==='ai'){showGame();document.getElementById('mode').value='ai';document.getElementById('new').click();return}
    if(action==='local'){showGame();document.getElementById('mode').value='local';return}
    if(action==='training'){showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80);return}
    if(action==='profile'){document.getElementById('profile-open').click();return}
