@@ -1,6 +1,6 @@
 const assets = {
   "stockfish-18-lite-single.js": "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish-18-lite-single.js",
-  "stockfish.wasm": "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish.wasm?download=true"
+  "stockfish-18-lite-single.wasm": "https://huggingface.co/cstr/stockfish-js-wasm/resolve/main/stockfish-18-lite-single.wasm?download=true"
 };
 
 export async function onRequest({ params }) {
