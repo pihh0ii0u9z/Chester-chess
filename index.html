@@ -9,7 +9,7 @@
 .home{max-width:1120px;margin:28px auto;padding:24px 16px}.hero{background:radial-gradient(circle at 85% 15%,#466b3d 0,transparent 34%),linear-gradient(135deg,#263a2c,#17251f);border:1px solid #3c4a5b;border-radius:22px;padding:clamp(24px,6vw,54px);text-align:center}.hero h2{font-size:clamp(30px,7vw,48px);margin:8px 0 12px}.hero p{color:#c4ccd6;max-width:560px;margin:0 auto 22px;line-height:1.6}.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.home-tile{border:1px solid #343d49;transition:transform .18s,border-color .18s}.home-tile:hover{transform:translateY(-3px);border-color:#81b64c}.home-tile b{font-size:17px}.home-tile{background:var(--panel);border-radius:14px;padding:16px}.home-tile b{display:block;margin-bottom:6px}.game-view{display:none!important}body.playing .game-view{display:grid!important}body.playing .footer.game-view,body.playing .recommendations.game-view{display:block!important}@media(max-width:650px){.home{margin:10px auto;padding:12px}.home-grid{grid-template-columns:1fr}}\n  </style>
 </head>
 <body>
-<header style="gap:10px;flex-wrap:wrap"><h1>♞ Chester</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="auth-status">Chưa đăng nhập</span><button class="btn" id="home-return" hidden>⌂ Trang chủ</button><button class="btn primary" id="auth-open">Đăng nhập / Tạo tài khoản</button><button class="btn" id="auth-logout" hidden>Đăng xuất</button></div></header>
+<header style="gap:10px;flex-wrap:wrap"><h1>♞ Chester</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="auth-status">Chưa đăng nhập</span><button class="btn" id="home-return" hidden>⌂ Trang chủ</button><button class="btn" id="profile-open" hidden>👤 Hồ sơ</button><button class="btn primary" id="auth-open">Đăng nhập / Tạo tài khoản</button><button class="btn" id="auth-logout" hidden>Đăng xuất</button></div></header>
 
 <div id="auth-modal" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px">
  <section class="panel" style="width:min(100%,390px);box-shadow:0 20px 70px #0008">
@@ -23,6 +23,34 @@
  </section>
 </div>
 
+<div id="profile-modal" style="display:none;position:fixed;inset:0;background:#000c;z-index:21;align-items:center;justify-content:center;padding:12px;overflow:auto">
+ <section class="panel" style="width:min(100%,620px);max-height:95vh;overflow:auto">
+  <div class="row" style="justify-content:space-between"><b>♞ Hồ sơ người chơi</b><button class="btn" id="profile-close">Đóng</button></div>
+  <div class="row" style="align-items:center;gap:14px">
+   <img id="profile-avatar" alt="Ảnh đại diện" src="" style="width:88px;height:88px;border-radius:50%;object-fit:cover;background:#343c4b;border:2px solid #81b64c">
+   <div style="flex:1;min-width:160px"><div id="profile-name" style="font-size:22px;font-weight:800">Người chơi</div><div id="profile-elo" class="muted">0 Elo</div><label class="btn" style="display:inline-block;margin-top:8px">Đổi ảnh đại diện<input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none"></label></div>
+  </div>
+  <div class="row"><label class="small" for="profile-display-name">Tên hiển thị</label><input id="profile-display-name" class="field" maxlength="24" placeholder="Tên người chơi"><button class="btn primary" id="profile-save">Lưu tên</button></div>
+  <div class="home-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="home-tile"><b id="stat-games">0</b><span class="muted">Ván đã chơi</span></div>
+   <div class="home-tile"><b id="stat-wins">0</b><span class="muted">Thắng</span></div>
+   <div class="home-tile"><b id="stat-draws">0</b><span class="muted">Hòa</span></div>
+   <div class="home-tile"><b id="stat-losses">0</b><span class="muted">Thua</span></div>
+   <div class="home-tile"><b id="stat-winrate">0%</b><span class="muted">Tỷ lệ thắng</span></div>
+   <div class="home-tile"><b id="stat-accuracy">—</b><span class="muted">Chính xác TB</span></div>
+  </div>
+  <div class="section">Thống kê nước đi đã phân tích</div>
+  <div class="home-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="home-tile"><b id="stat-brilliant">0</b><span class="muted">!! Thiên tài</span></div>
+   <div class="home-tile"><b id="stat-great">0</b><span class="muted">! Xuất sắc</span></div>
+   <div class="home-tile"><b id="stat-good">0</b><span class="muted">✓ Tốt</span></div>
+   <div class="home-tile"><b id="stat-inaccuracies">0</b><span class="muted">?! Chưa chính xác</span></div>
+   <div class="home-tile"><b id="stat-mistakes">0</b><span class="muted">? Sai lầm</span></div>
+   <div class="home-tile"><b id="stat-blunders">0</b><span class="muted">?? Ngớ ngẩn</span></div>
+  </div>
+  <div id="profile-message" class="muted" role="status"></div>
+ </section>
+</div>
 <section class="home" id="home-page">
  <div class="hero">
   <div style="font-size:42px">♞</div><h2>Chào mừng đến Chester</h2>
@@ -88,13 +116,42 @@
  if(!window.supabase || !window.supabase.createClient){status.textContent='Không tải được dịch vụ tài khoản';return;}
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
  const show=(text,isError=false)=>{message.textContent=text;message.className=isError?'bad':'good'};
+ let currentUser=null,profileData=null;
  const setUser=async user=>{
-   if(!user){status.textContent='Chưa đăng nhập';$('auth-logout').hidden=true;$('auth-open').hidden=false;return;}
-   $('auth-logout').hidden=false;$('auth-open').hidden=true;
-   const {data,error}=await client.from('profiles').select('display_name,rating').eq('id',user.id).maybeSingle();
-   status.textContent=(data?.display_name||user.email||'Người chơi')+' · '+(data?.rating??1200)+' Elo';
+   currentUser=user||null;window.chesterUser=currentUser;
+   if(!user){status.textContent='Chưa đăng nhập';$('auth-logout').hidden=true;$('auth-open').hidden=false;$('profile-open').hidden=true;return;}
+   $('auth-logout').hidden=false;$('auth-open').hidden=true;$('profile-open').hidden=false;
+   const {data,error}=await client.from('profiles').select('display_name,rating,avatar_url,games_played,wins,draws,losses,brilliant_moves,great_moves,good_moves,inaccuracies,mistakes,blunders,accuracy_avg,analyzed_moves').eq('id',user.id).maybeSingle();
+   profileData=data||{};status.textContent=(data?.display_name||user.email||'Người chơi')+' · '+(data?.rating??0)+' Elo';
    if(error) console.warn('Chester profile:',error.message);
+   if($('profile-modal').style.display==='flex')loadProfile();
  };
+ const loadProfile=async()=>{
+  if(!currentUser)return;
+  const {data,error}=await client.from('profiles').select('display_name,rating,avatar_url,games_played,wins,draws,losses,brilliant_moves,great_moves,good_moves,inaccuracies,mistakes,blunders,accuracy_avg,analyzed_moves').eq('id',currentUser.id).maybeSingle();
+  if(error){$('profile-message').textContent='Không tải được hồ sơ: '+error.message;return}
+  profileData=data||{};
+  $('profile-name').textContent=data.display_name||'Người chơi';$('profile-elo').textContent=(data.rating??0)+' Elo';
+  $('profile-display-name').value=data.display_name||'';
+  $('profile-avatar').src=data.avatar_url||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23343c4b%22/%3E%3Ctext x=%2250%22 y=%2267%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22%3E♟%3C/text%3E%3C/svg%3E';
+  const n=k=>Number(data[k]||0);
+  ['games','wins','draws','losses'].forEach(k=>$('stat-'+k).textContent=n(k==='games'?'games_played':k));
+  $('stat-winrate').textContent=(n('games_played')?Math.round(n('wins')/n('games_played')*100):0)+'%';
+  $('stat-accuracy').textContent=n('analyzed_moves')?n('accuracy_avg').toFixed(1)+'%':'—';
+  ['brilliant','great','good','inaccuracies','mistakes','blunders'].forEach(k=>$('stat-'+k).textContent=n(k==='brilliant'?'brilliant_moves':k==='great'?'great_moves':k==='good'?'good_moves':k));
+ };
+ $('profile-open').onclick=async()=>{$('profile-modal').style.display='flex';$('profile-message').textContent='Đang tải hồ sơ…';await loadProfile()};
+ $('profile-close').onclick=()=>$('profile-modal').style.display='none';
+ $('profile-modal').addEventListener('click',e=>{if(e.target===$('profile-modal'))$('profile-modal').style.display='none'});
+ $('profile-save').onclick=async()=>{if(!currentUser)return;const name=$('profile-display-name').value.trim();if(!name){$('profile-message').textContent='Tên hiển thị không được để trống.';return}const {error}=await client.from('profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('id',currentUser.id);$('profile-message').textContent=error?'Lỗi: '+error.message:'Đã lưu tên hiển thị.';if(!error)await loadProfile()};
+ $('avatar-file').onchange=async e=>{const file=e.target.files?.[0];if(!file||!currentUser)return;if(file.size>2*1024*1024){$('profile-message').textContent='Ảnh tối đa 2 MB.';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path=currentUser.id+'/'+Date.now()+'.'+ext;$('profile-message').textContent='Đang tải ảnh…';const {error:upErr}=await client.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(upErr){$('profile-message').textContent='Tải ảnh lỗi: '+upErr.message;return}const {data:pub}=client.storage.from('avatars').getPublicUrl(path);const {error}=await client.from('profiles').update({avatar_url:pub.publicUrl,updated_at:new Date().toISOString()}).eq('id',currentUser.id);$('profile-message').textContent=error?'Lỗi lưu ảnh: '+error.message:'Đã cập nhật ảnh đại diện.';if(!error)await loadProfile()};
+ window.addEventListener('chester-move-graded',async e=>{
+  if(!currentUser)return;const key=e.detail?.grade;const field={'!!':'brilliant_moves','!':'great_moves','✓':'good_moves','?!':'inaccuracies','?':'mistakes','??':'blunders'}[key];if(!field)return;
+  const {data,error}=await client.from('profiles').select('analyzed_moves,accuracy_avg,'+field).eq('id',currentUser.id).maybeSingle();if(error||!data)return;
+  const total=Number(data.analyzed_moves||0),oldAvg=Number(data.accuracy_avg||0),acc=Math.max(0,100-Number(e.detail.loss||0)/10);
+  const patch={analyzed_moves:total+1,accuracy_avg:Math.round(((oldAvg*total+acc)/(total+1))*100)/100,[field]:Number(data[field]||0)+1,updated_at:new Date().toISOString()};
+  const {error:saveErr}=await client.from('profiles').update(patch).eq('id',currentUser.id);if(!saveErr&&$('profile-modal').style.display==='flex')loadProfile();
+ });
  $('auth-open').onclick=()=>{modal.style.display='flex';show('');};
  $('auth-close').onclick=()=>modal.style.display='none';
  modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
@@ -266,6 +323,7 @@ function setGrade(h,loss,bestMark=''){
  else if(loss<=250){g='?';label='Inaccuracy · chưa chính xác';cls='grade-warn'}
  else {g='??';label='Blunder · sai lầm lớn';cls='grade-bad'}
  h.grade=g;h.label=label;h.cls=cls;h.comment=label+(Number.isFinite(loss)?' · chênh lệch ước tính '+(loss/100).toFixed(2)+' tốt':'');
+ const statKey=({'!!':'brilliant','!':'great','*':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('chester-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'?!','mistakes':'?','blunders':'??'})[statKey],loss}}));
  $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Stockfish ASM-JS / depth '+$('depth').value+'</div>';
  $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
 }
