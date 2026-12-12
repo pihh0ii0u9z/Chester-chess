@@ -4,19 +4,21 @@ export async function onRequest({ params }) {
   const file = params.file;
   if (!allowed.has(file)) return new Response("Not found", { status: 404 });
 
-  const upstreamUrl = "https://cdn.jsdelivr.net/npm/stockfish@19.0.2/" + file;
-  const upstream = await fetch(upstreamUrl, {
-    cf: { cacheEverything: true, cacheTtl: 86400 }
-  });
+  try {
+    const upstream = await fetch("https://cdn.jsdelivr.net/npm/stockfish@19.0.2/" + file, {
+      cf: { cacheEverything: true, cacheTtl: 86400 }
+    });
+    if (!upstream.ok) return new Response("Stockfish CDN returned " + upstream.status, { status: 502 });
 
-  const headers = new Headers(upstream.headers);
-  headers.set("Cache-Control", "public, max-age=86400");
-  headers.set("Access-Control-Allow-Origin", "*");
-  if (file.endsWith(".js")) headers.set("Content-Type", "text/javascript; charset=utf-8");
-  if (file.endsWith(".wasm")) headers.set("Content-Type", "application/wasm");
-
-  return new Response(upstream.body, {
-    status: upstream.status,
-    headers
-  });
+    // Build clean headers: do not forward upstream content-encoding/content-length
+    // because the edge fetch may already have decoded the response body.
+    const headers = new Headers({
+      "Cache-Control": "public, max-age=86400",
+      "Access-Control-Allow-Origin": "*",
+      "Content-Type": file.endsWith(".wasm") ? "application/wasm" : "text/javascript; charset=utf-8"
+    });
+    return new Response(upstream.body, { status: 200, headers });
+  } catch (error) {
+    return new Response("Stockfish proxy error: " + (error && error.message || String(error)), { status: 502 });
+  }
 }
