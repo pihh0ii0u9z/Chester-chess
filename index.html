@@ -486,16 +486,25 @@ function engineSearch(position,depth,multipv=1){
 }
 
 function pieceImage(p){
- const img=document.createElement('img'),color=p.c==='w'?'w':'b',piece=String(p.t||'').toUpperCase();
- img.className='piece-img '+pieceStyle;img.alt=(p.c==='w'?'Trắng ':'Đen ')+piece;img.draggable=false;
- const file=color+piece+'.svg';
- const primary='https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/staunty/'+file;
- const backup='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+file;
- img.onerror=()=>{if(img.dataset.fallback!=='1'){img.dataset.fallback='1';img.src=backup;return;}
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');
+ const color=p.c==='w'?'w':'b',piece=String(p.t||'').toUpperCase();
  const glyphs={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
  const dark={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
- const fallback=document.createElement('span');fallback.className='piece-text-fallback';fallback.textContent=color==='w'?glyphs[piece]:dark[piece];fallback.setAttribute('aria-label',img.alt);img.replaceWith(fallback);};
- img.src=primary;return img;
+ svg.setAttribute('viewBox','0 0 100 100');
+ svg.setAttribute('class','piece-img '+pieceStyle);
+ svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',(color==='w'?'Trắng ':'Đen ')+piece);
+ svg.setAttribute('focusable','false');
+ const shadow=document.createElementNS(ns,'text');
+ shadow.setAttribute('x','50');shadow.setAttribute('y','79');shadow.setAttribute('text-anchor','middle');
+ shadow.setAttribute('font-size','88');shadow.setAttribute('font-family','DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols, serif');
+ shadow.setAttribute('fill',color==='w'?'#252525':'#f5f5f5');
+ shadow.setAttribute('stroke',color==='w'?'#f5f5f5':'#222');
+ shadow.setAttribute('stroke-width','1.8');shadow.setAttribute('paint-order','stroke');
+ shadow.textContent=color==='w'?glyphs[piece]:dark[piece];
+ svg.appendChild(shadow);
+ return svg;
 }
 function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceImage(B[i]));el.onclick=()=>tap(i);bd.append(el)}
  $('turn').textContent=turn==='w'?'Lượt Trắng':'Lượt Đen';$('state').textContent=moves().length===0?(inCheck(turn,B)?'Chiếu hết!':'Hòa'):(inCheck(turn,B)?'Đang bị chiếu':'Chọn quân rồi chọn ô muốn đi');renderMoves()}
