@@ -374,12 +374,14 @@ function openingInfo(prefix){
  let o=matches[0],next=o.line[prefix.length]||null;
  return {name:o.name,next,complete:!next,line:o.line.slice(0,Math.min(o.line.length,prefix.length+1)).join(' ')};
 }
-function moveText(m,s,c,b,cr,e){
- let oldB=B,oldTurn=turn,oldCastle=castle,oldEp=ep;
- B=b;turn=c;castle=cr;ep=e;
- let text=san(m,moves(c,b,cr,e));
- B=oldB;turn=oldTurn;castle=oldCastle;ep=oldEp;
- return text;
+function moveText(m,c,b,cr,e){
+ const oldB=B,oldTurn=turn,oldCastle=castle,oldEp=ep;
+ try{
+  B=b;turn=c;castle=cr;ep=e;
+  return san(m,moves(c,b,cr,e));
+ }finally{
+  B=oldB;turn=oldTurn;castle=oldCastle;ep=oldEp;
+ }
 }
 function topCandidates(snapshot,depth=2){
  let ms=pseudo(snapshot.turn,snapshot.b,snapshot.castle,snapshot.ep).filter(m=>!inCheck(snapshot.turn,apply(m,snapshot.b,snapshot.turn,snapshot.castle,snapshot.ep).b));
