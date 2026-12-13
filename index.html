@@ -84,6 +84,18 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  main.game-view .sq{font-size:clamp(25px,10vw,66px)}
 }
 @media(min-width:701px) and (max-width:1050px){main.game-view{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.board{width:100%}}
+
+/* Qavrixa homepage V5.1 */
+.learn-section{padding-top:6px}
+.learn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.learn-card{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:19px;background:linear-gradient(135deg,#202d22,#18221a);border:1px solid #354735;border-radius:14px;color:#f4f6f1;cursor:pointer;min-height:112px;transition:transform .18s,border-color .18s}
+.learn-card:hover{transform:translateY(-3px);border-color:#8ab85c}
+.learn-card>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:6px}
+.learn-card b{font-size:15px}.learn-card small{font-size:12px;line-height:1.6;color:#aab5a6}
+.learn-card>i{font-style:normal;color:#b9df8e;font-size:22px}
+.learn-symbol{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:#3c5935;color:#c0e69a;font-size:25px}
+@media(max-width:650px){.learn-grid{grid-template-columns:1fr}.learn-card{min-height:96px;padding:15px}}
+
 </style>
 </head>
 <body>
@@ -144,11 +156,11 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  </section>
 </div>
 <section class="home" id="home-page">
- <nav class="home-nav"><div class="brand-mark">♞ <span>QAVRIXA</span></div><div class="nav-links"><a href="#home-modes">Chế độ chơi</a><a href="#home-training">Luyện tập</a><a href="#home-about">Giới thiệu</a></div><button class="btn nav-account" id="home-account">Đăng nhập</button></nav>
+ <nav class="home-nav"><div class="brand-mark">♞ <span>QAVRIXA</span></div><div class="nav-links"><a href="#home-modes">Chơi cờ</a><a href="#home-learn">Học & luyện</a><a href="#home-about">Giới thiệu</a></div><button class="btn nav-account" id="home-account">Đăng nhập</button></nav>
  <div class="landing-hero">
   <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> SÂN CHƠI CỜ VUA CỦA BẠN</div>
-   <h2>Mỗi nước đi<br><em>một chiến thuật.</em></h2>
-   <p>Đấu với bạn bè, thử sức cùng Qavrixa AI và rèn tư duy qua những bài tập cờ vua. Bắt đầu ván tiếp theo ngay hôm nay.</p>
+   <h2>Chơi cờ.<br><em>Tiến bộ mỗi ngày.</em></h2>
+   <p>Tìm đối thủ, đấu cùng bạn bè hoặc thử sức với Qavrixa AI. Luyện chiến thuật và xem lại những nước đi để chơi tốt hơn sau mỗi ván.</p>
    <div class="hero-actions"><button class="btn primary hero-main" id="home-play">♟ Chơi ngay</button><button class="btn hero-secondary" id="home-online">♜ Đấu online</button></div>
    <div class="hero-note"><span>♙</span> Miễn phí bắt đầu <i>·</i> <span>♘</span> Phân tích nước đi <i>·</i> <span>♗</span> Luyện tập chiến thuật</div>
   </div>
@@ -165,10 +177,17 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  </div>
  <section class="home-section" id="home-modes"><div class="section-heading"><div><span class="eyebrow">CHỌN CÁCH CHƠI</span><h3>Sẵn sàng vào ván?</h3></div><span class="muted">Chọn chế độ phù hợp với bạn</span></div>
   <div class="mode-grid">
-   <button class="mode-card mode-online" id="home-online-card"><span class="mode-icon">♟</span><b>Đấu online</b><small>Thách đấu bạn bè bằng mã phòng.</small><span class="mode-link">Tạo trận <i>→</i></span></button>
+   <button class="mode-card mode-online" id="home-online-card"><span class="mode-icon">♟</span><b>Đấu online</b><small>Tìm đối thủ hoặc tạo phòng riêng để mời bạn.</small><span class="mode-link">Tạo trận <i>→</i></span></button>
    <button class="mode-card" id="home-ai"><span class="mode-icon">♞</span><b>Đấu với máy</b><small>Thử sức với engine Qavrixa AI.</small><span class="mode-link">Chơi với máy <i>→</i></span></button>
    <button class="mode-card" id="home-local"><span class="mode-icon">♙</span><b>Hai người một máy</b><small>Chơi trực tiếp cùng bạn bên cạnh.</small><span class="mode-link">Bắt đầu <i>→</i></span></button>
-   <button class="mode-card" id="home-training"><span class="mode-icon">✦</span><b>Luyện tập</b><small>Giải bài chiếu hết và chiến thuật.</small><span class="mode-link">Luyện ngay <i>→</i></span></button>
+   <button class="mode-card" id="home-training"><span class="mode-icon">✦</span><b>Luyện tập</b><small>Thử sức với các thế cờ và bài tập chiến thuật.</small><span class="mode-link">Luyện ngay <i>→</i></span></button>
+  </div>
+ </section>
+ <section class="home-section learn-section" id="home-learn">
+  <div class="section-heading"><div><span class="eyebrow">LUYỆN TẬP & PHÂN TÍCH</span><h3>Chơi hay hơn qua từng ván</h3></div><span class="muted">Công cụ để cải thiện lối chơi</span></div>
+  <div class="learn-grid">
+   <button class="learn-card" id="home-learn-puzzles"><span class="learn-symbol">✦</span><span><b>Bài tập chiến thuật</b><small>Giải thế cờ, tìm nước đi mạnh và luyện khả năng tính toán.</small></span><i>→</i></button>
+   <button class="learn-card" id="home-learn-analysis"><span class="learn-symbol">⌕</span><span><b>Phân tích ván cờ</b><small>Mở bàn cờ và dùng công cụ phân tích để xem lại ván đấu.</small></span><i>→</i></button>
   </div>
  </section>
  <section class="home-bottom" id="home-about"><div><span class="eyebrow">QAVRIXA CHESS</span><h3>Học hỏi. Thi đấu. Tiến bộ.</h3><p>Một nơi để bạn luyện tập và tận hưởng cờ vua — từ những ván đầu tiên đến các trận đấu căng thẳng.</p></div><div class="bottom-stat"><b>♜</b><span>Phân tích với Qavrixa AI</span></div><div class="bottom-stat"><b>♛</b><span>Hồ sơ và thống kê</span></div><div class="bottom-stat"><b>♚</b><span>Chơi trên điện thoại</span></div></section>
@@ -246,6 +265,8 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
   document.getElementById('home-ai').addEventListener('click',()=>{showGame();document.getElementById('mode').value='ai'});
   document.getElementById('home-local').addEventListener('click',()=>{showGame();document.getElementById('mode').value='local'});
   document.getElementById('home-training').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80)});
+  document.getElementById('home-learn-puzzles').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80)});
+  document.getElementById('home-learn-analysis').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('analyze').scrollIntoView({behavior:'smooth',block:'center'}),100)});
   document.getElementById('home-account').addEventListener('click',()=>document.getElementById('auth-open').click());
  })();
  </script>
