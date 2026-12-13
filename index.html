@@ -488,9 +488,9 @@ function engineSearch(position,depth,multipv=1){
 function pieceImage(p){
  const img=document.createElement('img'),color=p.c==='w'?'w':'b',piece=String(p.t||'').toUpperCase();
  img.className='piece-img '+pieceStyle;img.alt=(p.c==='w'?'Trắng ':'Đen ')+piece;img.draggable=false;
- const file=color+piece+'.png';
- const primary='https://cdn.jsdelivr.net/gh/oakmac/chessboardjs@1.0.0/website/img/chesspieces/wikipedia/'+file;
- const backup='https://chessboardjs.com/img/chesspieces/wikipedia/'+file;
+ const file=color+piece+'.svg';
+ const primary='https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/staunty/'+file;
+ const backup='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+file;
  img.onerror=()=>{if(img.dataset.fallback!=='1'){img.dataset.fallback='1';img.src=backup;return;}
  const glyphs={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
  const dark={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
