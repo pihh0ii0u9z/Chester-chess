@@ -7,13 +7,13 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="googlebot" content="index,follow">
 <meta name="theme-color" content="#101610">
-<link rel="canonical" href="https://veychess-chess.pages.dev/">
+<link rel="canonical" href="https://chester-chess.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Qavrixa Chess">
 <meta property="og:title" content="Qavrixa Chess – Chơi cờ vua online miễn phí">
 <meta property="og:description" content="Đấu cờ vua online, tìm đối thủ, chơi với máy và luyện tập chiến thuật cùng Qavrixa Chess.">
-<meta property="og:url" content="https://veychess-chess.pages.dev/">
+<meta property="og:url" content="https://chester-chess.pages.dev/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Qavrixa Chess – Chơi cờ vua online miễn phí">
 <meta name="twitter:description" content="Chơi cờ vua miễn phí trên trình duyệt với Qavrixa Chess.">
@@ -23,7 +23,7 @@
   "@type": "WebApplication",
   "name": "Qavrixa Chess",
   "alternateName": "Qavrixa",
-  "url": "https://veychess-chess.pages.dev/",
+  "url": "https://chester-chess.pages.dev/",
   "description": "Nền tảng chơi cờ vua miễn phí trên trình duyệt, hỗ trợ đấu online, chơi với máy và luyện tập chiến thuật.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
@@ -630,7 +630,7 @@ function renderMoves(){let h=history;if(!h.length){$('moves').innerHTML='<span c
 function undo(){if(!history.length)return;let n=$('mode').value==='ai'?Math.min(2,history.length):1;while(n--)history.pop();let keep=history.slice();initial();for(let h of keep){let m=moves().find(m=>m.from===h.m.from&&m.to===h.m.to&&m.promotion===h.m.promotion);if(m)play(m)}}
 $('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Qavrixa AI chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'Qavrixa AI':'—';$('engine').textContent=sfReady?'✓ Qavrixa AI đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Qavrixa AI chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Qavrixa AI…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initChesterAI()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Qavrixa AI · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Qavrixa AI';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Qavrixa AI · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Qavrixa AI lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Qavrixa AI chưa sẵn sàng. Không thể phân tích vị trí bằng engine cục bộ.';thinking=false}};
 $('copy').onclick=()=>{let p='[Event "Qavrixa"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *';navigator.clipboard?.writeText(p).then(()=>$('engine').textContent='Đã sao chép PGN.').catch(()=>$('engine').textContent=p)};
-$('download').onclick=()=>{let p='[Event "Qavrixa"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain'}));a.download='veychess-game.pgn';a.click();URL.revokeObjectURL(a.href)};
+$('download').onclick=()=>{let p='[Event "Qavrixa"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain'}));a.download='qavrixa-game.pgn';a.click();URL.revokeObjectURL(a.href)};
 initial();
  const boardEl=$('board'),themeSelect=$('board-theme'),pieceSelect=$('piece-style');
  const savedTheme=localStorage.getItem('veychess-board-theme')||'green';
