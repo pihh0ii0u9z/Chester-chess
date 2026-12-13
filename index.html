@@ -164,7 +164,8 @@ main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280
  <div class="feature-panel">
 <div class="section">♟ Đấu online</div><div class="muted">Tạo phòng rồi gửi mã/link cho bạn bè, hoặc nhập mã để tham gia.</div>
 <div class="row"><select id="online-visibility"><option value="private">Phòng riêng</option><option value="public">Phòng công khai</option></select><select id="online-time"><option>3+0</option><option>5+0</option><option selected>10+0</option><option>15+10</option></select></div>
-<div class="row"><button class="btn primary" id="online-create">Tạo phòng</button><input class="field" id="online-code" maxlength="10" placeholder="Mã phòng" style="max-width:130px;text-transform:uppercase"><button class="btn" id="online-join">Tham gia</button></div>
+<div class="row"><button class="btn primary" id="online-find">Tìm đối thủ</button><button class="btn" id="online-cancel-find" disabled>Hủy tìm</button></div>
+<div class="row"><button class="btn" id="online-create">Tạo phòng riêng/công khai</button><input class="field" id="online-code" maxlength="10" placeholder="Mã phòng" style="max-width:130px;text-transform:uppercase"><button class="btn" id="online-join">Tham gia</button></div>
 <div class="row"><button class="btn" id="online-copy" disabled>Sao chép link mời</button><button class="btn" id="online-leave" disabled>Rời trận</button></div><div class="muted" id="online-status">Đăng nhập để đấu online.</div><div class="row"><button class="btn" id="online-refresh">Làm mới phòng công khai</button></div><div id="online-lobby" class="muted">Đăng nhập để xem phòng công khai.</div><div class="small muted">Lưu ý: chọn thời gian hiện chỉ lưu cấu hình phòng; đồng hồ trận sẽ được bổ sung sau.</div></div>
 <div class="feature-panel"><div class="section">🎯 Bài luyện tập</div><div class="muted">Giải thế cờ chiếu hết trong một nước. Chester AI có thể gợi ý nước tốt nhất.</div>
 <div class="row"><select id="lesson-select" class="field"><option value="0">Chiếu hết — Hậu h4 (Fool's Mate)</option><option value="1">Chiếu hết — Hậu ăn f7 (Scholar's Mate)</option></select><button class="btn primary" id="lesson-start">Bắt đầu</button><button class="btn" id="lesson-hint">Gợi ý Chester AI</button></div><div class="muted" id="lesson-status">Chọn một bài rồi nhấn Bắt đầu.</div></div>
@@ -294,7 +295,7 @@ const $=id=>document.getElementById(id), F='abcdefgh';
 const vals={p:100,n:320,b:330,r:500,q:900,k:20000};
 let B=[],turn='w',castle='KQkq',ep=null,half=0,full=1,selected=null,legal=[],last=null,history=[],flipped=false,thinking=false;
  let pieceStyle=localStorage.getItem('chester-piece-style')||'classic';
-let onlineMode=false,onlineApplying=false,onlineRoomId=null,onlineGameId=null,onlineColor=null,roomChannel=null,gameChannel=null,activePuzzle=null,puzzleSolved=false;
+let onlineMode=false,onlineApplying=false,onlineRoomId=null,onlineGameId=null,onlineColor=null,roomChannel=null,gameChannel=null,matchmakingRoomId=null,activePuzzle=null,puzzleSolved=false;
 const clone=s=>({...s});
 function initial(){B=Array(64).fill(null);let back='rnbqkbnr';for(let c=0;c<8;c++){B[c]={c:'b',t:back[c]};B[8+c]={c:'b',t:'p'};B[48+c]={c:'w',t:'p'};B[56+c]={c:'w',t:back[c]}}turn='w';castle='KQkq';ep=null;half=0;full=1;history=[];last=null;selected=null;legal=[]}
 const ix=(r,c)=>r*8+c, inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8, colorOpp=c=>c==='w'?'b':'w';
@@ -343,7 +344,7 @@ function moves(c=turn,b=B,cr=castle,e=ep){return pseudo(c,b,cr,e).filter(m=>!inC
 function sqName(i){return F[i&7]+(8-(i>>3))}
 function san(m,all){let p=B[m.from],dest=B[m.to],s='';if(m.castle)s=m.castle==='K'?'O-O':'O-O-O';else{s=p.t==='p'?'':p.t.toUpperCase();if(p.t!=='p'&&all.some(x=>x.from!==m.from&&x.to===m.to&&B[x.from]?.t===p.t))s+=F[m.from&7];if(dest||m.ep)s+='x';s+=sqName(m.to);if(m.promotion)s+='='+m.promotion.toUpperCase()}
  let a=apply(m),opp=colorOpp(turn);if(inCheck(opp,a.b)){s+=moves(opp,a.b,a.castle,a.ep).length?'+':'#'}return s}
-function play(m){let all=moves(),notation=san(m,all),snapshot={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};let mover=turn,piece=B[m.from];let a=apply(m);half=(piece.t==='p'||a.captured)?0:half+1;if(mover==='b')full++;B=a.b;castle=a.castle;ep=a.ep;turn=colorOpp(turn);last={from:m.from,to:m.to};history.push({m,notation,snapshot,grade:'',fen:fen()});selected=null;legal=[];render();if(!onlineApplying)setTimeout(()=>gradeLast(),10);if(onlineMode&&!onlineApplying)submitOnlineMove(m,notation);if(activePuzzle&&!onlineApplying&&!puzzleSolved){if(uciOf(m)===activePuzzle.solution){puzzleSolved=true;$('lesson-status').textContent='✓ Chính xác! '+activePuzzle.explanation;}else{$('lesson-status').textContent='Chưa đúng, thử lại nhé.';setTimeout(()=>{if(activePuzzle&&!puzzleSolved)loadFen(activePuzzle.fen)},650)}}}
+function play(m){let all=moves(),notation=san(m,all),snapshot={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};let mover=turn,piece=B[m.from];let a=apply(m);half=(piece.t==='p'||a.captured)?0:half+1;if(mover==='b')full++;B=a.b;castle=a.castle;ep=a.ep;turn=colorOpp(turn);last={from:m.from,to:m.to};history.push({m,notation,snapshot,grade:'',fen:fen()});selected=null;legal=[];render();if(!onlineApplying&&!onlineMode)setTimeout(()=>gradeLast(),10);if(onlineMode&&!onlineApplying)submitOnlineMove(m,notation);if(activePuzzle&&!onlineApplying&&!puzzleSolved){if(uciOf(m)===activePuzzle.solution){puzzleSolved=true;$('lesson-status').textContent='✓ Chính xác! '+activePuzzle.explanation;}else{$('lesson-status').textContent='Chưa đúng, thử lại nhé.';setTimeout(()=>{if(activePuzzle&&!puzzleSolved)loadFen(activePuzzle.fen)},650)}}}
 function fenState(st){let rows=[];for(let r=0;r<8;r++){let s='',n=0;for(let c=0;c<8;c++){let p=st.b[ix(r,c)];if(!p)n++;else{if(n)s+=n,n=0;s+=p.c==='w'?p.t.toUpperCase():p.t}}if(n)s+=n;rows.push(s)}return rows.join('/')+' '+st.turn+' '+(st.castle||'-')+' '+(st.ep===null?'-':sqName(st.ep))+' '+(st.half||0)+' '+(st.full||1)}
 function fen(){return fenState({b:B,turn,castle,ep,half,full})}
 function evalPos(b,c){let score=0;for(let i=0;i<64;i++){let p=b[i];if(!p)continue;let r=i>>3,center=3.5-Math.abs(3.5-(i&7))+3.5-Math.abs(3.5-r);let v=vals[p.t];if(p.t==='p')v+= (p.c==='w'?(6-r):(r-1))*7;if(p.t==='n'||p.t==='b')v+=center*4;score+=(p.c==='w'?1:-1)*v}return c==='w'?score:-score}
@@ -538,14 +539,60 @@ async function refreshPublicRooms(){
  for(const room of data){const row=document.createElement('div');row.className='row';row.style.justifyContent='space-between';const label=document.createElement('span');label.textContent=room.room_code+' · '+room.time_control;const btn=document.createElement('button');btn.className='btn';btn.textContent='Vào phòng';btn.onclick=()=>{$('online-code').value=room.room_code;joinOnlineRoom()};row.append(label,btn);box.append(row)}
 }
 
+async function findOnlineOpponent(){
+ const ctx=onlineClient();if(!ctx||onlineMode)return;
+ $('online-find').disabled=true;$('online-cancel-find').disabled=false;
+ onlineStatus('Đang tìm đối thủ cùng mức thời gian…');
+ try{
+  if(roomChannel){await ctx.client.removeChannel(roomChannel);roomChannel=null}
+  const{data,error}=await ctx.client.rpc('find_chester_match',{p_time_control:$('online-time').value});
+  if(error)throw error;
+  onlineRoomId=data.room_id;matchmakingRoomId=data.status==='waiting'?data.room_id:null;
+  $('online-code').value=data.room_code||'';$('online-copy').disabled=false;
+  if(data.status==='matched'){
+   $('online-cancel-find').disabled=true;
+   onlineStatus('Đã tìm thấy đối thủ! Đang vào trận…');
+   await startOnlineGame(data.game_id,data.color==='black'?'b':'w',data.room_id);
+   return;
+  }
+  onlineStatus('Đang chờ đối thủ… Có thể hủy bất cứ lúc nào.');
+  let started=false;
+  roomChannel=ctx.client.channel('chester-match-'+data.room_id)
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+data.room_id},payload=>{
+    const room=payload.new;
+    if(!started&&room.status==='playing'&&room.game_id&&room.guest_user_id){
+     started=true;matchmakingRoomId=null;$('online-cancel-find').disabled=true;
+     startOnlineGame(room.game_id,'w',room.id);
+    }
+   }).subscribe(status=>{
+    if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')onlineStatus('Kết nối tìm trận bị lỗi. Thử lại nhé.');
+   });
+  const{data:check}=await ctx.client.from('game_rooms').select('game_id,guest_user_id,status').eq('id',data.room_id).maybeSingle();
+  if(!started&&check?.status==='playing'&&check.game_id&&check.guest_user_id){
+   started=true;matchmakingRoomId=null;$('online-cancel-find').disabled=true;
+   await startOnlineGame(check.game_id,'w',data.room_id);
+  }
+ }catch(e){
+  $('online-find').disabled=false;$('online-cancel-find').disabled=true;
+  onlineStatus('Không tìm được trận: '+(e.message||e));
+ }
+}
+async function cancelOnlineSearch(){
+ const ctx=onlineClient();if(!ctx||!matchmakingRoomId)return;
+ const roomId=matchmakingRoomId;matchmakingRoomId=null;
+ $('online-cancel-find').disabled=true;$('online-find').disabled=false;
+ if(roomChannel){await ctx.client.removeChannel(roomChannel);roomChannel=null}
+ try{const{error}=await ctx.client.rpc('cancel_chester_match',{p_room_id:roomId});if(error)throw error;onlineRoomId=null;$('online-copy').disabled=true;onlineStatus('Đã hủy tìm đối thủ.')}
+ catch(e){onlineStatus('Không thể hủy tìm trận: '+(e.message||e))}
+}
 function onlineClient(){const client=window.chesterSupabase,user=window.chesterCurrentUser;if(!client||!user){onlineStatus('Bạn cần đăng nhập Chester trước khi đấu online.');return null}return{client,user}}
 async function submitOnlineMove(m,notation){const ctx=onlineClient();if(!ctx||!onlineGameId)return;const{error}=await ctx.client.rpc('submit_chester_move',{p_game_id:onlineGameId,p_ply:history.length,p_uci:uciOf(m),p_san:notation,p_fen_after:fen()});if(error)onlineStatus('Không đồng bộ được nước đi: '+error.message)}
 function applyOnlineRow(row){if(!row||row.user_id===window.chesterCurrentUser?.id||row.ply<=history.length)return;if(row.ply!==history.length+1){onlineStatus('Nước đi bị lệch nhịp. Hãy tải lại trận.');return}const m=moves().find(x=>uciOf(x)===row.uci);if(!m){onlineStatus('Nước đi đối thủ không hợp lệ; đồng bộ đã dừng.');return}onlineApplying=true;try{play(m)}finally{onlineApplying=false}onlineStatus('Đang đấu online · '+(turn===onlineColor?'Lượt của bạn':'Đang chờ đối thủ'))}
-async function startOnlineGame(gameId,color,roomId){const ctx=onlineClient();if(!ctx)return;if(onlineMode&&onlineGameId===gameId)return;if(gameChannel)ctx.client.removeChannel(gameChannel);onlineMode=true;onlineGameId=gameId;onlineColor=color;onlineRoomId=roomId||onlineRoomId;activePuzzle=null;puzzleSolved=false;flipped=color==='b';$('mode').value='local';$('mode').disabled=true;initial();render();onlineStatus('Đã kết nối trận · Bạn cầm quân '+(color==='w'?'Trắng':'Đen')+'.');$('online-leave').disabled=false;$('online-copy').disabled=false;gameChannel=ctx.client.channel('chester-game-'+gameId).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gameId},payload=>applyOnlineRow(payload.new)).subscribe();const{data,error}=await ctx.client.from('game_moves').select('ply,uci,san,fen_after,user_id').eq('game_id',gameId).order('ply');if(error){onlineStatus('Không tải được lịch sử trận: '+error.message);return}for(const row of(data||[])){onlineApplying=true;try{const m=moves().find(x=>uciOf(x)===row.uci);if(m)play(m)}finally{onlineApplying=false}}onlineStatus('Đang đấu online · '+(turn===onlineColor?'Lượt của bạn':'Đang chờ đối thủ'))}
+async function startOnlineGame(gameId,color,roomId){const ctx=onlineClient();if(!ctx)return;if(onlineMode&&onlineGameId===gameId)return;matchmakingRoomId=null;$('online-find').disabled=false;$('online-cancel-find').disabled=true;if(roomChannel){ctx.client.removeChannel(roomChannel);roomChannel=null}if(gameChannel)ctx.client.removeChannel(gameChannel);onlineMode=true;onlineGameId=gameId;onlineColor=color;onlineRoomId=roomId||onlineRoomId;activePuzzle=null;puzzleSolved=false;flipped=color==='b';$('mode').value='local';$('mode').disabled=true;initial();render();onlineStatus('Đã kết nối trận · Bạn cầm quân '+(color==='w'?'Trắng':'Đen')+'.');$('online-leave').disabled=false;$('online-copy').disabled=false;gameChannel=ctx.client.channel('chester-game-'+gameId).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gameId},payload=>applyOnlineRow(payload.new)).subscribe();const{data,error}=await ctx.client.from('game_moves').select('ply,uci,san,fen_after,user_id').eq('game_id',gameId).order('ply');if(error){onlineStatus('Không tải được lịch sử trận: '+error.message);return}for(const row of(data||[])){onlineApplying=true;try{const m=moves().find(x=>uciOf(x)===row.uci);if(m)play(m)}finally{onlineApplying=false}}onlineStatus('Đang đấu online · '+(turn===onlineColor?'Lượt của bạn':'Đang chờ đối thủ'))}
 async function createOnlineRoom(){const ctx=onlineClient();if(!ctx)return;$('online-create').disabled=true;onlineStatus('Đang tạo phòng…');try{const{data,error}=await ctx.client.rpc('create_chester_room',{p_visibility:$('online-visibility').value,p_time_control:$('online-time').value});if(error)throw error;onlineRoomId=data.room_id;$('online-code').value=data.room_code;$('online-copy').disabled=false;if($('online-visibility').value==='public')refreshPublicRooms();onlineStatus('Phòng '+data.room_code+' đã tạo. Gửi mã hoặc link cho bạn bè; đang chờ đối thủ.');if(roomChannel)ctx.client.removeChannel(roomChannel);roomChannel=ctx.client.channel('chester-room-'+onlineRoomId).on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+onlineRoomId},payload=>{const room=payload.new;if(room.game_id&&room.guest_user_id)startOnlineGame(room.game_id,'w',room.id)}).subscribe();const{data:check}=await ctx.client.from('game_rooms').select('game_id,guest_user_id').eq('id',onlineRoomId).maybeSingle();if(check?.game_id&&check?.guest_user_id)startOnlineGame(check.game_id,'w',onlineRoomId)}catch(e){onlineStatus('Tạo phòng thất bại: '+(e.message||e))}finally{$('online-create').disabled=false}}
 async function joinOnlineRoom(){const ctx=onlineClient();if(!ctx)return;const code=$('online-code').value.trim().toUpperCase();if(!code){onlineStatus('Nhập mã phòng trước.');return}$('online-join').disabled=true;onlineStatus('Đang tham gia phòng '+code+'…');try{const{data,error}=await ctx.client.rpc('join_chester_room',{p_room_code:code});if(error)throw error;await startOnlineGame(data.game_id,'b',data.room_id)}catch(e){onlineStatus('Không thể tham gia: '+(e.message||e))}finally{$('online-join').disabled=false}}
-async function leaveOnline(){const client=window.chesterSupabase;if(client){if(roomChannel)await client.removeChannel(roomChannel);if(gameChannel)await client.removeChannel(gameChannel)}roomChannel=null;gameChannel=null;onlineMode=false;onlineRoomId=null;onlineGameId=null;onlineColor=null;onlineApplying=false;$('mode').disabled=false;$('online-leave').disabled=true;$('online-copy').disabled=true;activePuzzle=null;$('new').click();onlineStatus('Đã rời trận online.')}
-$('online-create').onclick=createOnlineRoom;$('online-join').onclick=joinOnlineRoom;$('online-leave').onclick=leaveOnline;$('online-refresh').onclick=refreshPublicRooms;window.addEventListener('chester-auth-ready',refreshPublicRooms);
+async function leaveOnline(){const client=window.chesterSupabase;if(matchmakingRoomId&&client){const pending=matchmakingRoomId;matchmakingRoomId=null;await client.rpc('cancel_chester_match',{p_room_id:pending})}if(client){if(roomChannel)await client.removeChannel(roomChannel);if(gameChannel)await client.removeChannel(gameChannel)}roomChannel=null;gameChannel=null;matchmakingRoomId=null;$('online-find').disabled=false;$('online-cancel-find').disabled=true;onlineMode=false;onlineRoomId=null;onlineGameId=null;onlineColor=null;onlineApplying=false;$('mode').disabled=false;$('online-leave').disabled=true;$('online-copy').disabled=true;activePuzzle=null;$('new').click();onlineStatus('Đã rời trận online.')}
+$('online-find').onclick=findOnlineOpponent;$('online-cancel-find').onclick=cancelOnlineSearch;$('online-create').onclick=createOnlineRoom;$('online-join').onclick=joinOnlineRoom;$('online-leave').onclick=leaveOnline;$('online-refresh').onclick=refreshPublicRooms;window.addEventListener('chester-auth-ready',refreshPublicRooms);
 $('online-copy').onclick=async()=>{const code=$('online-code').value.trim().toUpperCase();if(!code)return;const link=location.origin+'/?room='+encodeURIComponent(code);try{await navigator.clipboard.writeText(link);onlineStatus('Đã sao chép link mời.')}catch(_){onlineStatus('Mã phòng: '+code+' · Link: '+link)}};
 $('lesson-start').onclick=startLesson;$('lesson-hint').onclick=hintLesson;
 const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode)$('online-code').value=inviteCode.toUpperCase();
