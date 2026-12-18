@@ -1,682 +1,192 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Qavrixa Chess – Chơi cờ vua online miễn phí</title>
-<meta name="description" content="Qavrixa Chess là nền tảng chơi cờ vua miễn phí: đấu online với bạn bè, tìm đối thủ, chơi với máy và luyện tập chiến thuật. Chơi cờ ngay trên trình duyệt.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="googlebot" content="index,follow">
-<meta name="theme-color" content="#101610">
-<link rel="canonical" href="https://chester-chess.pages.dev/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:site_name" content="Qavrixa Chess">
-<meta property="og:title" content="Qavrixa Chess – Chơi cờ vua online miễn phí">
-<meta property="og:description" content="Đấu cờ vua online, tìm đối thủ, chơi với máy và luyện tập chiến thuật cùng Qavrixa Chess.">
-<meta property="og:url" content="https://chester-chess.pages.dev/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Qavrixa Chess – Chơi cờ vua online miễn phí">
-<meta name="twitter:description" content="Chơi cờ vua miễn phí trên trình duyệt với Qavrixa Chess.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Qavrixa Chess",
-  "alternateName": "Qavrixa",
-  "url": "https://chester-chess.pages.dev/",
-  "description": "Nền tảng chơi cờ vua miễn phí trên trình duyệt, hỗ trợ đấu online, chơi với máy và luyện tập chiến thuật.",
-  "applicationCategory": "GameApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript and an internet connection",
-  "inLanguage": "vi",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}
-}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b2b">
+<title>Cờ Tư Lệnh — Bản thử nghiệm</title>
 <style>
-:root{--bg:#171a21;--panel:#222733;--text:#f3f5f7;--muted:#aeb7c4;--accent:#81b64c;--light:#eeeed2;--dark:#769656;--sel:#f6f669;--last:#cdd26a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Arial}header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:#11141a;position:sticky;top:0;z-index:2}h1{font-size:20px;margin:0}main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(280px,560px) minmax(250px,1fr);gap:14px}.panel{background:var(--panel);border-radius:14px;padding:12px;min-width:0}.board{width:min(100%,560px);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));overflow:hidden;border-radius:7px;touch-action:manipulation;margin-inline:auto;flex:none}.sq{position:relative;min-width:0;min-height:0;width:100%;height:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,7vw,54px);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.light{background:var(--light)}.dark{background:var(--dark)}.sq.selected{box-shadow:inset 0 0 0 4px var(--sel)}.sq.last{background-image:linear-gradient(#cdd26a88,#cdd26a88)}.sq.hint:after{content:"";width:24%;height:24%;border-radius:50%;background:#1c251b66;position:absolute}.sq.capture:after{content:"";position:absolute;inset:4px;border:4px solid #26351c88;border-radius:50%}.piece-text-fallback{z-index:1;display:block;font-family:"DejaVu Sans",serif;font-size:clamp(30px,7vw,58px);line-height:1;pointer-events:none;text-shadow:0 2px 2px #1118}.piece-img{z-index:1;width:88%;height:88%;max-width:88%;max-height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px #3339);overflow:visible}.piece-img.modern{filter:drop-shadow(0 3px 2px #1118)}.board.theme-brown{--light:#f0d9b5;--dark:#b58863}.board.theme-blue{--light:#dee3e6;--dark:#6b8eae}.board.theme-purple{--light:#e8dff5;--dark:#8b78a8}.board.theme-green{--light:#eeeed2;--dark:#769656}.sq{transition:background-color .12s ease}.sq.selected{box-shadow:inset 0 0 0 4px #f6f669}.sq.hint:after{width:22%;height:22%;background:#16251677}.sq.capture:after{border-color:#24351a99}.coord{position:absolute;font-size:10px;font-weight:700;left:3px;top:1px;opacity:.75;color:#25321e}.dark .coord{color:#f4f1d5}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.btn,select{background:#343c4b;color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:600}.btn.primary{background:var(--accent);color:#17210f}.btn:active{transform:scale(.98)}.status{font-weight:700;margin:6px 0}.muted{color:var(--muted);font-size:13px}.moves{max-height:260px;overflow:auto;background:#171c25;border-radius:9px;padding:8px;font-variant-numeric:tabular-nums}.move{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;padding:5px;border-bottom:1px solid #ffffff0d}.move span:nth-child(2),.move span:nth-child(3){cursor:pointer}.tag{font-weight:800;color:#f4d06f;margin-left:5px}.eval{font-size:24px;font-weight:800}.grade-card{background:#171c25;border-radius:10px;padding:12px;margin:8px 0}.grade-main{font-size:20px;font-weight:850}.grade-sub{font-size:13px;color:var(--muted);margin-top:3px}.grade-best{color:#9bd36b}.grade-warn{color:#ffbd69}.grade-bad{color:#ff8888}.bar{height:10px;background:#111;border-radius:9px;overflow:hidden;margin:7px 0}.bar>i{display:block;height:100%;background:#eee;width:50%}.small{font-size:12px}.section{font-weight:800;margin:12px 0 6px}.field{width:100%;padding:9px;background:#171c25;color:white;border:1px solid #3b4555;border-radius:8px}.promo{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:5}.promo>div{background:#252c39;padding:18px;border-radius:12px}.promo button{font-size:35px;background:#3b4555;border:0;border-radius:8px;margin:4px}.footer{padding:0 14px 18px;max-width:980px;margin:auto}.good{color:#9bd36b}.bad{color:#ff8888}@media(max-width:700px){main{display:flex;flex-direction:column;padding:8px}.panel{padding:10px}.board{width:100%;max-width:560px;margin:0 auto}.sq{font-size:clamp(22px,8vw,48px)}.right{order:2}.left{order:1}header{padding:11px 14px}}
-.feature-panel{background:#171c25;border:1px solid #394354;border-radius:12px;padding:12px;margin:10px 0}.feature-panel .section{margin:0 0 7px}.feature-panel .row{margin:8px 0}.feature-panel .field{min-width:0}.feature-panel select{max-width:100%}.piece-img{width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 2px 1px #1117)}.home{max-width:1120px;margin:28px auto;padding:24px 16px}.hero{background:radial-gradient(circle at 85% 15%,#466b3d 0,transparent 34%),linear-gradient(135deg,#263a2c,#17251f);border:1px solid #3c4a5b;border-radius:22px;padding:clamp(24px,6vw,54px);text-align:center}.hero h2{font-size:clamp(30px,7vw,48px);margin:8px 0 12px}.hero p{color:#c4ccd6;max-width:560px;margin:0 auto 22px;line-height:1.6}.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.home-tile{border:1px solid #343d49;transition:transform .18s,border-color .18s}.home-tile:hover{transform:translateY(-3px);border-color:#81b64c}.home-tile b{font-size:17px}.home-tile{background:var(--panel);border-radius:14px;padding:16px}.home-tile b{display:block;margin-bottom:6px}.game-view{display:none!important}body.playing .game-view{display:grid!important}body.playing .footer.game-view,body.playing .recommendations.game-view{display:block!important}@media(max-width:650px){.home{margin:10px auto;padding:12px}.home-grid{grid-template-columns:1fr}}\n  
-/* Qavrixa landing page refresh */
-body{background:#101610}
-.home{max-width:1240px;margin:0 auto;padding:0 28px 32px}
-.home-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:14px}
-.brand-mark{font-size:27px;font-weight:950;letter-spacing:1px;color:#a8d66d}.brand-mark span{font-size:17px;letter-spacing:3px;color:#f4f6f1;vertical-align:3px}
-.nav-links{display:flex;gap:28px}.nav-links a{color:#c4cdbf;text-decoration:none;font-size:14px;font-weight:650}.nav-links a:hover{color:#a8d66d}
-.nav-account{background:#273629;border:1px solid #516447}
-.landing-hero{min-height:500px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:56px 4px 48px}
-.hero-copy{text-align:left;max-width:580px}.eyebrow{font-size:11px;letter-spacing:2.2px;font-weight:850;color:#a9d56f}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9ad45b;margin:0 8px 1px 0;box-shadow:0 0 12px #9ad45b}
-.hero-copy h2{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2.5px;margin:22px 0 18px;font-weight:900}.hero-copy h2 em{font-style:normal;color:#a8d66d}
-.hero-copy p{max-width:500px;color:#b9c3b4;line-height:1.8;font-size:16px;margin:0 0 26px}
-.hero-actions{justify-content:flex-start;gap:12px}.hero-main,.hero-secondary{padding:14px 23px;font-size:15px;border-radius:10px}.hero-main{box-shadow:0 8px 28px #81b64c33}.hero-secondary{background:#26342a;border:1px solid #52644b}
-.hero-note{font-size:11px;color:#879386;margin-top:26px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero-note span{color:#b0d67e}.hero-note i{font-style:normal;color:#53604f}
-.hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:390px}.board-glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#6c9c4730;filter:blur(55px)}
-.mini-board{z-index:1;width:min(100%,390px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:8px solid #26372b;border-radius:12px;overflow:hidden;box-shadow:0 25px 70px #0009,0 0 0 1px #8ca77b44}
-.mini-square{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:clamp(19px,3.5vw,38px);line-height:1}.mini-square.light{background:#e5e8d3;color:#252c24;text-shadow:0 1px 1px #fff8}.mini-square.dark{background:#66864e;color:#f4f4e9;text-shadow:0 2px 2px #172015}
-.floating-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;background:#1d2920ee;border:1px solid #61745188;border-radius:12px;padding:11px 14px;box-shadow:0 12px 32px #0008;font-size:13px}.chip-top{top:14%;right:-1%}.chip-bottom{bottom:12%;left:-2%}.floating-chip small{display:block;color:#aab6a4;font-size:10px;margin-top:2px}.chip-star{font-size:25px;color:#b7e47a}
-.home-section{padding:24px 0 36px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:12px}.section-heading h3,.home-bottom h3{font-size:27px;margin:7px 0 0;letter-spacing:-.6px}.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.mode-card{appearance:none;text-align:left;color:#f4f6f1;background:linear-gradient(145deg,#202b22,#18221a);border:1px solid #344534;border-radius:14px;padding:20px 17px;min-height:190px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,border-color .18s,background .18s}.mode-card:hover{transform:translateY(-4px);border-color:#83b65b;background:linear-gradient(145deg,#293a29,#1c2a1d)}.mode-online{border-color:#65894d;background:linear-gradient(145deg,#2a4028,#1b2a1c)}
-.mode-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#3c5935;color:#c0e69a;font-size:25px;margin-bottom:15px}.mode-card b{font-size:16px;margin-bottom:7px}.mode-card small{font-size:12px;color:#aab5a6;line-height:1.6}.mode-link{margin-top:auto;padding-top:15px;color:#b9df8e;font-size:12px;font-weight:800}.mode-link i{font-style:normal;margin-left:5px}
-.home-bottom{display:flex;align-items:center;gap:25px;padding:26px 22px;border:1px solid #344333;border-radius:16px;background:linear-gradient(110deg,#1c2a1e,#1a231b)}.home-bottom>div:first-child{flex:1}.home-bottom p{max-width:420px;color:#aab5a6;font-size:13px;line-height:1.7;margin-bottom:0}.bottom-stat{min-width:110px;display:flex;flex-direction:column;gap:8px;color:#b6c4b0;font-size:11px}.bottom-stat b{font-size:26px;color:#a8d66d}.home-footer{padding:24px 0 0;text-align:center;color:#6f7b6c;font-size:11px}
-@media(max-width:800px){.home{padding:0 16px 25px}.landing-hero{grid-template-columns:1fr;gap:12px;padding:46px 0 28px}.hero-copy{text-align:center;margin:auto}.hero-copy p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-note{justify-content:center}.hero-art{min-height:330px}.mini-board{width:min(82vw,340px)}.chip-top{right:2%}.chip-bottom{left:2%}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-bottom{flex-wrap:wrap}.home-bottom>div:first-child{flex-basis:100%}}
-@media(max-width:480px){.home-nav{height:62px}.nav-links{display:none}.brand-mark{font-size:23px}.brand-mark span{font-size:14px}.hero-copy h2{font-size:43px}.landing-hero{padding-top:36px}.hero-art{min-height:285px}.mini-board{width:min(82vw,300px);border-width:6px}.floating-chip{padding:8px 10px;font-size:11px}.chip-top{top:9%}.chip-bottom{bottom:7%}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h3,.home-bottom h3{font-size:23px}.mode-card{padding:15px 13px;min-height:180px}.mode-grid{gap:9px}.bottom-stat{min-width:calc(33.3% - 18px)}}
-
-.board.effect-glow .piece-img{filter:drop-shadow(0 0 5px #d9f99d) drop-shadow(0 2px 2px #1119)}
-.board.effect-bounce .piece-img{filter:drop-shadow(0 4px 3px #0009);transition:transform .16s ease,filter .16s ease}
-.board.effect-bounce .sq:active .piece-img{transform:translateY(-5px) scale(1.07)}
-.board.effect-glow .sq.selected .piece-img{filter:drop-shadow(0 0 8px #f6f669) drop-shadow(0 2px 2px #1119)}
-/* Menu drawer + larger chessboard */
-.menu-toggle{font-size:20px;min-width:44px;padding:8px 12px;background:#26342a;border:1px solid #52644b}
-.menu-backdrop{position:fixed;inset:0;background:#0009;z-index:20;opacity:0;visibility:hidden;transition:.2s}
-.side-menu{position:fixed;z-index:21;left:0;top:0;bottom:0;width:min(310px,84vw);padding:18px 14px;background:#18221a;border-right:1px solid #40513b;box-shadow:18px 0 45px #0008;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;gap:6px}
-body.menu-open .side-menu{transform:translateX(0)}
-body.menu-open .menu-backdrop{opacity:1;visibility:visible}
-.menu-heading{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 18px;border-bottom:1px solid #ffffff18;margin-bottom:8px;color:#b9df8e;font-size:19px}
-.menu-item{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:10px;padding:13px 12px;text-align:left;background:transparent;color:#eef3e9;font:600 15px system-ui;cursor:pointer}
-.menu-item:hover,.menu-item:active{background:#2b3d2b}.menu-item span{flex:1}
-.menu-label{font-size:10px;letter-spacing:1.5px;color:#82927d;font-weight:800;padding:14px 12px 4px}
-main.game-view{max-width:1480px;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
-.board{width:min(100%,720px);max-width:720px}
-@media(max-width:700px){
- main.game-view{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row;max-width:100%;width:100%;padding:4px;gap:10px}
- main.game-view>.panel{width:100%;min-width:0;box-sizing:border-box}
- main.game-view>.panel.left{padding:6px}
- main.game-view .board{display:grid;width:min(100%,calc(100vw - 28px));max-width:760px;aspect-ratio:1/1;margin:0 auto;justify-self:center}
- main.game-view .sq{font-size:clamp(25px,10vw,66px)}
-}
-@media(min-width:701px) and (max-width:1050px){main.game-view{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.board{width:100%}}
-
-/* Qavrixa homepage V5.1 */
-.learn-section{padding-top:6px}
-.learn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.learn-card{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:19px;background:linear-gradient(135deg,#202d22,#18221a);border:1px solid #354735;border-radius:14px;color:#f4f6f1;cursor:pointer;min-height:112px;transition:transform .18s,border-color .18s}
-.learn-card:hover{transform:translateY(-3px);border-color:#8ab85c}
-.learn-card>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:6px}
-.learn-card b{font-size:15px}.learn-card small{font-size:12px;line-height:1.6;color:#aab5a6}
-.learn-card>i{font-style:normal;color:#b9df8e;font-size:22px}
-.learn-symbol{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:#3c5935;color:#c0e69a;font-size:25px}
-@media(max-width:650px){.learn-grid{grid-template-columns:1fr}.learn-card{min-height:96px;padding:15px}}
-
-
-/* Chess.com-inspired responsive dashboard */
-.chess-home{max-width:1440px!important;padding:0!important;display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 60px);gap:0;background:#171a1f}
-.chess-sidebar{position:sticky;top:0;height:100vh;padding:22px 14px;background:#202329;border-right:1px solid #ffffff12;display:flex;flex-direction:column;gap:7px}
-.chess-sidebar .brand-mark{font-size:22px;font-weight:900;letter-spacing:1px;padding:4px 10px 25px;color:#f3f4f6}.chess-sidebar .brand-mark span{font-size:16px}
-.side-link{border:0;background:transparent;color:#c7cbd1;text-align:left;padding:12px 13px;border-radius:9px;font-weight:650;display:flex;align-items:center;gap:13px;cursor:pointer;font-size:14px}.side-link span{font-size:20px;width:24px;text-align:center;color:#a6d65e}.side-link:hover,.side-link.active{background:#343a32;color:white}
-.side-label{font-size:10px;letter-spacing:1.3px;color:#858c95;font-weight:800;padding:18px 12px 5px}.sidebar-bottom{margin-top:auto}.sidebar-promo{background:#2b3328;border:1px solid #46523d;padding:13px;border-radius:10px;margin:8px 2px 12px;display:grid;gap:5px}.sidebar-promo b{color:#b6df7b}.sidebar-promo small{color:#aeb5a8;font-size:11px;line-height:1.5}
-.chess-dashboard{min-width:0;padding:0 30px 24px}.dash-top{height:66px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:flex-end;gap:24px;background:transparent}.dash-links{display:flex;gap:25px;margin-right:auto}.dash-links a{color:#d0d3d8;text-decoration:none;font-weight:650;font-size:13px}.dash-links a:hover{color:#a9d66b}.dash-brand-mobile{display:none}
-.dash-welcome{display:flex;justify-content:space-between;align-items:center;padding:30px 0 24px;gap:18px}.dash-welcome h2{font-size:clamp(25px,3vw,35px);margin:8px 0 7px;letter-spacing:-.8px}.dash-welcome p{color:#aeb5bf;margin:0;font-size:14px}.welcome-rating{background:#252a31;border:1px solid #3a4149;border-radius:10px;padding:12px 16px;min-width:150px;display:grid;grid-template-columns:35px 1fr;align-items:center;column-gap:8px}.welcome-rating>span{grid-row:span 3;font-size:30px;color:#b1d875}.welcome-rating small{font-size:9px;color:#929ba6;letter-spacing:1px}.welcome-rating b{font-size:19px}.welcome-rating small:last-child{font-size:9px;letter-spacing:0}
-.dash-columns{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:22px;align-items:start}.dash-main{min-width:0}.play-feature{background:#252a30;border:1px solid #3a4147;border-radius:12px;display:grid;grid-template-columns:minmax(180px,43%) 1fr;overflow:hidden;min-height:270px}.feature-board{background:linear-gradient(145deg,#344c32,#253a29);display:grid;place-items:center;padding:18px}.feature-board .mini-board{width:min(100%,245px);border:5px solid #d2d5c9;border-radius:3px;box-shadow:0 12px 28px #0006}.feature-play-copy{padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.feature-play-copy h3{font-size:25px;margin:7px 0}.feature-play-copy p{font-size:13px;color:#adb5be;line-height:1.6;margin:0 0 17px}.feature-play-btn{background:#81b64c!important;color:#172015!important;width:100%;font-weight:800}.feature-secondary{width:100%;margin-top:8px}
-.dash-mode-section{padding:27px 0 10px}.dash-mode-section .section-heading{margin-bottom:13px}.dash-mode-section .section-heading h3,.learn-section .section-heading h3{font-size:21px}.dash-mode-section .mode-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dash-mode-section .mode-card{background:#252a30;border:1px solid #3b4249;border-radius:10px;min-height:145px;padding:13px;text-align:left;align-items:flex-start}.dash-mode-section .mode-card:hover,.learn-card:hover{border-color:#81b64c;transform:translateY(-2px)}.dash-mode-section .mode-icon{font-size:24px;color:#a9d66b}.dash-mode-section .mode-card b{font-size:13px}.dash-mode-section .mode-card small{font-size:11px;line-height:1.5;color:#aeb5bf}.dash-mode-section .mode-link{font-size:11px;margin-top:auto}.learn-section{padding:18px 0 28px}.learn-section .learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learn-section .learn-card{background:#252a30;border:1px solid #3b4249;border-radius:10px;padding:14px;min-height:85px}.learn-section .learn-card b{font-size:13px}.learn-section .learn-card small{font-size:11px;color:#aeb5bf}
-.dash-right{display:grid;gap:14px}.dash-widget{background:#252a30;border:1px solid #3a4149;border-radius:11px;padding:15px}.widget-heading{display:flex;justify-content:space-between;align-items:center;font-size:13px}.widget-heading span{color:#acd66e;font-size:19px}.puzzle-preview{height:112px;margin:13px 0;background:linear-gradient(135deg,#374d32,#26382a);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:31px}.puzzle-preview span:nth-child(odd){color:#f1f1e5}.puzzle-preview span:nth-child(even){color:#171a1f}.dash-widget h4{margin:0 0 5px;font-size:14px}.dash-widget p{font-size:11px;line-height:1.6;color:#aeb5bf;margin:0 0 12px}.widget-btn{width:100%;background:#363d34!important;color:#d8eac4!important;border:1px solid #59664e!important;font-weight:700}.profile-placeholder{display:flex;align-items:center;gap:11px;padding:16px 0}.profile-placeholder>span{width:40px;height:40px;border-radius:50%;background:#3a4436;display:grid;place-items:center;font-size:22px;color:#b5dc7a}.profile-placeholder div{display:grid;gap:4px}.profile-placeholder b{font-size:13px}.profile-placeholder small{font-size:10px;color:#9ca5af}.quick-links{display:grid;gap:9px}.quick-links>b{font-size:13px}.quick-links button{border:0;background:transparent;color:#c5cbd1;text-align:left;padding:5px 0;font-size:12px;cursor:pointer}.quick-links button:hover{color:#b5dc7a}
-@media(max-width:980px){.chess-home{grid-template-columns:175px minmax(0,1fr)}.chess-dashboard{padding:0 18px 22px}.dash-columns{grid-template-columns:minmax(0,1fr) 235px}.dash-mode-section .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.play-feature{grid-template-columns:40% 1fr}.feature-play-copy{padding:18px}}
-@media(max-width:700px){.chess-home{display:block;min-height:100vh}.chess-sidebar{display:none}.chess-dashboard{padding:0 13px 20px}.dash-top{height:58px;justify-content:space-between}.dash-brand-mobile{display:block;font-weight:900;letter-spacing:.8px}.dash-links{display:none}.dash-welcome{padding:22px 0 17px}.dash-welcome h2{font-size:24px}.dash-welcome p{font-size:12px;max-width:245px}.welcome-rating{min-width:105px;padding:9px}.welcome-rating>span{font-size:24px}.welcome-rating small:last-child{display:none}.dash-columns{grid-template-columns:1fr}.dash-right{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-right .quick-links{grid-column:1/-1}.play-feature{grid-template-columns:minmax(115px,40%) 1fr;min-height:205px}.feature-board{padding:10px}.feature-board .mini-board{width:100%}.feature-play-copy{padding:13px}.feature-play-copy h3{font-size:19px}.feature-play-copy p{font-size:11px}.feature-play-btn,.feature-secondary{font-size:11px;padding:9px}.dash-mode-section .mode-card{min-height:130px}.learn-section .learn-grid{grid-template-columns:1fr}.dash-widget{padding:12px}}
-@media(max-width:390px){.dash-right{grid-template-columns:1fr}.dash-right .quick-links{grid-column:auto}.play-feature{grid-template-columns:1fr}.feature-board .mini-board{max-width:205px}.feature-board{padding:14px}.feature-play-copy{text-align:center;align-items:center}.dash-welcome{align-items:flex-start}.welcome-rating{min-width:90px}}
-
+:root{--bg:#0b1422;--panel:#142238;--panel2:#1b2d46;--line:#39506b;--text:#edf4ff;--muted:#a9bad0;--red:#ef5350;--blue:#4da3ff;--gold:#e8c56a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3150 0,#0b1422 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:18px 16px 10px;text-align:center}h1{margin:0;font-size:clamp(24px,5vw,36px);letter-spacing:.04em}header p{margin:5px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:10px 14px 28px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+.panel{background:linear-gradient(160deg,#192b43,#111e30);border:1px solid #2b405b;border-radius:16px;padding:13px;box-shadow:0 12px 32px #0005}
+.board-wrap{overflow:auto;padding:4px 0 8px}
+#board{display:grid;grid-template-columns:repeat(11,minmax(28px,1fr));gap:3px;min-width:350px;max-width:690px;margin:auto;position:relative}
+.cell{aspect-ratio:1;border:1px solid #60758a55;border-radius:7px;display:grid;place-items:center;position:relative;background:#c7b98e;color:#172331;padding:0;min-width:0;cursor:pointer;touch-action:manipulation}
+.cell:nth-child(22n+1){ } 
+.cell.sea{background:#285c79}.cell.shore{background:#a9ad83}
+.cell.river{background:#3c8299}
+.cell.shallow{background:#b8a878}
+.cell.selected{outline:3px solid var(--gold);z-index:2}
+.cell.legal{box-shadow:inset 0 0 0 3px #68d391}
+.cell.capture{box-shadow:inset 0 0 0 3px #ff7979}
+.coord{position:absolute;left:3px;top:1px;font-size:8px;opacity:.6;pointer-events:none}
+.piece{width:82%;height:82%;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,2.7vw,20px);border:2px solid #f4e8c8;box-shadow:0 2px 5px #0007;text-shadow:0 1px 1px #0008}
+.piece.red{background:linear-gradient(#ff8b80,#c92f36);color:white}.piece.blue{background:linear-gradient(#91caff,#1762aa);color:white}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.turn{font-weight:800}.turn.red{color:#ff7772}.turn.blue{color:#73baff}
+button{border:1px solid #405873;background:#263c58;color:#f2f6ff;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(1.15)}button.primary{background:#b58c35;color:#171b22;border-color:#e5c36b;font-weight:800}
+button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#message{min-height:44px;background:#0b1727;border:1px solid #2a405a;border-radius:10px;padding:10px;color:#d8e6f6;margin-top:10px}
+.side h2{font-size:17px;margin:2px 0 8px}.side p{color:var(--muted);margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.legend div{font-size:12px;background:#0e1a2a;border-radius:8px;padding:6px;color:#d9e5f4}
+.small{font-size:12px;color:var(--muted)}.rule{border-top:1px solid #2b405b;margin:12px 0;padding-top:10px}
+select{background:#0c1929;color:#fff;border:1px solid #405873;border-radius:8px;padding:8px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:8px}.side{order:2}.panel{padding:10px}header{padding-top:14px}}
 </style>
 </head>
 <body>
-<header style="gap:10px;flex-wrap:wrap"><button class="btn menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-expanded="false">☰</button><h1>♞ Qavrixa</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="auth-status">Chưa đăng nhập</span><button class="btn" id="home-return" hidden>⌂ Trang chủ</button><button class="btn" id="profile-open" hidden>👤 Hồ sơ</button><button class="btn primary" id="auth-open">Đăng nhập / Tạo tài khoản</button><button class="btn" id="auth-logout" hidden>Đăng xuất</button></div></header>
-<div class="menu-backdrop" id="menu-backdrop"></div>
-<aside class="side-menu" id="side-menu" aria-label="Menu Qavrixa" aria-hidden="true">
- <div class="menu-heading"><b>♞ QAVRIXA</b><button class="btn" id="menu-close" aria-label="Đóng menu">✕</button></div>
- <button class="menu-item" data-menu-action="home">⌂ <span>Về sảnh chính</span></button>
- <div class="menu-label">CHƠI CỜ</div>
- <button class="menu-item" data-menu-action="online">♜ <span>Đấu online</span></button>
- <button class="menu-item" data-menu-action="ai">♞ <span>Đấu với máy</span></button>
- <button class="menu-item" data-menu-action="local">♙ <span>Hai người một máy</span></button>
- <button class="menu-item" data-menu-action="training">✦ <span>Luyện tập</span></button>
- <div class="menu-label">TÀI KHOẢN</div>
- <button class="menu-item" data-menu-action="profile">👤 <span>Hồ sơ của tôi</span></button>
- <button class="menu-item" data-menu-action="settings">⚙ <span>Cài đặt bàn cờ</span></button>
- <button class="menu-item" data-menu-action="piece-effects">✨ <span>Hiệu ứng quân cờ</span></button>
+<header><h1>⚑ CỜ TƯ LỆNH</h1><p>Đất liền · Biển · Sông — đấu 2 người trên cùng thiết bị</p></header>
+<main>
+<section class="panel">
+ <div class="status"><div>Đến lượt: <span id="turn" class="turn red">ĐỎ</span></div><div class="small" id="count">Đỏ 19 · Xanh 19</div></div>
+ <div class="board-wrap"><div id="board" aria-label="Bàn cờ 11 cột 12 hàng"></div></div>
+ <div id="message">Chọn một quân của Đỏ để xem các nước đi hợp lệ.</div>
+ <div class="controls">
+  <button class="primary" id="reset">↻ Ván mới</button>
+  <button id="undo">↶ Hoàn tác</button>
+  <button id="flip">⇅ Đổi góc nhìn</button>
+  <select id="mode" aria-label="Chế độ bàn cờ"><option value="standard">Thế cờ mẫu</option><option value="empty">Bàn trống (thử nghiệm)</option></select>
+ </div>
+ <p class="small">Bản thử nghiệm luật rút gọn: di chuyển, bắt quân, địa hình sông/biển và mục tiêu bắt Tư lệnh. Một số luật nâng cao chưa được tích hợp.</p>
+</section>
+<aside class="panel side">
+ <h2>Luật nhanh</h2>
+ <p><b>Mục tiêu:</b> bắt quân Tư lệnh đối phương.</p>
+ <div class="legend">
+  <div>♟ Bộ binh — 1 ô thẳng</div><div>⚒ Công binh — 1 ô thẳng</div>
+  <div>✦ Dân quân — 1 ô mọi hướng</div><div>▣ Xe tăng — 1–2 ô thẳng</div>
+  <div>✹ Pháo binh — 1–3 ô, 8 hướng</div><div>⌖ Cao xạ — 1 ô thẳng</div>
+  <div>➤ Tên lửa — 1–2 thẳng / 1 chéo</div><div>✈ Không quân — 1–4 ô, bay qua quân</div>
+  <div>⚓ Hải quân — biển/bờ, 1–4 ô</div><div>★ Tư lệnh — đi xa thẳng, ăn sát</div>
+  <div>▤ Sở chỉ huy — đứng yên</div>
+ </div>
+ <div class="rule"><h2>Địa hình</h2>
+ <p>Hai cột trái là biển; cột kế là bờ biển. Sông nằm giữa hai nửa bàn, có hai bến cạn ở cột 5 và 7.</p>
+ <p>Quân bộ cơ động nhẹ và xe tăng qua sông; quân nặng cần bến cạn trong bản thử nghiệm.</p></div>
+ <div class="rule"><h2>Điều khiển</h2><p>1. Chạm quân của mình.</p><p>2. Chạm điểm xanh để đi hoặc điểm đỏ để bắt.</p><p>3. Hai bên luân phiên lượt.</p></div>
 </aside>
-
-<div id="auth-modal" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px">
- <section class="panel" style="width:min(100%,390px);box-shadow:0 20px 70px #0008">
-  <div class="row" style="justify-content:space-between"><b>♞ Tài khoản Qavrixa</b><button class="btn" id="auth-close">Đóng</button></div>
-  <p class="muted">Đăng nhập để lưu hồ sơ và chuẩn bị chơi trực tuyến.</p>
-  <label class="small">Tên hiển thị (chỉ cần khi tạo tài khoản)</label><input class="field" id="auth-name" maxlength="24" placeholder="Tên người chơi" autocomplete="nickname">
-  <label class="small">Email</label><input class="field" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com">
-  <label class="small">Mật khẩu</label><input class="field" id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="Ít nhất 8 ký tự">
-  <div class="row"><button class="btn primary" id="auth-signin">Đăng nhập</button><button class="btn" id="auth-signup">Tạo tài khoản</button></div>
-  <div class="muted" id="auth-message" role="status" aria-live="polite"></div>
- </section>
-</div>
-
-<div id="profile-modal" style="display:none;position:fixed;inset:0;background:#000c;z-index:21;align-items:center;justify-content:center;padding:12px;overflow:auto">
- <section class="panel" style="width:min(100%,620px);max-height:95vh;overflow:auto">
-  <div class="row" style="justify-content:space-between"><b>♞ Hồ sơ người chơi</b><button class="btn" id="profile-close">Đóng</button></div>
-  <div class="row" style="align-items:center;gap:14px">
-   <img id="profile-avatar" alt="Ảnh đại diện" src="" style="width:88px;height:88px;border-radius:50%;object-fit:cover;background:#343c4b;border:2px solid #81b64c">
-   <div style="flex:1;min-width:160px"><div id="profile-name" style="font-size:22px;font-weight:800">Người chơi</div><div id="profile-elo" class="muted">0 Elo</div><label class="btn" style="display:inline-block;margin-top:8px">Đổi ảnh đại diện<input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none"></label></div>
-  </div>
-  <div class="row"><label class="small" for="profile-display-name">Tên hiển thị</label><input id="profile-display-name" class="field" maxlength="24" placeholder="Tên người chơi"><button class="btn primary" id="profile-save">Lưu tên</button></div>
-  <div class="home-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-   <div class="home-tile"><b id="stat-games">0</b><span class="muted">Ván đã chơi</span></div>
-   <div class="home-tile"><b id="stat-wins">0</b><span class="muted">Thắng</span></div>
-   <div class="home-tile"><b id="stat-draws">0</b><span class="muted">Hòa</span></div>
-   <div class="home-tile"><b id="stat-losses">0</b><span class="muted">Thua</span></div>
-   <div class="home-tile"><b id="stat-winrate">0%</b><span class="muted">Tỷ lệ thắng</span></div>
-   <div class="home-tile"><b id="stat-accuracy">—</b><span class="muted">Chính xác TB</span></div>
-  </div>
-  <div class="section">Thống kê nước đi đã phân tích</div>
-  <div class="home-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-   <div class="home-tile"><b id="stat-brilliant">0</b><span class="muted">!! Thiên tài</span></div>
-   <div class="home-tile"><b id="stat-great">0</b><span class="muted">! Xuất sắc</span></div>
-   <div class="home-tile"><b id="stat-good">0</b><span class="muted">✓ Tốt</span></div>
-   <div class="home-tile"><b id="stat-inaccuracies">0</b><span class="muted">?! Chưa chính xác</span></div>
-   <div class="home-tile"><b id="stat-mistakes">0</b><span class="muted">? Sai lầm</span></div>
-   <div class="home-tile"><b id="stat-blunders">0</b><span class="muted">?? Ngớ ngẩn</span></div>
-  </div>
-  <div id="profile-message" class="muted" role="status"></div>
- </section>
-</div>
-<section class="home chess-home" id="home-page">
- <aside class="chess-sidebar"><div class="brand-mark">♞ <span>QAVRIXA</span></div>
-  <button class="side-link active" id="home-play"><span>♟</span> Chơi cờ</button><button class="side-link" id="home-online"><span>⚔</span> Đấu online</button><button class="side-link" id="home-ai"><span>♞</span> Chơi với máy</button>
-  <div class="side-label">CẢI THIỆN</div><button class="side-link" id="home-training"><span>✦</span> Câu đố</button><button class="side-link" id="home-learn-puzzles"><span>▤</span> Bài học</button><button class="side-link" id="home-learn-analysis"><span>⌕</span> Phân tích</button>
-  <div class="side-label">CỘNG ĐỒNG</div><button class="side-link" id="home-local"><span>♙</span> Chơi cùng bạn</button>
-  <div class="sidebar-bottom"><div class="sidebar-promo"><b>Qavrixa Plus</b><small>Khám phá thêm công cụ luyện cờ.</small></div><button class="side-link" id="home-account"><span>☻</span> Đăng nhập</button></div>
- </aside>
- <div class="chess-dashboard"><header class="dash-top"><div class="dash-brand-mobile">♞ QAVRIXA</div><div class="dash-links"><a href="#home-modes">Chơi</a><a href="#home-learn">Học</a><a href="#home-about">Khám phá</a></div><button class="btn nav-account" id="home-account-mobile" onclick="document.getElementById('auth-open').click()">Đăng nhập</button></header>
-  <div class="dash-welcome"><div><div class="eyebrow">SÂN CHƠI CỜ VUA ONLINE</div><h2>Mỗi nước đi đều đáng giá.</h2><p>Chọn đối thủ, bắt đầu ván đấu và nâng trình cờ vua của bạn.</p></div><div class="welcome-rating"><span>♟</span><small>RATING</small><b>—</b><small>Đăng nhập để lưu tiến trình</small></div></div>
-  <div class="dash-columns"><section class="dash-main">
-   <div class="play-feature"><div class="feature-board"><div class="mini-board" aria-label="Bàn cờ minh họa">
-    <div class="mini-square light">♜</div><div class="mini-square dark">♞</div><div class="mini-square light">♝</div><div class="mini-square dark">♛</div><div class="mini-square light">♚</div><div class="mini-square dark">♝</div><div class="mini-square light">♞</div><div class="mini-square dark">♜</div>
-    <div class="mini-square dark">♟</div><div class="mini-square light">♟</div><div class="mini-square dark">♟</div><div class="mini-square light">♟</div><div class="mini-square dark">♟</div><div class="mini-square light">♟</div><div class="mini-square dark">♟</div><div class="mini-square light">♟</div>
-    <div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div>
-    <div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div>
-    <div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div>
-    <div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div><div class="mini-square dark"></div><div class="mini-square light"></div>
-    <div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div><div class="mini-square light">♙</div><div class="mini-square dark">♙</div>
-    <div class="mini-square dark">♖</div><div class="mini-square light">♘</div><div class="mini-square dark">♗</div><div class="mini-square light">♕</div><div class="mini-square dark">♔</div><div class="mini-square light">♗</div><div class="mini-square dark">♘</div><div class="mini-square light">♖</div>
-   </div></div><div class="feature-play-copy"><span class="eyebrow">CHƠI CỜ VUA</span><h3>Chơi một ván</h3><p>Đối đầu với người chơi khác hoặc luyện tập cùng máy tính.</p><button class="btn primary feature-play-btn" id="home-online-card">♟ Tìm đối thủ</button><button class="btn feature-secondary" id="home-play-secondary" onclick="document.getElementById('home-play').click()">Chơi ngay</button></div></div>
-   <section class="home-section dash-mode-section" id="home-modes"><div class="section-heading"><div><span class="eyebrow">CHỌN CHẾ ĐỘ</span><h3>Cách bạn muốn chơi</h3></div></div><div class="mode-grid">
-    <button class="mode-card mode-online" id="home-online-card-duplicate" onclick="document.getElementById('home-online').click()"><span class="mode-icon">⚔</span><b>Đấu online</b><small>Ghép trận với người chơi</small><span class="mode-link">Chơi <i>→</i></span></button>
-    <button class="mode-card" id="home-ai-card" onclick="document.getElementById('home-ai').click()"><span class="mode-icon">♞</span><b>Đấu với máy</b><small>Luyện tập với Qavrixa AI</small><span class="mode-link">Chơi <i>→</i></span></button>
-    <button class="mode-card" id="home-local-card" onclick="document.getElementById('home-local').click()"><span class="mode-icon">♙</span><b>Hai người</b><small>Chơi cùng bạn bè tại chỗ</small><span class="mode-link">Chơi <i>→</i></span></button>
-    <button class="mode-card" id="home-training-card" onclick="document.getElementById('home-training').click()"><span class="mode-icon">✦</span><b>Luyện tập</b><small>Giải các thế cờ thú vị</small><span class="mode-link">Luyện <i>→</i></span></button>
-   </div></section>
-   <section class="home-section learn-section" id="home-learn"><div class="section-heading"><div><span class="eyebrow">CẢI THIỆN KỸ NĂNG</span><h3>Học và luyện cờ</h3></div></div><div class="learn-grid">
-    <button class="learn-card" id="home-learn-puzzles-duplicate" onclick="document.getElementById('home-training').click()"><span class="learn-symbol">✦</span><span><b>Câu đố chiến thuật</b><small>Rèn khả năng tính toán và tìm nước đi tốt.</small></span><i>→</i></button>
-    <button class="learn-card" id="home-learn-analysis-duplicate" onclick="document.getElementById('home-learn-analysis').click()"><span class="learn-symbol">⌕</span><span><b>Phân tích ván cờ</b><small>Xem lại nước đi và tìm cách chơi tốt hơn.</small></span><i>→</i></button>
-   </div></section>
-  </section>
-  <aside class="dash-right"><div class="dash-widget"><div class="widget-heading"><b>Thử thách hôm nay</b><span>✦</span></div><div class="puzzle-preview"><span>♜</span><span>♟</span><span>♛</span><span>♙</span><span>♞</span></div><h4>Giải câu đố mỗi ngày</h4><p>Luyện khả năng nhìn thế cờ và tìm nước đi chiến thắng.</p><button class="btn widget-btn" onclick="document.getElementById('home-training').click()">Giải câu đố</button></div>
-   <div class="dash-widget"><div class="widget-heading"><b>Hồ sơ của bạn</b><span>♙</span></div><div class="profile-placeholder"><span>♙</span><div><b>Khách</b><small>Đăng nhập để lưu Elo và ván đấu</small></div></div><button class="btn widget-btn" onclick="document.getElementById('auth-open').click()">Đăng nhập / Đăng ký</button></div>
-   <div class="dash-widget quick-links"><b>Truy cập nhanh</b><button onclick="document.getElementById('home-learn-analysis').click()">⌕ Phân tích ván cờ</button><button onclick="document.getElementById('home-local').click()">♙ Chơi cùng bạn</button><button onclick="document.getElementById('home-ai').click()">♞ Đấu với máy</button></div>
-  </aside></div><footer class="home-footer" id="home-about">© Qavrixa Chess · Chơi đẹp, nghĩ sâu, tiến bộ mỗi ngày.</footer>
- </div>
-</section>
-<main class="game-view">
-<section class="panel left">
- <div class="row" style="justify-content:space-between"><div><b id="turn">Lượt Trắng</b><div class="muted" id="state">Chọn quân rồi chọn ô muốn đi</div></div><div class="eval" id="eval">—</div></div>
- <div class="bar"><i id="evalbar"></i></div>
- <div class="board" id="board" aria-label="Bàn cờ vua"></div>
- <div class="row" aria-label="Tùy chỉnh bàn cờ">
-  <label class="muted" for="board-theme">Màu bàn</label><select id="board-theme"><option value="green">Xanh cổ điển</option><option value="brown">Gỗ</option><option value="blue">Xanh dương</option><option value="purple">Tím</option></select>
-  <label class="muted" for="piece-style">Quân cờ</label><select id="piece-style"><option value="classic">Classic</option><option value="modern">Modern</option></select>
-  <label class="muted" for="piece-effect">Hiệu ứng</label><select id="piece-effect"><option value="none">Mặc định</option><option value="glow">Phát sáng</option><option value="bounce">Nổi bật</option></select>
- </div>
- <div class="row">
-  <button class="btn" id="undo">↶ Hoàn tác</button><button class="btn" id="flip">⇅ Lật bàn</button><button class="btn" id="new">Ván mới</button>
- </div>
- <div class="row"><label class="muted">Chế độ</label><select id="mode"><option value="local">2 người cùng máy</option><option value="ai">Đánh với máy (engine cục bộ)</option></select><label class="muted">Độ sâu</label><select id="depth"><option>2</option><option selected>3</option><option>4</option></select></div>
-</section>
-<section class="panel right">
- <div class="feature-panel">
-<div class="section">♟ Đấu online</div><div class="muted">Tạo phòng rồi gửi mã/link cho bạn bè, hoặc nhập mã để tham gia.</div>
-<div class="row"><select id="online-visibility"><option value="private">Phòng riêng</option><option value="public">Phòng công khai</option></select><select id="online-time"><option>3+0</option><option>5+0</option><option selected>10+0</option><option>15+10</option></select></div>
-<div class="row"><button class="btn primary" id="online-find">Tìm đối thủ</button><button class="btn" id="online-cancel-find" disabled>Hủy tìm</button></div>
-<div class="row"><button class="btn" id="online-create">Tạo phòng riêng/công khai</button><input class="field" id="online-code" maxlength="10" placeholder="Mã phòng" style="max-width:130px;text-transform:uppercase"><button class="btn" id="online-join">Tham gia</button></div>
-<div class="row"><button class="btn" id="online-copy" disabled>Sao chép link mời</button><button class="btn" id="online-leave" disabled>Rời trận</button></div><div class="muted" id="online-status">Đăng nhập để đấu online.</div><div class="row"><button class="btn" id="online-refresh">Làm mới phòng công khai</button></div><div id="online-lobby" class="muted">Đăng nhập để xem phòng công khai.</div><div class="small muted">Lưu ý: chọn thời gian hiện chỉ lưu cấu hình phòng; đồng hồ trận sẽ được bổ sung sau.</div></div>
-<div class="feature-panel"><div class="section">🎯 Bài luyện tập</div><div class="muted">Giải thế cờ chiếu hết trong một nước. Qavrixa AI có thể gợi ý nước tốt nhất.</div>
-<div class="row"><select id="lesson-select" class="field"><option value="0">Chiếu hết — Hậu h4 (Fool's Mate)</option><option value="1">Chiếu hết — Hậu ăn f7 (Scholar's Mate)</option></select><button class="btn primary" id="lesson-start">Bắt đầu</button><button class="btn" id="lesson-hint">Gợi ý Qavrixa AI</button></div><div class="muted" id="lesson-status">Chọn một bài rồi nhấn Bắt đầu.</div></div>
-<div class="section">Phân tích nước đi</div><div class="grade-card"><div class="status" id="grade">Chưa có nước đi</div><div class="grade-sub">* Optimal · !! Brilliant · ! Good · !? Interesting · ? Inaccuracy · ?? Blunder · 📖 Book</div></div><div class="muted" id="detail">Đi một nước để xem nhận xét. Đánh giá thay đổi theo độ chênh lệch thế cờ.</div>
- <div class="row"><button class="btn primary" id="analyze">Phân tích vị trí (cục bộ)</button></div>
- <div class="muted" id="engine">Engine cục bộ: xử lý trên thiết bị, không gửi thế cờ lên máy chủ.</div>
- <div class="section">Lịch sử nước đi</div><div class="moves" id="moves"><span class="muted">Chưa có nước đi</span></div>
- <div class="row"><button class="btn" id="copy">Sao chép PGN</button><button class="btn" id="download">Tải PGN</button></div>
- <div class="section">Chú giải</div>
- <div class="muted">* Optimal · !! Brilliant · ! Good · !? Interesting · ? Inaccuracy · ?? Blunder · 📖 Book. Nhận diện khai cuộc theo dữ liệu mẫu tích hợp.</div>
-</section>
 </main>
-<div class="footer muted game-view">Bộ quân SVG Cburnett của Colin M. L. Burnett (nguồn Lichess); Qavrixa là dự án độc lập, không liên kết Chess.com. Lưu ý: Bàn cờ và dữ liệu ván chạy trên thiết bị. 12 quân cờ là SVG hình học nhúng trực tiếp, không dùng font/ký tự để vẽ. Qavrixa AI tích hợp sẵn, chạy trực tiếp trên thiết bị và không cần tải engine ngoài; không gửi FEN hoặc nước đi lên máy chủ. Nếu engine không tải được, ứng dụng sẽ báo lỗi và không gán nhãn phân tích giả.</div>
-<div class="recommendations game-view">
-  <div class="rec"><b>📖 Khai cuộc / Sách giáo khoa</b><div id="bookMove" class="rec-value">Chưa nhận diện khai cuộc</div><small id="bookLine">Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.</small></div>
-  <div class="rec"><b>🎯 Nước đi tối ưu</b><div id="bestMove" class="rec-value">Chưa phân tích</div><small id="bestEval">Qavrixa AI sẽ tìm ứng viên tốt nhất.</small></div>
-  <div class="rec"><b>⭐ Nước đi tốt tiếp theo</b><div id="secondMove" class="rec-value">Chưa phân tích</div><small id="secondEval">Ứng viên thứ hai theo Qavrixa AI MultiPV.</small></div>
- </div>
-<div class="promo" id="promo"><div><b>Chọn quân phong cấp</b><div id="promopts"></div></div></div>
-
-
 <script>
- (() => {
-  const home=document.getElementById('home-page');
-  const showGame=()=>{document.body.classList.add('playing');home.hidden=true;document.getElementById('home-return').hidden=false;window.scrollTo(0,0)};
-  window.chesterShowGame=showGame;
-  const showHome=()=>{document.body.classList.remove('playing');home.hidden=false;document.getElementById('home-return').hidden=true;window.scrollTo(0,0)};
-  const menu=document.getElementById('side-menu'),backdrop=document.getElementById('menu-backdrop'),toggle=document.getElementById('menu-toggle');
-  const closeMenu=()=>{document.body.classList.remove('menu-open');menu.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false')};
-  const openMenu=()=>{document.body.classList.add('menu-open');menu.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true')};
-  toggle.addEventListener('click',openMenu);
-  document.getElementById('menu-close').addEventListener('click',closeMenu);
-  backdrop.addEventListener('click',closeMenu);
-  menu.querySelectorAll('[data-menu-action]').forEach(btn=>btn.addEventListener('click',()=>{
-   const action=btn.dataset.menuAction;closeMenu();
-   if(action==='home'){showHome();return}
-   if(action==='online'){showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
-   if(action==='ai'){showGame();document.getElementById('mode').value='ai';document.getElementById('new').click();return}
-   if(action==='local'){showGame();document.getElementById('mode').value='local';return}
-   if(action==='training'){showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80);return}
-   if(action==='profile'){document.getElementById('profile-open').click();return}
-   if(action==='settings'){showGame();setTimeout(()=>document.getElementById('board-theme').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
-   if(action==='piece-effects'){showGame();setTimeout(()=>document.getElementById('piece-effect').scrollIntoView({behavior:'smooth',block:'center'}),80)}
-  }));
-  document.getElementById('home-play').addEventListener('click',showGame);
-  document.getElementById('home-return').addEventListener('click',showHome);
-  document.getElementById('home-online').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80)});
-  document.getElementById('home-online-card').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('online-create').scrollIntoView({behavior:'smooth',block:'center'}),80)});
-  document.getElementById('home-ai').addEventListener('click',()=>{showGame();document.getElementById('mode').value='ai'});
-  document.getElementById('home-local').addEventListener('click',()=>{showGame();document.getElementById('mode').value='local'});
-  document.getElementById('home-training').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80)});
-  document.getElementById('home-learn-puzzles').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('lesson-start').click(),80)});
-  document.getElementById('home-learn-analysis').addEventListener('click',()=>{showGame();setTimeout(()=>document.getElementById('analyze').scrollIntoView({behavior:'smooth',block:'center'}),100)});
-  document.getElementById('home-account').addEventListener('click',()=>document.getElementById('auth-open').click());
- })();
- </script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.86.0/dist/umd/supabase.min.js"></script>
-<script>
-(()=>{
- const SUPABASE_URL='https://bcrmvpldzvudvxiurafo.supabase.co';
- const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rSdJ8Z-eToLhHXLahzMIVw_VWUDoOH7';
- const $=id=>document.getElementById(id);
- const modal=$('auth-modal'), status=$('auth-status'), message=$('auth-message');
- if(!window.supabase || !window.supabase.createClient){status.textContent='Không tải được dịch vụ tài khoản';return;}
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- const show=(text,isError=false)=>{message.textContent=text;message.className=isError?'bad':'good'};
- let currentUser=null,profileData=null;
- const setUser=async user=>{
-   currentUser=user||null;window.chesterUser=currentUser;window.chesterCurrentUser=currentUser;window.dispatchEvent(new Event('veychess-auth-ready'));
-   if(!user){status.textContent='Chưa đăng nhập';$('auth-logout').hidden=true;$('auth-open').hidden=false;$('profile-open').hidden=true;return;}
-   $('auth-logout').hidden=false;$('auth-open').hidden=true;$('profile-open').hidden=false;
-   const {data,error}=await client.from('profiles').select('display_name,rating,avatar_url,games_played,wins,draws,losses,brilliant_moves,great_moves,good_moves,inaccuracies,mistakes,blunders,accuracy_avg,analyzed_moves').eq('id',user.id).maybeSingle();
-   profileData=data||{};status.textContent=(data?.display_name||user.email||'Người chơi')+' · '+(data?.rating??0)+' Elo';
-   if(error) console.warn('Qavrixa profile:',error.message);
-   if($('profile-modal').style.display==='flex')loadProfile();
- };
- const loadProfile=async()=>{
-  if(!currentUser)return;
-  const {data,error}=await client.from('profiles').select('display_name,rating,avatar_url,games_played,wins,draws,losses,brilliant_moves,great_moves,good_moves,inaccuracies,mistakes,blunders,accuracy_avg,analyzed_moves').eq('id',currentUser.id).maybeSingle();
-  if(error){$('profile-message').textContent='Không tải được hồ sơ: '+error.message;return}
-  profileData=data||{};
-  $('profile-name').textContent=data.display_name||'Người chơi';$('profile-elo').textContent=(data.rating??0)+' Elo';
-  $('profile-display-name').value=data.display_name||'';
-  $('profile-avatar').src=data.avatar_url||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23343c4b%22/%3E%3Ctext x=%2250%22 y=%2267%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22%3E♟%3C/text%3E%3C/svg%3E';
-  const n=k=>Number(data[k]||0);
-  ['games','wins','draws','losses'].forEach(k=>$('stat-'+k).textContent=n(k==='games'?'games_played':k));
-  $('stat-winrate').textContent=(n('games_played')?Math.round(n('wins')/n('games_played')*100):0)+'%';
-  $('stat-accuracy').textContent=n('analyzed_moves')?n('accuracy_avg').toFixed(1)+'%':'—';
-  ['brilliant','great','good','inaccuracies','mistakes','blunders'].forEach(k=>$('stat-'+k).textContent=n(k==='brilliant'?'brilliant_moves':k==='great'?'great_moves':k==='good'?'good_moves':k));
- };
- $('profile-open').onclick=async()=>{$('profile-modal').style.display='flex';$('profile-message').textContent='Đang tải hồ sơ…';await loadProfile()};
- $('profile-close').onclick=()=>$('profile-modal').style.display='none';
- $('profile-modal').addEventListener('click',e=>{if(e.target===$('profile-modal'))$('profile-modal').style.display='none'});
- $('profile-save').onclick=async()=>{if(!currentUser)return;const name=$('profile-display-name').value.trim();if(!name){$('profile-message').textContent='Tên hiển thị không được để trống.';return}const {error}=await client.from('profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('id',currentUser.id);$('profile-message').textContent=error?'Lỗi: '+error.message:'Đã lưu tên hiển thị.';if(!error)await loadProfile()};
- $('avatar-file').onchange=async e=>{const file=e.target.files?.[0];if(!file||!currentUser)return;if(file.size>2*1024*1024){$('profile-message').textContent='Ảnh tối đa 2 MB.';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path=currentUser.id+'/'+Date.now()+'.'+ext;$('profile-message').textContent='Đang tải ảnh…';const {error:upErr}=await client.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(upErr){$('profile-message').textContent='Tải ảnh lỗi: '+upErr.message;return}const {data:pub}=client.storage.from('avatars').getPublicUrl(path);const {error}=await client.from('profiles').update({avatar_url:pub.publicUrl,updated_at:new Date().toISOString()}).eq('id',currentUser.id);$('profile-message').textContent=error?'Lỗi lưu ảnh: '+error.message:'Đã cập nhật ảnh đại diện.';if(!error)await loadProfile()};
- window.addEventListener('veychess-move-graded',async e=>{
-  if(!currentUser)return;const key=e.detail?.grade;const field={'!!':'brilliant_moves','!':'great_moves','✓':'good_moves','?!':'inaccuracies','?':'mistakes','??':'blunders'}[key];if(!field)return;
-  const {data,error}=await client.from('profiles').select('analyzed_moves,accuracy_avg,'+field).eq('id',currentUser.id).maybeSingle();if(error||!data)return;
-  const total=Number(data.analyzed_moves||0),oldAvg=Number(data.accuracy_avg||0),acc=Math.max(0,100-Number(e.detail.loss||0)/10);
-  const patch={analyzed_moves:total+1,accuracy_avg:Math.round(((oldAvg*total+acc)/(total+1))*100)/100,[field]:Number(data[field]||0)+1,updated_at:new Date().toISOString()};
-  const {error:saveErr}=await client.from('profiles').update(patch).eq('id',currentUser.id);if(!saveErr&&$('profile-modal').style.display==='flex')loadProfile();
- });
- $('auth-open').onclick=()=>{modal.style.display='flex';show('');};
- $('auth-close').onclick=()=>modal.style.display='none';
- modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
- $('auth-signup').onclick=async()=>{
-   const email=$('auth-email').value.trim(),password=$('auth-password').value,name=$('auth-name').value.trim();
-   if(!email||password.length<8){show('Nhập email và mật khẩu tối thiểu 8 ký tự.',true);return;}
-   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name||'Người chơi'},emailRedirectTo:window.location.origin+'/'} });
-   if(error){show(error.message,true);return;}
-   if(data.session){await setUser(data.user);modal.style.display='none';show('Tạo tài khoản thành công.');}
-   else show('Đã gửi email xác nhận. Kiểm tra hộp thư để kích hoạt tài khoản.');
- };
- $('auth-signin').onclick=async()=>{
-   const {data,error}=await client.auth.signInWithPassword({email:$('auth-email').value.trim(),password:$('auth-password').value});
-   if(error){show(error.message,true);return;}
-   await setUser(data.user);modal.style.display='none';
- };
- $('auth-logout').onclick=async()=>{const {error}=await client.auth.signOut();if(error){show(error.message,true);return;}await setUser(null);};
- window.chesterSupabase=client;
- client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>setUser(session?.user||null),0)});
- client.auth.getSession().then(({data})=>setUser(data.session?.user||null));
-})();
-</script>
-
-<script>
-(()=> {
-const $=id=>document.getElementById(id), F='abcdefgh';
-const vals={p:100,n:320,b:330,r:500,q:900,k:20000};
-let B=[],turn='w',castle='KQkq',ep=null,half=0,full=1,selected=null,legal=[],last=null,history=[],flipped=false,thinking=false;
- let pieceStyle=localStorage.getItem('veychess-piece-style')||'classic';
-let onlineMode=false,onlineApplying=false,onlineRoomId=null,onlineGameId=null,onlineColor=null,roomChannel=null,gameChannel=null,matchmakingRoomId=null,activePuzzle=null,puzzleSolved=false;
-const clone=s=>({...s});
-function initial(){B=Array(64).fill(null);let back='rnbqkbnr';for(let c=0;c<8;c++){B[c]={c:'b',t:back[c]};B[8+c]={c:'b',t:'p'};B[48+c]={c:'w',t:'p'};B[56+c]={c:'w',t:back[c]}}turn='w';castle='KQkq';ep=null;half=0;full=1;history=[];last=null;selected=null;legal=[]}
-const ix=(r,c)=>r*8+c, inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8, colorOpp=c=>c==='w'?'b':'w';
-function attacked(sq,by,b=B){
- let r=sq>>3,c=sq&7, pawnDir=by==='w'?-1:1;
- for(let dc of [-1,1]){let rr=r-pawnDir,cc=c+dc;if(inside(rr,cc)&&b[ix(rr,cc)]?.c===by&&b[ix(rr,cc)].t==='p')return true}
- for(let [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){let rr=r+dr,cc=c+dc;if(inside(rr,cc)&&b[ix(rr,cc)]?.c===by&&b[ix(rr,cc)].t==='n')return true}
- for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){let rr=r+dr,cc=c+dc;if(inside(rr,cc)&&b[ix(rr,cc)]?.c===by&&b[ix(rr,cc)].t==='k')return true}
- for(let [dr,dc,types] of [[-1,0,'rq'],[1,0,'rq'],[0,-1,'rq'],[0,1,'rq'],[-1,-1,'bq'],[-1,1,'bq'],[1,-1,'bq'],[1,1,'bq']]){
-  let rr=r+dr,cc=c+dc;while(inside(rr,cc)){let p=b[ix(rr,cc)];if(p){if(p.c===by&&types.includes(p.t))return true;break}rr+=dr;cc+=dc}
- }return false
+const W=11,H=12, boardEl=document.getElementById('board');
+const names={cmd:'Tư',hq:'SH',inf:'BB',eng:'CB',mil:'DQ',tank:'XT',art:'PB',aa:'CX',miss:'TL',air:'KQ',ship:'HQ'};
+const glyph={cmd:'★',hq:'▤',inf:'♟',eng:'⚒',mil:'✦',tank:'▣',art:'✹',aa:'⌖',miss:'➤',air:'✈',ship:'⚓'};
+let pieces=[],turn='red',selected=null,legal=[],history=[],flipped=false,ended=false;
+function add(type,side,x,y){pieces.push({id:side+type+x+','+y+'-'+pieces.length,type,side,x,y})}
+function setup(){
+ pieces=[];turn='red';selected=null;legal=[];history=[];ended=false;
+ if(document.getElementById('mode').value==='standard'){
+  const layout=[['ship',0,0],['ship',1,0],['hq',2,0],['art',4,0],['art',6,0],['hq',8,0],['tank',3,1],['tank',7,1],['aa',4,1],['aa',6,1],['inf',5,1],['eng',3,2],['eng',7,2],['air',4,2],['air',6,2],['miss',5,2],['cmd',5,3],['mil',4,3],['inf',6,3]];
+  layout.forEach(([t,x,y])=>{add(t,'blue',x,y);add(t,'red',x,H-1-y)});
+ }
+ render();say('Chọn một quân của Đỏ để xem các nước đi hợp lệ.');
 }
-function king(c,b=B){return b.findIndex(p=>p?.c===c&&p.t==='k')}
-function inCheck(c,b=B){let k=king(c,b);return k<0||attacked(k,colorOpp(c),b)}
-function pseudo(c=turn,b=B,cr=castle,e=ep){
+function at(x,y){return pieces.find(p=>p.x===x&&p.y===y)}
+function inside(x,y){return x>=0&&x<W&&y>=0&&y<H}
+function riverCross(a,b){return (a.y<=5&&b.y>=6)||(a.y>=6&&b.y<=5)}
+function isHeavy(t){return ['art','aa','miss'].includes(t)}
+function isSea(x){return x<=1} function isShore(x){return x===2}
+function terrainOK(p,x,y){
+ if(p.type==='ship') return x<=2;
+ if(isSea(x)) return false;
+ if(riverCross(p,{x,y})&&isHeavy(p.type)&&x!==5&&x!==7)return false;
+ return true;
+}
+function pathClear(p,x,y){
+ let dx=x-p.x,dy=y-p.y,steps=Math.max(Math.abs(dx),Math.abs(dy));
+ if(steps===0)return false;
+ let sx=Math.sign(dx),sy=Math.sign(dy);
+ if(dx!==0&&dy!==0&&Math.abs(dx)!==Math.abs(dy))return false;
+ for(let i=1;i<steps;i++)if(at(p.x+sx*i,p.y+sy*i))return false;
+ return true;
+}
+function destinations(p){
  let out=[];
- const add=(from,to,extra={})=>out.push({from,to,...extra});
- for(let i=0;i<64;i++){let p=b[i];if(!p||p.c!==c)continue;let r=i>>3,col=i&7,t=p.t;
-  if(t==='p'){let d=c==='w'?-1:1,start=c==='w'?6:1,lastR=c==='w'?0:7,rr=r+d;
-   if(inside(rr,col)&&!b[ix(rr,col)]){if(rr===lastR)for(let pr of ['q','r','b','n'])add(i,ix(rr,col),{promotion:pr});else{add(i,ix(rr,col));if(r===start&&!b[ix(r+2*d,col)])add(i,ix(r+2*d,col))}}
-   for(let dc of [-1,1]){let cc=col+dc;if(!inside(rr,cc))continue;let to=ix(rr,cc);if((b[to]&&b[to].c!==c)||(to===e&&b[to+(c==='w'?8:-8)]?.c===colorOpp(c)&&b[to+(c==='w'?8:-8)]?.t==='p')){if(rr===lastR)for(let pr of ['q','r','b','n'])add(i,to,{promotion:pr,ep:to===e});else add(i,to,{ep:to===e})}}
-  }else if(t==='n'){for(let [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){let rr=r+dr,cc=col+dc;if(inside(rr,cc)&&(!b[ix(rr,cc)]||b[ix(rr,cc)].c!==c))add(i,ix(rr,cc))}}
-  else {let dirs=t==='b'?[[-1,-1],[-1,1],[1,-1],[1,1]]:t==='r'?[[-1,0],[1,0],[0,-1],[0,1]]:[[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
-   for(let [dr,dc] of dirs){let rr=r+dr,cc=col+dc;while(inside(rr,cc)){let to=ix(rr,cc);if(!b[to])add(i,to);else{if(b[to].c!==c)add(i,to);break}if(t==='k')break;rr+=dr;cc+=dc}}
-  }
-  if(t==='k'&&r===(c==='w'?7:0)&&col===4&&!inCheck(c,b)){
-   let kside=c==='w'?'K':'k',qside=c==='w'?'Q':'q';
-   if(cr.includes(kside)&&b[ix(r,7)]?.c===c&&b[ix(r,7)]?.t==='r'&&!b[ix(r,5)]&&!b[ix(r,6)]&&!attacked(ix(r,5),colorOpp(c),b)&&!attacked(ix(r,6),colorOpp(c),b))add(i,ix(r,6),{castle:'K'});
-   if(cr.includes(qside)&&b[ix(r,0)]?.c===c&&b[ix(r,0)]?.t==='r'&&!b[ix(r,1)]&&!b[ix(r,2)]&&!b[ix(r,3)]&&!attacked(ix(r,3),colorOpp(c),b)&&!attacked(ix(r,2),colorOpp(c),b))add(i,ix(r,2),{castle:'Q'});
-  }
- }
- return out
-}
-function apply(m,b=B,c=turn,cr=castle,e=ep){
- let nb=b.map(p=>p?clone(p):null),p=nb[m.from],capt=nb[m.to];nb[m.to]=m.promotion?{c,t:m.promotion}:p;nb[m.from]=null;
- if(m.ep)nb[m.to+(c==='w'?8:-8)]=null;
- if(m.castle){let r=m.from>>3;if(m.castle==='K'){nb[ix(r,5)]=nb[ix(r,7)];nb[ix(r,7)]=null}else{nb[ix(r,3)]=nb[ix(r,0)];nb[ix(r,0)]=null}}
- let nc=cr;
- if(p.t==='k')nc=nc.replace(c==='w'?/[KQ]/g:/[kq]/g,'');
- if(m.from===63||m.to===63)nc=nc.replace('K','');if(m.from===56||m.to===56)nc=nc.replace('Q','');
- if(m.from===7||m.to===7)nc=nc.replace('k','');if(m.from===0||m.to===0)nc=nc.replace('q','');
- let ne=p.t==='p'&&Math.abs(m.to-m.from)===16?(m.from+m.to)>>1:null;
- return {b:nb,castle:nc,ep:ne,captured:capt}
-}
-function moves(c=turn,b=B,cr=castle,e=ep){return pseudo(c,b,cr,e).filter(m=>!inCheck(c,apply(m,b,c,cr,e).b))}
-function sqName(i){return F[i&7]+(8-(i>>3))}
-function san(m,all){let p=B[m.from],dest=B[m.to],s='';if(m.castle)s=m.castle==='K'?'O-O':'O-O-O';else{s=p.t==='p'?'':p.t.toUpperCase();if(p.t!=='p'&&all.some(x=>x.from!==m.from&&x.to===m.to&&B[x.from]?.t===p.t))s+=F[m.from&7];if(dest||m.ep)s+='x';s+=sqName(m.to);if(m.promotion)s+='='+m.promotion.toUpperCase()}
- let a=apply(m),opp=colorOpp(turn);if(inCheck(opp,a.b)){s+=moves(opp,a.b,a.castle,a.ep).length?'+':'#'}return s}
-function play(m){let all=moves(),notation=san(m,all),snapshot={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};let mover=turn,piece=B[m.from];let a=apply(m);half=(piece.t==='p'||a.captured)?0:half+1;if(mover==='b')full++;B=a.b;castle=a.castle;ep=a.ep;turn=colorOpp(turn);last={from:m.from,to:m.to};history.push({m,notation,snapshot,grade:'',fen:fen()});selected=null;legal=[];render();if(!onlineApplying&&!onlineMode)setTimeout(()=>gradeLast(),10);if(onlineMode&&!onlineApplying)submitOnlineMove(m,notation);if(activePuzzle&&!onlineApplying&&!puzzleSolved){if(uciOf(m)===activePuzzle.solution){puzzleSolved=true;$('lesson-status').textContent='✓ Chính xác! '+activePuzzle.explanation;}else{$('lesson-status').textContent='Chưa đúng, thử lại nhé.';setTimeout(()=>{if(activePuzzle&&!puzzleSolved)loadFen(activePuzzle.fen)},650)}}}
-function fenState(st){let rows=[];for(let r=0;r<8;r++){let s='',n=0;for(let c=0;c<8;c++){let p=st.b[ix(r,c)];if(!p)n++;else{if(n)s+=n,n=0;s+=p.c==='w'?p.t.toUpperCase():p.t}}if(n)s+=n;rows.push(s)}return rows.join('/')+' '+st.turn+' '+(st.castle||'-')+' '+(st.ep===null?'-':sqName(st.ep))+' '+(st.half||0)+' '+(st.full||1)}
-function fen(){return fenState({b:B,turn,castle,ep,half,full})}
-function evalPos(b,c){let score=0;for(let i=0;i<64;i++){let p=b[i];if(!p)continue;let r=i>>3,center=3.5-Math.abs(3.5-(i&7))+3.5-Math.abs(3.5-r);let v=vals[p.t];if(p.t==='p')v+= (p.c==='w'?(6-r):(r-1))*7;if(p.t==='n'||p.t==='b')v+=center*4;score+=(p.c==='w'?1:-1)*v}return c==='w'?score:-score}
-function search(b,c,cr,e,depth,alpha,beta){let ms=moves(c,b,cr,e);if(!ms.length)return inCheck(c,b)?-20000-depth:0;if(depth===0)return evalPos(b,c);
- ms.sort((a,z)=>((b[z.to]?vals[b[z.to].t]:0)-(b[a.to]?vals[b[a.to].t]:0)));
- let best=-Infinity;for(let m of ms){let a=apply(m,b,c,cr,e),v=-search(a.b,colorOpp(c),a.castle,a.ep,depth-1,-beta,-alpha);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
-function bestMove(depth=2){let ms=moves();if(!ms.length)return null;let best=null,score=-Infinity;for(let m of ms){let a=apply(m),v=-search(a.b,colorOpp(turn),a.castle,a.ep,depth-1,-Infinity,Infinity);if(v>score){score=v;best=m}}return {move:best,score}}
-const OPENINGS=[
- {name:'Italian Game',line:['e4','e5','Nf3','Nc6','Bc4']},
- {name:'Ruy Lopez',line:['e4','e5','Nf3','Nc6','Bb5']},
- {name:'Scotch Game',line:['e4','e5','Nf3','Nc6','d4']},
- {name:'King’s Gambit',line:['e4','e5','f4']},
- {name:'Sicilian Defense',line:['e4','c5']},
- {name:'French Defense',line:['e4','e6']},
- {name:'Caro-Kann Defense',line:['e4','c6']},
- {name:'Pirc Defense',line:['e4','d6']},
- {name:'Queen’s Gambit',line:['d4','d5','c4']},
- {name:'Slav Defense',line:['d4','d5','c4','c6']},
- {name:'King’s Indian Defense',line:['d4','Nf6','c4','g6']},
- {name:'London System',line:['d4','Nf6','Nf3','e6','Bf4']},
- {name:'English Opening',line:['c4']},
- {name:'Réti Opening',line:['Nf3','d5','c4']}
-];
-function openingInfo(prefix){
- let matches=OPENINGS.filter(o=>prefix.every((s,i)=>o.line[i]===s));
- if(!matches.length)return null;
- matches.sort((a,b)=>b.line.length-a.line.length);
- let o=matches[0],next=o.line[prefix.length]||null;
- return {name:o.name,next,complete:!next,line:o.line.slice(0,Math.min(o.line.length,prefix.length+1)).join(' ')};
-}
-function moveText(m,c,b,cr,e){
- const oldB=B,oldTurn=turn,oldCastle=castle,oldEp=ep;
- try{
-  B=b;turn=c;castle=cr;ep=e;
-  return san(m,moves(c,b,cr,e));
- }finally{
-  B=oldB;turn=oldTurn;castle=oldCastle;ep=oldEp;
- }
-}
-function topCandidates(snapshot,depth=2){
- let ms=pseudo(snapshot.turn,snapshot.b,snapshot.castle,snapshot.ep).filter(m=>!inCheck(snapshot.turn,apply(m,snapshot.b,snapshot.turn,snapshot.castle,snapshot.ep).b));
- let arr=[];
- for(let m of ms){
-  let a=apply(m,snapshot.b,snapshot.turn,snapshot.castle,snapshot.ep);
-  let score=-search(a.b,colorOpp(snapshot.turn),a.castle,a.ep,depth,-Infinity,Infinity);
-  arr.push({m,score,text:moveText(m,snapshot.turn,snapshot.b,snapshot.castle,snapshot.ep)});
- }
- return arr.sort((a,b)=>b.score-a.score).slice(0,3);
-}
-function showRecommendations(snapshot,playedMove=null){
- let prefix=history.map(h=>h.notation);
- if(playedMove)prefix=prefix.slice(0,-1);
- let book=openingInfo(prefix);
- if(book){
-  $('bookMove').textContent=book.next?book.next+' · '+book.name:book.name+' · đã hết đoạn sách mẫu';
-  $('bookLine').textContent='📖 Biến khai cuộc mẫu: '+book.line;
- }else{
-  $('bookMove').textContent='Chưa nhận diện khai cuộc';
-  $('bookLine').textContent='Không khớp các biến khai cuộc mẫu tích hợp.';
- }
- const candidates=topCandidates(snapshot,2);
- $('bestMove').textContent=candidates[0]?candidates[0].text:'Không có nước hợp lệ';
- $('bestEval').textContent=candidates[0]?'Đề xuất engine · '+(candidates[0].score/100).toFixed(2)+' tốt · độ sâu 2 ply':'';
- $('secondMove').textContent=candidates[1]?candidates[1].text:'—';
- $('secondEval').textContent=candidates[1]?'Ứng viên kế tiếp · '+(candidates[1].score/100).toFixed(2)+' tốt':'';
- $('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;
- return candidates;
-}
-function gradeLast(){
- let h=history[history.length-1];if(!h)return;
- const depth=Number($('depth').value)||3, played=uciOf(h.m), preFen=fenState(h.snapshot);
- const fallback=()=>{let candidates=topCandidates(h.snapshot,2);let chosen=candidates.find(x=>uciOf(x.m)===played),best=candidates[0];let loss=best&&chosen?Math.max(0,best.score-chosen.score):999;setGrade(h,loss,chosen&&best&&uciOf(best.m)===played?'*':'');};
- if(!sfReady){h.grade='';h.label='';$('grade').textContent='Chưa đánh giá: Qavrixa AI chưa sẵn sàng';$('detail').textContent='Không gán nhãn bằng engine dự phòng. Hãy tải Qavrixa AI thành công rồi phân tích lại.';renderMoves();return}
- $('grade').textContent='Đang chấm bằng Qavrixa AI…';
- engineSearch(preFen,depth,1).then(root=>{
-  const best=root.bestmove;return engineSearch(h.fen,depth,1).then(after=>{
-   // Compare root score (mover perspective) with the negated post-move score.
-   let rootScore=root.lines?.[0]?.score;
-   let postScore=after.lines?.[0]?.score;
-   let loss=(rootScore===undefined||postScore===undefined)?999:Math.max(0,rootScore+postScore);
-   let chosenBest=best===played;
-   if(chosenBest)loss=0;
-   setGrade(h,loss,chosenBest?'*':'');
-  });
- }).catch(()=>fallback());
-}
-function setGrade(h,loss,bestMark=''){
- let g,label,cls,book=openingInfo(history.slice(0,-1).map(x=>x.notation));
- let brilliant=false;
- if(bestMark==='*'&&loss<=20&&h.snapshot&&h.m){
-  try{
-   const pre=h.snapshot, mover=pre.turn, moved=pre.b[h.m.from], after=apply(h.m,pre.b,mover,pre.castle,pre.ep);
-   const enemy=colorOpp(mover), enemyCapture=moves(enemy,after.b,after.castle,after.ep).find(m=>m.to===h.m.to&&after.b[m.from]);
-   if(moved&&moved.t!=='p'&&enemyCapture){
-    const taken=apply(enemyCapture,after.b,enemy,after.castle,after.ep);
-    const canRecapture=moves(mover,taken.b,taken.castle,taken.ep).some(m=>m.to===h.m.to);
-    brilliant=!canRecapture;
-   }
-  }catch(_){}
- }
- if(brilliant){g='!!';label='Brilliant · Thiên tài';cls='grade-best'}
- else if(h.notation.endsWith('#')){g='#';label='Checkmate · Chiếu hết';cls='grade-best'}
- else if(book&&book.next===h.notation){g='📖';label='Book · khai cuộc mẫu';cls='grade-best'}
- else if(bestMark==='*'||loss<=20){g='✓';label='Best · nước tối ưu';cls='grade-best'}
- else if(loss<=65){g='!';label='Great · xuất sắc';cls='grade-best'}
- else if(loss<=130){g='!?';label='Interesting · đáng chú ý';cls='grade-warn'}
- else if(loss<=250){g='?';label='Inaccuracy · chưa chính xác';cls='grade-warn'}
- else {g='??';label='Blunder · sai lầm lớn';cls='grade-bad'}
- h.grade=g;h.label=label;h.cls=cls;h.comment=label+(Number.isFinite(loss)?' · chênh lệch ước tính '+(loss/100).toFixed(2)+' tốt':'');
- const statKey=({'!!':'brilliant','!':'great','✓':'good','!?':'inaccuracies','?':'mistakes','??':'blunders'})[g];if(statKey)window.dispatchEvent(new CustomEvent('veychess-move-graded',{detail:{grade:({'brilliant':'!!','great':'!','good':'✓','inaccuracies':'!?','mistakes':'?','blunders':'??'})[statKey],loss}}));
- $('grade').innerHTML='<div class="grade-main '+cls+'">'+g+' · '+label+'</div><div class="grade-sub">'+h.notation+' · Qavrixa AI / depth '+$('depth').value+'</div>';
- $('detail').textContent=h.comment+'\nKhai cuộc: '+$('bookMove').textContent+'\nNước tốt nhất: '+$('bestMove').textContent+'\nNước tiếp theo: '+$('secondMove').textContent;renderMoves();
-}
-// Qavrixa AI is built into this page.
-// Qavrixa AI: lightweight built-in alpha-beta chess engine. No external worker/CDN required.
-let sfWorker=null,sfReady=true,sfFailed=false,sfBusy=false,sfQueue=Promise.resolve(),sfResolve=null,sfLines=[];
-function initChesterAI(){
- sfReady=true;sfFailed=false;
- const el=$('engine');if(el)el.textContent='✓ Qavrixa AI đã sẵn sàng · chạy trực tiếp trên thiết bị.';
-}
-function uciOf(m){return sqName(m.from)+sqName(m.to)+(m.promotion||'')}
-function moveFromUci(u){if(!u||u==='(none)'||u==='0000')return null;let f=F.indexOf(u[0])+(8-Number(u[1]))*8,t=F.indexOf(u[2])+(8-Number(u[3]))*8;return moves().find(m=>m.from===f&&m.to===t&&(m.promotion||'')===(u[4]||''))||null}
-function scoreFromInfo(line){let m=line.match(/ score (cp|mate) (-?\d+)/);if(!m)return null;return m[1]==='cp'?Number(m[2]):(Number(m[2])>0?100000-Number(m[2]): -100000-Number(m[2]))}
-function engineSnapshotFromFen(position){
- const f=position.trim().split(/\s+/),rows=f[0].split('/');
- if(rows.length!==8)throw new Error('FEN không hợp lệ');
- const b=Array(64).fill(null);
- rows.forEach((row,r)=>{let c=0;for(const ch of row){if(/[1-8]/.test(ch))c+=Number(ch);else{if(c>=8||!/[prnbqkPRNBQK]/.test(ch))throw new Error('FEN không hợp lệ');b[ix(r,c++)]={c:ch===ch.toUpperCase()?'w':'b',t:ch.toLowerCase()}}}if(c!==8)throw new Error('FEN không hợp lệ')});
- return {b,turn:f[1]||'w',castle:f[2]==='-'?'':f[2],ep:f[3]&&f[3]!=='-'?ix(8-Number(f[3][1]),F.indexOf(f[3][0])):null};
-}
-function engineSearch(position,depth,multipv=1){
- const run=()=>{
-  const snap=engineSnapshotFromFen(position);
-  const requested=Number(depth)||3;
-  const searchDepth=Math.max(2,Math.min(4,requested));
-  const candidates=topCandidates(snap,searchDepth);
-  sfLines=candidates.slice(0,Math.max(1,Math.min(3,multipv))).map(x=>({score:x.score,pv:uciOf(x.m)}));
-  return {bestmove:candidates[0]?uciOf(candidates[0].m):'0000',lines:sfLines};
+ const push=(x,y,kind='move')=>{
+  if(!inside(x,y)||!terrainOK(p,x,y))return;
+  const target=at(x,y);
+  if(target&&target.side===p.side)return;
+  out.push({x,y,kind:target?'capture':kind});
  };
- sfQueue=sfQueue.then(run,run);
- return sfQueue;
-}
-
-function pieceImage(p){
- const ns='http://www.w3.org/2000/svg';
- const svg=document.createElementNS(ns,'svg');
- const color=p.c==='w'?'w':'b',piece=String(p.t||'').toUpperCase();
- const glyphs={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
- const dark={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
- svg.setAttribute('viewBox','0 0 100 100');
- svg.setAttribute('class','piece-img '+pieceStyle);
- svg.setAttribute('role','img');
- svg.setAttribute('aria-label',(color==='w'?'Trắng ':'Đen ')+piece);
- svg.setAttribute('focusable','false');
- const shadow=document.createElementNS(ns,'text');
- shadow.setAttribute('x','50');shadow.setAttribute('y','79');shadow.setAttribute('text-anchor','middle');
- shadow.setAttribute('font-size','88');shadow.setAttribute('font-family','DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols, serif');
- shadow.setAttribute('fill',color==='w'?'#252525':'#f5f5f5');
- shadow.setAttribute('stroke',color==='w'?'#f5f5f5':'#222');
- shadow.setAttribute('stroke-width','1.8');shadow.setAttribute('paint-order','stroke');
- shadow.textContent=color==='w'?glyphs[piece]:dark[piece];
- svg.appendChild(shadow);
- return svg;
-}
-function render(){let bd=$('board');bd.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let rr=flipped?7-r:r,cc=flipped?7-c:c,i=ix(rr,cc),el=document.createElement('div');el.className='sq '+((r+c)%2===0?'light':'dark');if(selected===i)el.classList.add('selected');if(last&&(last.from===i||last.to===i))el.classList.add('last');if(legal.some(m=>m.to===i))el.classList.add(B[i]?'capture':'hint');if(c===0){let co=document.createElement('span');co.className='coord';co.textContent=8-rr;el.append(co)}if(r===7){let co=document.createElement('span');co.className='coord';co.style.cssText='left:auto;right:3px;top:auto;bottom:1px';co.textContent=F[cc];el.append(co)}if(B[i])el.append(pieceImage(B[i]));el.onclick=()=>tap(i);bd.append(el)}
- $('turn').textContent=turn==='w'?'Lượt Trắng':'Lượt Đen';$('state').textContent=moves().length===0?(inCheck(turn,B)?'Chiếu hết!':'Hòa'):(inCheck(turn,B)?'Đang bị chiếu':'Chọn quân rồi chọn ô muốn đi');renderMoves()}
-function tap(i){if(($('mode').value==='ai'&&thinking&&turn==='b')||(onlineMode&&turn!==onlineColor))return;let p=B[i];if(selected!==null&&legal.some(m=>m.to===i)){let m=legal.find(m=>m.to===i);if(m.promotion){let choice=prompt('Phong cấp: q = Hậu, r = Xe, b = Tượng, n = Mã','q')||'q';m={...m,promotion:['q','r','b','n'].includes(choice)?choice:'q'}}play(m);if($('mode').value==='ai'&&turn==='b')setTimeout(aiMove,80);return}if(p&&p.c===turn){selected=i;legal=moves().filter(m=>m.from===i)}else{selected=null;legal=[]}render()}
-function aiMove(){thinking=true;$('state').textContent='Qavrixa AI đang tính…';let depth=Number($('depth').value)||3;let use=sfReady?engineSearch(fen(),depth,1).then(r=>{let m=moveFromUci(r.bestmove);if(m)play(m);else $('state').textContent='Qavrixa AI trả về nước không hợp lệ: '+String(r.bestmove||'trống')}).catch(e=>{$('state').textContent='Qavrixa AI lỗi: '+e.message}):Promise.resolve().then(()=>$('state').textContent='Qavrixa AI chưa sẵn sàng. Hãy kiểm tra kết nối.');use.finally(()=>{thinking=false});}
-
-function loadFen(position){
- const f=position.trim().split(/\s+/),rows=f[0].split('/');
- if(rows.length!==8)throw new Error('FEN không hợp lệ');
- B=Array(64).fill(null);
- rows.forEach((row,r)=>{let c=0;for(const ch of row){if(/[1-8]/.test(ch))c+=Number(ch);else{if(c>=8||!/[prnbqkPRNBQK]/.test(ch))throw new Error('FEN không hợp lệ');B[ix(r,c++)]={c:ch===ch.toUpperCase()?'w':'b',t:ch.toLowerCase()}}}if(c!==8)throw new Error('FEN không hợp lệ')});
- turn=f[1]||'w';castle=f[2]==='-'?'':f[2];ep=f[3]&&f[3]!=='-'?ix(8-Number(f[3][1]),F.indexOf(f[3][0])):null;half=Number(f[4]||0);full=Number(f[5]||1);history=[];last=null;selected=null;legal=[];render();
-}
-const PUZZLES=[
- {title:'Chiếu hết — Hậu h4 (Fool\'s Mate)',fen:'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2',solution:'d8h4',color:'b',explanation:'Hậu chiếu hết ở h4 — vua Trắng không thể thoát.'},
- {title:'Chiếu hết — Hậu ăn f7 (Scholar\'s Mate)',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',solution:'h5f7',color:'w',explanation:'Tượng c4 bảo vệ Hậu ở f7, tạo thế chiếu hết.'}
-];
-function startLesson(){if(onlineMode)leaveOnline();activePuzzle=PUZZLES[Number($('lesson-select').value)||0];puzzleSolved=false;try{loadFen(activePuzzle.fen);flipped=activePuzzle.color==='b';render();$('lesson-status').textContent=activePuzzle.title+' · Tìm nước chiếu hết!';$('grade').textContent='Chế độ luyện tập';$('detail').textContent='Tìm nước đi đúng trong một nước.'}catch(e){$('lesson-status').textContent='Không thể tải bài: '+e.message}}
-async function hintLesson(){if(!activePuzzle){$('lesson-status').textContent='Hãy bắt đầu một bài luyện tập trước.';return}if(!sfReady){$('lesson-status').textContent='Qavrixa AI chưa sẵn sàng; chờ engine tải xong rồi thử lại.';return}$('lesson-status').textContent='Qavrixa AI đang tìm gợi ý…';try{const result=await engineSearch(fen(),14,1);$('lesson-status').textContent='Gợi ý Qavrixa AI: '+(result.bestmove||'—')+' · thử tìm nước đi đó.'}catch(e){$('lesson-status').textContent='Qavrixa AI lỗi: '+e.message}}
-function onlineStatus(m){$('online-status').textContent=m}
-
-async function refreshPublicRooms(){
- const ctx=onlineClient();if(!ctx){$('online-lobby').textContent='Đăng nhập để xem phòng công khai.';return}
- $('online-lobby').textContent='Đang tìm phòng…';
- const{data,error}=await ctx.client.from('game_rooms').select('room_code,time_control,created_at').eq('visibility','public').eq('status','waiting').order('created_at',{ascending:false}).limit(8);
- if(error){$('online-lobby').textContent='Không tải được danh sách: '+error.message;return}
- const box=$('online-lobby');box.replaceChildren();
- if(!data?.length){box.textContent='Chưa có phòng công khai đang chờ.';return}
- for(const room of data){const row=document.createElement('div');row.className='row';row.style.justifyContent='space-between';const label=document.createElement('span');label.textContent=room.room_code+' · '+room.time_control;const btn=document.createElement('button');btn.className='btn';btn.textContent='Vào phòng';btn.onclick=()=>{$('online-code').value=room.room_code;joinOnlineRoom()};row.append(label,btn);box.append(row)}
-}
-
-async function findOnlineOpponent(){
- const ctx=onlineClient();if(!ctx||onlineMode)return;
- $('online-find').disabled=true;$('online-cancel-find').disabled=false;
- onlineStatus('Đang tìm đối thủ cùng mức thời gian…');
- try{
-  if(roomChannel){await ctx.client.removeChannel(roomChannel);roomChannel=null}
-  const{data,error}=await ctx.client.rpc('find_chester_match',{p_time_control:$('online-time').value});
-  if(error)throw error;
-  onlineRoomId=data.room_id;matchmakingRoomId=data.status==='waiting'?data.room_id:null;
-  $('online-code').value=data.room_code||'';$('online-copy').disabled=false;
-  if(data.status==='matched'){
-   $('online-cancel-find').disabled=true;
-   onlineStatus('Đã tìm thấy đối thủ! Đang vào trận…');
-   await startOnlineGame(data.game_id,data.color==='black'?'b':'w',data.room_id);
-   return;
-  }
-  onlineStatus('Đang chờ đối thủ… Có thể hủy bất cứ lúc nào.');
-  let started=false;
-  roomChannel=ctx.client.channel('veychess-match-'+data.room_id)
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+data.room_id},payload=>{
-    const room=payload.new;
-    if(!started&&room.status==='playing'&&room.game_id&&room.guest_user_id){
-     started=true;matchmakingRoomId=null;$('online-cancel-find').disabled=true;
-     startOnlineGame(room.game_id,'w',room.id);
-    }
-   }).subscribe(status=>{
-    if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')onlineStatus('Kết nối tìm trận bị lỗi. Thử lại nhé.');
-   });
-  const{data:check}=await ctx.client.from('game_rooms').select('game_id,guest_user_id,status').eq('id',data.room_id).maybeSingle();
-  if(!started&&check?.status==='playing'&&check.game_id&&check.guest_user_id){
-   started=true;matchmakingRoomId=null;$('online-cancel-find').disabled=true;
-   await startOnlineGame(check.game_id,'w',data.room_id);
-  }
- }catch(e){
-  $('online-find').disabled=false;$('online-cancel-find').disabled=true;
-  onlineStatus('Không tìm được trận: '+(e.message||e));
+ const line=(dirs,max,canFly=false)=>{
+  dirs.forEach(([dx,dy])=>{for(let n=1;n<=max;n++){let x=p.x+dx*n,y=p.y+dy*n;if(!inside(x,y))break;
+   if(!canFly&&at(x,y)){push(x,y);break}
+   push(x,y);if(!canFly&&at(x,y))break;
+  }});
+ };
+ const orth=[[1,0],[-1,0],[0,1],[0,-1]], all=[...orth,[1,1],[1,-1],[-1,1],[-1,-1]];
+ if(p.type==='hq')return out;
+ if(p.type==='cmd'){line(orth,11);out=out.filter(d=>Math.abs(d.x-p.x)+Math.abs(d.y-p.y)===1||!at(d.x,d.y));}
+ else if(['inf','eng','aa'].includes(p.type))line(orth,1);
+ else if(p.type==='mil')line(all,1);
+ else if(p.type==='tank')line(orth,2);
+ else if(p.type==='art')line(all,3);
+ else if(p.type==='miss'){line(orth,2);line([[1,1],[1,-1],[-1,1],[-1,-1]],1);}
+ else if(p.type==='air')line(all,4,true);
+ else if(p.type==='ship'){
+  line(all,4);
+  out=out.filter(d=>d.x<=2);
  }
+ // Artillery may shoot over an intervening piece: add ranged captures on straight/diagonal rays.
+ if(p.type==='art'){
+  all.forEach(([dx,dy])=>{for(let n=1;n<=3;n++){let x=p.x+dx*n,y=p.y+dy*n;if(!inside(x,y))break;let t=at(x,y);if(t&&t.side!==p.side)push(x,y);}});
+ }
+ // Commander may only capture adjacent; long-range moves remain allowed on empty points.
+ if(p.type==='cmd')out=out.filter(d=>!at(d.x,d.y)||Math.abs(d.x-p.x)+Math.abs(d.y-p.y)===1);
+ // Ground units on the shore can capture an adjacent ship without entering the sea.
+ if(['inf','eng','mil','tank','art','aa','miss','cmd'].includes(p.type)){
+  for(const [dx,dy] of orth){let x=p.x+dx,y=p.y+dy,t=at(x,y);if(t&&t.type==='ship'&&t.side!==p.side&&x<=2)out.push({x,y,kind:'capture'});}
+ }
+ return out.filter((d,i,a)=>a.findIndex(v=>v.x===d.x&&v.y===d.y)===i);
 }
-async function cancelOnlineSearch(){
- const ctx=onlineClient();if(!ctx||!matchmakingRoomId)return;
- const roomId=matchmakingRoomId;matchmakingRoomId=null;
- $('online-cancel-find').disabled=true;$('online-find').disabled=false;
- if(roomChannel){await ctx.client.removeChannel(roomChannel);roomChannel=null}
- try{const{error}=await ctx.client.rpc('cancel_chester_match',{p_room_id:roomId});if(error)throw error;onlineRoomId=null;$('online-copy').disabled=true;onlineStatus('Đã hủy tìm đối thủ.')}
- catch(e){onlineStatus('Không thể hủy tìm trận: '+(e.message||e))}
+function render(){
+ boardEl.innerHTML='';
+ for(let vy=0;vy<H;vy++)for(let vx=0;vx<W;vx++){
+  let x=flipped?W-1-vx:vx,y=flipped?H-1-vy:vy;
+  const c=document.createElement('button');c.className='cell';c.type='button';
+  if(x<=1)c.classList.add('sea');else if(x===2)c.classList.add('shore');
+  if(y===5||y===6)c.classList.add('river');
+  if((y===5||y===6)&&(x===5||x===7))c.classList.add('shallow');
+  if(selected&&selected.x===x&&selected.y===y)c.classList.add('selected');
+  const d=legal.find(v=>v.x===x&&v.y===y);if(d)c.classList.add(d.kind==='capture'?'capture':'legal');
+  const p=at(x,y);
+  c.innerHTML=`<span class="coord">${String.fromCharCode(97+x)}${y+1}</span>`+(p?`<span class="piece ${p.side}">${glyph[p.type]}</span>`:'');
+  c.addEventListener('click',()=>clickCell(x,y));boardEl.appendChild(c);
+ }
+ document.getElementById('turn').textContent=turn==='red'?'ĐỎ':'XANH';
+ document.getElementById('turn').className='turn '+turn;
+ let r=pieces.filter(p=>p.side==='red').length,b=pieces.filter(p=>p.side==='blue').length;
+ document.getElementById('count').textContent=`Đỏ ${r} · Xanh ${b}`;
+ document.getElementById('undo').disabled=!history.length;
 }
-function onlineClient(){const client=window.chesterSupabase,user=window.chesterCurrentUser;if(!client||!user){onlineStatus('Bạn cần đăng nhập Qavrixa trước khi đấu online.');return null}return{client,user}}
-async function submitOnlineMove(m,notation){const ctx=onlineClient();if(!ctx||!onlineGameId)return;const{error}=await ctx.client.rpc('submit_chester_move',{p_game_id:onlineGameId,p_ply:history.length,p_uci:uciOf(m),p_san:notation,p_fen_after:fen()});if(error)onlineStatus('Không đồng bộ được nước đi: '+error.message)}
-function applyOnlineRow(row){if(!row||row.user_id===window.chesterCurrentUser?.id||row.ply<=history.length)return;if(row.ply!==history.length+1){onlineStatus('Nước đi bị lệch nhịp. Hãy tải lại trận.');return}const m=moves().find(x=>uciOf(x)===row.uci);if(!m){onlineStatus('Nước đi đối thủ không hợp lệ; đồng bộ đã dừng.');return}onlineApplying=true;try{play(m)}finally{onlineApplying=false}onlineStatus('Đang đấu online · '+(turn===onlineColor?'Lượt của bạn':'Đang chờ đối thủ'))}
-async function startOnlineGame(gameId,color,roomId){const ctx=onlineClient();if(!ctx)return;if(onlineMode&&onlineGameId===gameId)return;matchmakingRoomId=null;$('online-find').disabled=false;$('online-cancel-find').disabled=true;if(roomChannel){ctx.client.removeChannel(roomChannel);roomChannel=null}if(gameChannel)ctx.client.removeChannel(gameChannel);onlineMode=true;onlineGameId=gameId;onlineColor=color;onlineRoomId=roomId||onlineRoomId;activePuzzle=null;puzzleSolved=false;flipped=color==='b';$('mode').value='local';$('mode').disabled=true;initial();render();onlineStatus('Đã kết nối trận · Bạn cầm quân '+(color==='w'?'Trắng':'Đen')+'.');$('online-leave').disabled=false;$('online-copy').disabled=false;gameChannel=ctx.client.channel('veychess-game-'+gameId).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gameId},payload=>applyOnlineRow(payload.new)).subscribe();const{data,error}=await ctx.client.from('game_moves').select('ply,uci,san,fen_after,user_id').eq('game_id',gameId).order('ply');if(error){onlineStatus('Không tải được lịch sử trận: '+error.message);return}for(const row of(data||[])){onlineApplying=true;try{const m=moves().find(x=>uciOf(x)===row.uci);if(m)play(m)}finally{onlineApplying=false}}onlineStatus('Đang đấu online · '+(turn===onlineColor?'Lượt của bạn':'Đang chờ đối thủ'))}
-async function createOnlineRoom(){const ctx=onlineClient();if(!ctx)return;$('online-create').disabled=true;onlineStatus('Đang tạo phòng…');try{const{data,error}=await ctx.client.rpc('create_chester_room',{p_visibility:$('online-visibility').value,p_time_control:$('online-time').value});if(error)throw error;onlineRoomId=data.room_id;$('online-code').value=data.room_code;$('online-copy').disabled=false;if($('online-visibility').value==='public')refreshPublicRooms();onlineStatus('Phòng '+data.room_code+' đã tạo. Gửi mã hoặc link cho bạn bè; đang chờ đối thủ.');if(roomChannel)ctx.client.removeChannel(roomChannel);roomChannel=ctx.client.channel('veychess-room-'+onlineRoomId).on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+onlineRoomId},payload=>{const room=payload.new;if(room.game_id&&room.guest_user_id)startOnlineGame(room.game_id,'w',room.id)}).subscribe();const{data:check}=await ctx.client.from('game_rooms').select('game_id,guest_user_id').eq('id',onlineRoomId).maybeSingle();if(check?.game_id&&check?.guest_user_id)startOnlineGame(check.game_id,'w',onlineRoomId)}catch(e){onlineStatus('Tạo phòng thất bại: '+(e.message||e))}finally{$('online-create').disabled=false}}
-async function joinOnlineRoom(){const ctx=onlineClient();if(!ctx)return;const code=$('online-code').value.trim().toUpperCase();if(!code){onlineStatus('Nhập mã phòng trước.');return}$('online-join').disabled=true;onlineStatus('Đang tham gia phòng '+code+'…');try{const{data,error}=await ctx.client.rpc('join_chester_room',{p_room_code:code});if(error)throw error;await startOnlineGame(data.game_id,'b',data.room_id)}catch(e){onlineStatus('Không thể tham gia: '+(e.message||e))}finally{$('online-join').disabled=false}}
-async function leaveOnline(){const client=window.chesterSupabase;if(matchmakingRoomId&&client){const pending=matchmakingRoomId;matchmakingRoomId=null;await client.rpc('cancel_chester_match',{p_room_id:pending})}if(client){if(roomChannel)await client.removeChannel(roomChannel);if(gameChannel)await client.removeChannel(gameChannel)}roomChannel=null;gameChannel=null;matchmakingRoomId=null;$('online-find').disabled=false;$('online-cancel-find').disabled=true;onlineMode=false;onlineRoomId=null;onlineGameId=null;onlineColor=null;onlineApplying=false;$('mode').disabled=false;$('online-leave').disabled=true;$('online-copy').disabled=true;activePuzzle=null;$('new').click();onlineStatus('Đã rời trận online.')}
-$('online-find').onclick=findOnlineOpponent;$('online-cancel-find').onclick=cancelOnlineSearch;$('online-create').onclick=createOnlineRoom;$('online-join').onclick=joinOnlineRoom;$('online-leave').onclick=leaveOnline;$('online-refresh').onclick=refreshPublicRooms;window.addEventListener('veychess-auth-ready',refreshPublicRooms);
-$('online-copy').onclick=async()=>{const code=$('online-code').value.trim().toUpperCase();if(!code)return;const link=location.origin+'/?room='+encodeURIComponent(code);try{await navigator.clipboard.writeText(link);onlineStatus('Đã sao chép link mời.')}catch(_){onlineStatus('Mã phòng: '+code+' · Link: '+link)}};
-$('lesson-start').onclick=startLesson;$('lesson-hint').onclick=hintLesson;
-const inviteCode=new URLSearchParams(location.search).get('room');if(inviteCode)$('online-code').value=inviteCode.toUpperCase();
-
-function renderMoves(){let h=history;if(!h.length){$('moves').innerHTML='<span class="muted">Chưa có nước đi</span>';return}let out='';for(let i=0;i<h.length;i+=2)out+=`<div class="move"><b>${i/2+1}.</b><span>${h[i].notation} <em class="tag" title="${h[i].label||''}">${h[i].grade||''}</em></span><span>${h[i+1]?.notation||''} <em class="tag" title="${h[i+1]?.label||''}">${h[i+1]?.grade||''}</em></span></div>`;$('moves').innerHTML=out}
-function undo(){if(!history.length)return;let n=$('mode').value==='ai'?Math.min(2,history.length):1;while(n--)history.pop();let keep=history.slice();initial();for(let h of keep){let m=moves().find(m=>m.from===h.m.from&&m.to===h.m.to&&m.promotion===h.m.promotion);if(m)play(m)}}
-$('undo').onclick=undo;$('flip').onclick=()=>{flipped=!flipped;render()};$('new').onclick=()=>{initial();$('grade').textContent='Chưa có nước đi';$('detail').textContent='Qavrixa AI chạy trên thiết bị.';$('bookMove').textContent='Chưa nhận diện khai cuộc';$('bookLine').textContent='Các nước khai cuộc phổ biến được nhận diện theo chuỗi nước đi.';$('bestMove').textContent='Chưa phân tích';$('secondMove').textContent='Chưa phân tích';$('bestEval').textContent='Engine cục bộ sẽ tìm ứng viên tốt nhất.';$('secondEval').textContent='Ứng viên thứ hai theo engine.';$('eval').textContent=sfReady?'Qavrixa AI':'—';$('engine').textContent=sfReady?'✓ Qavrixa AI đã sẵn sàng · engine chạy trực tiếp trên thiết bị.':(sfFailed?'Qavrixa AI chưa tải được. Hãy tải lại trang để thử lại.':'Đang chuẩn bị Qavrixa AI…');render()};$('mode').onchange=()=>{$('new').click();if($('mode').value==='ai')initChesterAI()};$('analyze').onclick=()=>{thinking=true;$('engine').textContent='Đang phân tích vị trí…';let depth=Number($('depth').value)||14,snap={b:B.map(p=>p?clone(p):null),turn,castle,ep,half,full};if(sfReady){engineSearch(fen(),depth,2).then(r=>{let best=sfLines[0],second=sfLines[1];let m=moveFromUci(r.bestmove);$('eval').textContent=best?(best.score/100).toFixed(2):'—';$('bestMove').textContent=m?uciOf(m):r.bestmove;$('bestEval').textContent=best?'Qavrixa AI · depth '+depth+' · '+(best.score/100).toFixed(2)+' tốt':'Qavrixa AI';$('secondMove').textContent=second?.pv?.split(' ')[0]||'—';$('secondEval').textContent=second?'Ứng viên thứ hai · '+(second.score/100).toFixed(2)+' tốt':'';$('bookMove').textContent=openingInfo(history.map(h=>h.notation))?.name||'Chưa nhận diện khai cuộc';$('bookLine').textContent='Nhận diện theo chuỗi khai cuộc mẫu tích hợp.';$('engine').textContent='Qavrixa AI · depth '+depth+' · MultiPV 2 · không gửi thế cờ lên máy chủ.';$('detail').textContent='Khai cuộc: '+$('bookMove').textContent+'\nNước tối ưu: '+$('bestMove').textContent+' ('+$('bestEval').textContent+')\nNước tốt tiếp theo: '+$('secondMove').textContent+' ('+$('secondEval').textContent+')'}).catch(e=>{$('engine').textContent='Qavrixa AI lỗi: '+e.message+' · không dùng dữ liệu giả.'}).finally(()=>{thinking=false})}else{let b=bestMove(3);$('eval').textContent=b?(b.score/100).toFixed(2):'—';$('engine').textContent='Qavrixa AI chưa sẵn sàng. Không thể phân tích vị trí bằng engine cục bộ.';thinking=false}};
-$('copy').onclick=()=>{let p='[Event "Qavrixa"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *';navigator.clipboard?.writeText(p).then(()=>$('engine').textContent='Đã sao chép PGN.').catch(()=>$('engine').textContent=p)};
-$('download').onclick=()=>{let p='[Event "Qavrixa"]\n\n'+history.map((h,i)=>(i%2===0?(Math.floor(i/2)+1)+'. ':'')+h.notation).join(' ')+' *',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([p],{type:'text/plain'}));a.download='qavrixa-game.pgn';a.click();URL.revokeObjectURL(a.href)};
-initial();
- const boardEl=$('board'),themeSelect=$('board-theme'),pieceSelect=$('piece-style');
- const savedTheme=localStorage.getItem('veychess-board-theme')||'green';
- const effectSelect=$('piece-effect'),savedEffect=localStorage.getItem('veychess-piece-effect')||'none';
- boardEl.classList.add('effect-'+savedEffect);effectSelect.value=savedEffect;
- effectSelect.onchange=()=>{boardEl.classList.remove('effect-none','effect-glow','effect-bounce');boardEl.classList.add('effect-'+effectSelect.value);localStorage.setItem('veychess-piece-effect',effectSelect.value)};
- boardEl.classList.add('theme-'+savedTheme);themeSelect.value=savedTheme;pieceSelect.value=pieceStyle;
- themeSelect.onchange=()=>{boardEl.classList.remove('theme-green','theme-brown','theme-blue','theme-purple');boardEl.classList.add('theme-'+themeSelect.value);localStorage.setItem('veychess-board-theme',themeSelect.value)};
- pieceSelect.onchange=()=>{pieceStyle=pieceSelect.value;localStorage.setItem('veychess-piece-style',pieceStyle);render()};
- $('eval').textContent='Qavrixa AI';$('engine').textContent='Qavrixa AI đã sẵn sàng · chạy trực tiếp trên thiết bị.';render();initChesterAI();
-})();
+function say(s){document.getElementById('message').textContent=s}
+function snapshot(){history.push(JSON.stringify({pieces,turn,ended}));}
+function clickCell(x,y){
+ if(ended)return;
+ const p=at(x,y);
+ if(selected){
+  const d=legal.find(v=>v.x===x&&v.y===y);
+  if(d){snapshot();const mover=selected,target=at(x,y);
+   if(target)pieces=pieces.filter(q=>q!==target);
+   mover.x=x;mover.y=y;
+   const win=target&&target.type==='cmd';
+   selected=null;legal=[];
+   if(win){ended=true;say(`${turn==='red'?'ĐỎ':'XANH'} thắng! Đã bắt được Tư lệnh.`);}
+   else{turn=turn==='red'?'blue':'red';say(target?`Đã bắt ${names[target.type]}. Đến lượt ${turn==='red'?'Đỏ':'Xanh'}.`:`Đã di chuyển. Đến lượt ${turn==='red'?'Đỏ':'Xanh'}.`);}
+   render();return;
+  }
+ }
+ if(p&&p.side===turn){selected=p;legal=destinations(p);say(`${names[p.type]} (${p.x},${p.y}) — chọn điểm được viền xanh hoặc đỏ.`);}
+ else {selected=null;legal=[];say('Chọn một quân thuộc phe đang đi.');}
+ render();
+}
+document.getElementById('reset').onclick=setup;
+document.getElementById('undo').onclick=()=>{if(!history.length)return;let s=JSON.parse(history.pop());pieces=s.pieces;turn=s.turn;ended=s.ended;selected=null;legal=[];say('Đã hoàn tác một nước.');render()};
+document.getElementById('flip').onclick=()=>{flipped=!flipped;render()};
+document.getElementById('mode').onchange=setup;
+setup();
 </script>
 </body></html>
