@@ -12,8 +12,8 @@ header{padding:18px 16px 10px;text-align:center}h1{margin:0;font-size:clamp(24px
 main{max-width:1100px;margin:auto;padding:10px 14px 28px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
 .panel{background:linear-gradient(160deg,#192b43,#111e30);border:1px solid #2b405b;border-radius:16px;padding:13px;box-shadow:0 12px 32px #0005}
 .board-wrap{overflow:auto;padding:4px 0 8px}
-#board{display:grid;grid-template-columns:repeat(11,minmax(28px,1fr));gap:3px;min-width:350px;max-width:690px;margin:auto;position:relative}
-.cell{aspect-ratio:1;border:1px solid #60758a55;border-radius:7px;display:grid;place-items:center;position:relative;background:#c7b98e;color:#172331;padding:0;min-width:0;cursor:pointer;touch-action:manipulation}
+#board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;width:100%;max-width:760px;margin:auto;position:relative}
+.cell{aspect-ratio:1;border:1px solid #596b52;border-radius:5px;display:grid;place-items:center;position:relative;background:repeating-linear-gradient(135deg,#d9d2a8 0 7px,#cec69a 7px 14px);color:#172331;padding:0;min-width:0;cursor:pointer;touch-action:manipulation;overflow:visible}
 .cell:nth-child(22n+1){ } 
 .cell.sea{background:#285c79}.cell.shore{background:#a9ad83}
 .cell.river{background:#3c8299}
@@ -32,10 +32,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 #message{min-height:44px;background:#0b1727;border:1px solid #2a405a;border-radius:10px;padding:10px;color:#d8e6f6;margin-top:10px}
 .side h2{font-size:17px;margin:2px 0 8px}.side p{color:var(--muted);margin:6px 0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.legend div{font-size:12px;background:#0e1a2a;border-radius:8px;padding:6px;color:#d9e5f4}
+.legend div{font-size:13px;background:#0e1a2a;border:1px solid #344b66;border-radius:8px;padding:8px;color:#f1f6ff}
 .small{font-size:12px;color:var(--muted)}.rule{border-top:1px solid #2b405b;margin:12px 0;padding-top:10px}
 select{background:#0c1929;color:#fff;border:1px solid #405873;border-radius:8px;padding:8px}
-@media(max-width:760px){main{grid-template-columns:1fr;padding:8px}.side{order:2}.panel{padding:10px}header{padding-top:14px}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:6px;gap:9px}.side{order:2}.panel{padding:8px}.board-wrap{padding:2px 0 6px}#board{gap:2px}.cell{border-radius:3px}.piece{border-width:1px;border-radius:6px}.coord{font-size:7px}header{padding-top:12px}.legend{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ function render(){
   if(selected&&selected.x===x&&selected.y===y)c.classList.add('selected');
   const d=legal.find(v=>v.x===x&&v.y===y);if(d)c.classList.add(d.kind==='capture'?'capture':'legal');
   const p=at(x,y);
-  c.innerHTML=`<span class="coord">${String.fromCharCode(97+x)}${y+1}</span>`+(p?`<span class="piece ${p.side}">${glyph[p.type]}</span>`:'');
+  c.innerHTML=`<span class="coord">${String.fromCharCode(97+x)}${y+1}</span>`+(p?`<span class="piece ${p.side}"><span class="symbol">${glyph[p.type]}</span><span class="abbr">${names[p.type]}</span></span>`:'');
   c.addEventListener('click',()=>clickCell(x,y));boardEl.appendChild(c);
  }
  document.getElementById('turn').textContent=turn==='red'?'ĐỎ':'XANH';
