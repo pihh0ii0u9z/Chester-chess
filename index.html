@@ -12,18 +12,18 @@ header{padding:18px 16px 10px;text-align:center}h1{margin:0;font-size:clamp(24px
 main{max-width:1100px;margin:auto;padding:10px 14px 28px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
 .panel{background:linear-gradient(160deg,#192b43,#111e30);border:1px solid #2b405b;border-radius:16px;padding:13px;box-shadow:0 12px 32px #0005}
 .board-wrap{overflow:auto;padding:4px 0 8px}
-#board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;width:100%;max-width:760px;margin:auto;position:relative}
-.cell{aspect-ratio:1;border:1px solid #596b52;border-radius:5px;display:grid;place-items:center;position:relative;background:repeating-linear-gradient(135deg,#d9d2a8 0 7px,#cec69a 7px 14px);color:#172331;padding:0;min-width:0;cursor:pointer;touch-action:manipulation;overflow:visible}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;width:100%;max-width:720px;aspect-ratio:10/11;margin:auto;position:relative}
+.cell{aspect-ratio:1;border:1px solid #344b6b;border-radius:0;display:grid;place-items:center;position:relative;background:#aeb9df;color:#172331;padding:0;min-width:0;cursor:pointer;touch-action:manipulation;overflow:visible}
 .cell:nth-child(22n+1){ } 
-.cell.sea{background:#285c79}.cell.shore{background:#a9ad83}
-.cell.river{background:#3c8299}
-.cell.shallow{background:#b8a878}
+.cell.sea{background:#269ee8}.cell.shore{background:#aeb9df}
+.cell.river{background:#269ee8}
+.cell.shallow{background:#269ee8}
 .cell.selected{outline:3px solid var(--gold);z-index:2}
 .cell.legal{box-shadow:inset 0 0 0 3px #68d391}
 .cell.capture{box-shadow:inset 0 0 0 3px #ff7979}
 .coord{position:absolute;left:3px;top:1px;font-size:8px;opacity:.6;pointer-events:none}
-.piece{width:82%;height:82%;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,2.7vw,20px);border:2px solid #f4e8c8;box-shadow:0 2px 5px #0007;text-shadow:0 1px 1px #0008}
-.piece.red{background:linear-gradient(#ff8b80,#c92f36);color:white}.piece.blue{background:linear-gradient(#91caff,#1762aa);color:white}
+.piece{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;align-content:center;gap:0;font-weight:900;font-size:clamp(10px,2.2vw,17px);border:3px solid #e7c65e;box-shadow:0 2px 5px #0007;text-shadow:0 1px 1px #0008;line-height:1.0}
+.piece.red{background:#f01820;color:white}.piece.blue{background:#12a8e8;color:white}
 .status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .turn{font-weight:800}.turn.red{color:#ff7772}.turn.blue{color:#73baff}
 button{border:1px solid #405873;background:#263c58;color:#f2f6ff;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
@@ -43,7 +43,7 @@ select{background:#0c1929;color:#fff;border:1px solid #405873;border-radius:8px;
 <main>
 <section class="panel">
  <div class="status"><div>Đến lượt: <span id="turn" class="turn red">ĐỎ</span></div><div class="small" id="count">Đỏ 19 · Xanh 19</div></div>
- <div class="board-wrap"><div id="board" aria-label="Bàn cờ 11 cột 12 hàng"></div></div>
+ <div class="board-wrap"><div id="board" aria-label="Bàn cờ 10 cột 11 hàng"></div></div>
  <div id="message">Chọn một quân của Đỏ để xem các nước đi hợp lệ.</div>
  <div class="controls">
   <button class="primary" id="reset">↻ Ván mới</button>
@@ -65,13 +65,13 @@ select{background:#0c1929;color:#fff;border:1px solid #405873;border-radius:8px;
   <div>▤ Sở chỉ huy — đứng yên</div>
  </div>
  <div class="rule"><h2>Địa hình</h2>
- <p>Hai cột trái là biển; cột kế là bờ biển. Sông nằm giữa hai nửa bàn, có hai bến cạn ở cột 5 và 7.</p>
+ <p>Hai cột trái là vùng biển; dải ngang giữa bàn là sông, có các điểm vượt sông theo bố cục mẫu.</p>
  <p>Quân bộ cơ động nhẹ và xe tăng qua sông; quân nặng cần bến cạn trong bản thử nghiệm.</p></div>
  <div class="rule"><h2>Điều khiển</h2><p>1. Chạm quân của mình.</p><p>2. Chạm điểm xanh để đi hoặc điểm đỏ để bắt.</p><p>3. Hai bên luân phiên lượt.</p></div>
 </aside>
 </main>
 <script>
-const W=11,H=12, boardEl=document.getElementById('board');
+const W=10,H=11, boardEl=document.getElementById('board');
 const names={cmd:'Tư',hq:'SH',inf:'BB',eng:'CB',mil:'DQ',tank:'XT',art:'PB',aa:'CX',miss:'TL',air:'KQ',ship:'HQ'};
 const glyph={cmd:'★',hq:'▤',inf:'♟',eng:'⚒',mil:'✦',tank:'▣',art:'✹',aa:'⌖',miss:'➤',air:'✈',ship:'⚓'};
 let pieces=[],turn='red',selected=null,legal=[],history=[],flipped=false,ended=false;
@@ -79,7 +79,7 @@ function add(type,side,x,y){pieces.push({id:side+type+x+','+y+'-'+pieces.length,
 function setup(){
  pieces=[];turn='red';selected=null;legal=[];history=[];ended=false;
  if(document.getElementById('mode').value==='standard'){
-  const layout=[['ship',0,0],['ship',1,0],['hq',2,0],['art',4,0],['art',6,0],['hq',8,0],['tank',3,1],['tank',7,1],['aa',4,1],['aa',6,1],['inf',5,1],['eng',3,2],['eng',7,2],['air',4,2],['air',6,2],['miss',5,2],['cmd',5,3],['mil',4,3],['inf',6,3]];
+  const layout=[['cmd',5,0],['ship',1,1],['inf',4,1],['art',5,1],['tank',7,1],['air',8,1],['tank',3,2],['hq',6,2],['tank',9,2],['ship',2,3],['eng',4,3],['mil',5,3],['air',7,3],['art',8,3],['hq',2,4],['hq',3,4],['inf',6,4],['hq',8,4],['ship',9,4]];
   layout.forEach(([t,x,y])=>{add(t,'blue',x,y);add(t,'red',x,H-1-y)});
  }
  render();say('Chọn một quân của Đỏ để xem các nước đi hợp lệ.');
@@ -148,8 +148,8 @@ function render(){
   let x=flipped?W-1-vx:vx,y=flipped?H-1-vy:vy;
   const c=document.createElement('button');c.className='cell';c.type='button';
   if(x<=1)c.classList.add('sea');else if(x===2)c.classList.add('shore');
-  if(y===5||y===6)c.classList.add('river');
-  if((y===5||y===6)&&(x===5||x===7))c.classList.add('shallow');
+  if(y===5)c.classList.add('river');
+  if(y===5&&(x===4||x===6))c.classList.add('shallow');
   if(selected&&selected.x===x&&selected.y===y)c.classList.add('selected');
   const d=legal.find(v=>v.x===x&&v.y===y);if(d)c.classList.add(d.kind==='capture'?'capture':'legal');
   const p=at(x,y);
